@@ -1,0 +1,7 @@
+node_modules/
+out/
+output/
+.playwright-mcp/
+package-lock.json
+god-gpt.md
+.agents/

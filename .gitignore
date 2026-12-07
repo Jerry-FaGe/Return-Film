@@ -1,0 +1,12 @@
+node_modules/
+out/
+output/
+.playwright-mcp/
+.cache/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
