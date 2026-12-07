@@ -78,6 +78,7 @@ def show(rows, a, lic=False, hint=""):
             + ([r["stats"]] if "stats" in r else [])
             + ([r["license"]] if lic else [])
             + ([r["desc"]] if r.get("desc") else [])
+            + [r["page_url"]]
             + ([r["preview"]] if a.urls else [])
         )
         print("\t".join(cols))
@@ -108,7 +109,7 @@ def freesound(a):
         rt = re.search(r'aria-label="Average rating of ([\d.]+)"', blk)
         rn = re.search(r'bw-rating__count[^>]*>\((\d+)\)', blk)
         desc = re.search(r'<div class="max-h-60px[^"]*"[^>]*>\s*(.*?)\s*</div>', blk, re.S)
-        sid, user, dl = g("sound-id"), g("username"), int(g("num-downloads") or 0)
+        sid, user, dl = g("sound-id"), html.unescape(g("username")), int(g("num-downloads") or 0)
         mp3_url = g("mp3").replace("-lq.mp3", "-hq.mp3")
         rows.append(
             {
@@ -117,6 +118,7 @@ def freesound(a):
                 "dur": f"{float(g('duration') or 0):.1f}s",
                 "author": user,
                 "license": FS_LIC_SHORT.get(lic.group(1), lic.group(1)) if lic else "?",
+                "page_url": f"https://freesound.org/people/{urllib.parse.quote(user, safe='')}/sounds/{sid}/",
                 "preview": mp3_url,
                 "url": mp3_url,
                 "downloads": dl,
@@ -178,7 +180,7 @@ def main():
     f.add_argument("--license", choices=FS_LICENSE, default="any")
     f.add_argument("--sort", choices=FS_SORT, default="relevance")
     f.add_argument("-n", type=int, default=8)
-    f.add_argument("--urls", action="store_true")
+    f.add_argument("--urls", action="store_true", help="also show MP3 preview links alongside sound page links")
     f.add_argument("-p", "--page", type=int, default=1)
     f.add_argument("--pages", type=int, default=3, help="relevance pages (15 each) to rank by downloads")
     f.set_defaults(fn=freesound)

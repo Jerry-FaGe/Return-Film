@@ -8,11 +8,12 @@ Run from the project root in PowerShell; replace the query, folder, and ID place
 
 ```powershell
 $sfx = ".agents/skills/sound/scripts/sfx.py"
-python $sfx freesound "<English query>"     # ↓downloads ★rating(votes) license description
+python $sfx freesound "<English query>"     # ↓downloads ★rating(votes) license description page URL
 python $sfx freesound "<English query>" --license cc0
 python $sfx get "<output-dir>" "fs:<id>"    # append more searched keys for parallel downloads
 ```
-`--urls` on a search adds preview links for the user to audition.
+Search results always include the sound's Freesound page link. After choosing a sound, open that page in a browser and sign in to download the original file; its format and quality depend on the uploader's source.
+`--urls` on a search additionally shows MP3 preview links for the user to audition.
 `get` downloads Freesound's HQ MP3 previews, not the original uploaded files. It returns a nonzero exit code if any requested clip fails, while preserving successful downloads.
 
 Reading the signals:
