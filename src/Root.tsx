@@ -1,7 +1,11 @@
 import { Composition } from 'remotion';
 import { Placeholder } from './compositions/Placeholder';
-import { videoConfig } from './video-config';
+import { ActOne } from './compositions/ActOne';
+import { actOneConfig, videoConfig } from './video-config';
 
 export const RemotionRoot = () => (
-  <Composition {...videoConfig} component={Placeholder} />
+  <>
+    <Composition {...actOneConfig} component={ActOne} />
+    <Composition {...videoConfig} component={Placeholder} />
+  </>
 );
