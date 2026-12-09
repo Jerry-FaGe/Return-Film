@@ -131,6 +131,7 @@ const reveal = (
   cue: { text: string; start: number; step: number },
 ) =>
   cue.text.slice(0, Math.max(0, Math.floor((time - cue.start) / cue.step) + 1));
+const takeoverGlitch: readonly number[] = [7, -5, 9, 3, 0, -6, 4, -2, 0, 3, -1];
 const clickTimes = [
   actOne.openPermission,
   actOne.permission,
@@ -150,7 +151,7 @@ export const getActOneState = (frame: number, fps: number) => {
       amount + (elapsed >= 0 && elapsed < 0.5 ? Math.exp(-elapsed * 7) : 0)
     );
   }, 0);
-  const shake = actOne.refusals.reduce((amount, start) => {
+  const refusalShake = actOne.refusals.reduce((amount, start) => {
     const elapsed = time - start;
     return (
       amount +
@@ -160,6 +161,24 @@ export const getActOneState = (frame: number, fps: number) => {
     );
   }, 0);
   const sinceBreak = time - actOne.breakthrough;
+  const pullTime = time - actOne.finalPull;
+  const tension = ease(
+    ramp(time, actOne.finalPull, actOne.breakthrough - actOne.finalPull),
+  );
+  // Tighten the vibration as the cursor pulls farther past the stop.
+  const phase = 2 * Math.PI * (5 * pullTime + 2.8 * pullTime ** 2);
+  const tremor = unlocked
+    ? 0
+    : tension * (6 * Math.sin(phase) + 2 * Math.sin(phase * 1.71));
+  const recoil =
+    unlocked && sinceBreak < 0.3
+      ? -6 * Math.exp(-sinceBreak * 14) * Math.cos(sinceBreak * 54)
+      : 0;
+  // Each entry holds for two film frames. A zero briefly locks the lettering back in register.
+  const glitchStep = Math.floor(
+    ((frame - Math.round(actOne.breakthrough * fps)) * 30) / fps,
+  );
+  const glitchShift = takeoverGlitch[glitchStep] ?? 0;
   // The thumb resists the pointer until the panel yields at the detent.
   const expansion = unlocked
     ? (escapedSliderX - layout.rail.max) * ease(ramp(sinceBreak, 0, 0.32))
@@ -178,7 +197,7 @@ export const getActOneState = (frame: number, fps: number) => {
   const final = reveal(time, actOne.final);
   return {
     time,
-    pointer,
+    pointer: { x: pointer.x + tremor * 0.33, y: pointer.y - tremor * 0.23 },
     pressed:
       clickTimes.some((at) => time >= at && time < at + 0.12) ||
       (time >= actOne.grab && time < actOne.breakthrough + 0.45),
@@ -199,12 +218,14 @@ export const getActOneState = (frame: number, fps: number) => {
     effort: unlocked ? '∞' : reasoningLevels[levelIndex]!,
     model: unlocked ? 'GPT-42 Eschaton' : 'GPT-10',
     refusal,
-    shake,
+    shake: refusalShake + tremor + recoil,
+    glitchShift,
     unlocked,
     takeover: unlocked,
     expansion,
     sparkProgress: ramp(sinceBreak, 0, 0.48),
     colorMix: ease(ramp(sinceBreak, 0.04, 0.25)),
+    starfieldOpacity: ease(ramp(sinceBreak, 0.16, 0.68)),
     lightSweep: ramp(sinceBreak, 0.24, 1.15),
     focusInput: time >= actOne.focusInput,
     input: actOne.question.slice(0, typedCount),

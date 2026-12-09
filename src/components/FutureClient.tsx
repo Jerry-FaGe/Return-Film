@@ -125,6 +125,12 @@ const bounds = (box: {
   width: box.width,
   height: box.height,
 });
+const stars = Array.from({ length: 36 }, (_, index) => ({
+  x: (index * 47 + 9) % 100,
+  y: (index * 31 + 13) % 100,
+  size: index % 6 === 0 ? 2.4 : 1.3,
+}));
+
 // Four-point glints travel away from the newly released endpoint.
 const glints = Array.from({ length: 15 }, (_, i) => {
   const angle = i * 2.4;
@@ -502,6 +508,25 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
               className="act1-limit-color"
               style={{ opacity: state.colorMix }}
             >
+              <div
+                className="act1-starfield"
+                aria-hidden="true"
+                style={{ opacity: state.starfieldOpacity }}
+              >
+                {stars.map((star, index) => (
+                  <i
+                    key={index}
+                    style={{
+                      left: `${star.x}%`,
+                      top: `${star.y}%`,
+                      width: star.size,
+                      height: star.size,
+                      opacity:
+                        0.3 + (Math.sin(state.time * 1.4 + index) + 1) * 0.22,
+                    }}
+                  />
+                ))}
+              </div>
               <span
                 className="act1-limit-sweep"
                 style={{ left: `${-35 + state.lightSweep * 145}%` }}
@@ -588,12 +613,19 @@ const Composer = ({ state }: { state: ActOneState }) => (
         data-testid="permission-label"
       >
         <Glyph name={state.permission ? 'shieldAlert' : 'hand'} size={19} />
-        <span>
+        <span className="act1-permission-text">
           {state.takeover
             ? '完全接管'
             : state.permission
               ? '完全访问'
               : '请求批准'}
+          {state.glitchShift !== 0 && (
+            <span
+              className="act1-permission-tear"
+              aria-hidden="true"
+              style={{ '--tear-x': `${state.glitchShift}px` } as CSSProperties}
+            />
+          )}
         </span>
         <Glyph name="chevron" size={15} />
       </div>

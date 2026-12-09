@@ -370,6 +370,33 @@
   background: #7c52c130;
   box-shadow: inset 0 0 0 1px #bf9de82b;
 }
+.act1-permission-text {
+  position: relative;
+}
+.act1-permission-tear,
+.act1-permission-tear::before,
+.act1-permission-tear::after {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.act1-permission-tear::before {
+  content: '完全访问';
+  color: #ff9559;
+  background: #302833;
+  clip-path: inset(14% 0 49%);
+  transform: translateX(var(--tear-x));
+  text-shadow: -2px 0 #f57385;
+}
+.act1-permission-tear::after {
+  content: '完全接管';
+  color: #efe7ff;
+  background: #312337;
+  clip-path: inset(53% 0 12%);
+  transform: translateX(calc(-1 * var(--tear-x)));
+  text-shadow: 2px 0 #77e7f2;
+}
 .act1-inference {
   position: absolute;
   right: 110px;
@@ -684,6 +711,20 @@
     #b18cf6 72%,
     #d599f0 100%
   );
+}
+.act1-starfield {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 70% 50%, #9d6ec03b, transparent 70%),
+    linear-gradient(90deg, #223959, #514078 66%, #9072ba);
+  box-shadow: inset 0 0 12px #130d26;
+}
+.act1-starfield i {
+  position: absolute;
+  border-radius: 50%;
+  background: #eee5ff;
 }
 .act1-limit-sweep {
   position: absolute;
