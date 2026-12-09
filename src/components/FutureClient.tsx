@@ -42,8 +42,11 @@ const glyphs = {
   monitor: 'M3 4h18v13H3zM8 21h8M12 17v4',
   microphone:
     'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM6 10v2a6 6 0 0 0 12 0v-2M12 18v4M9 22h6',
-  shield: 'm12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z',
-  alert: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v6M12 16v.1',
+  hand: 'M8 12V5a1.5 1.5 0 0 1 3 0v6M11 5V3.5a1.5 1.5 0 0 1 3 0V11M14 5a1.5 1.5 0 0 1 3 0v7M17 8a1.5 1.5 0 0 1 3 0v5c0 5-3 8-7 8-3.2 0-5.6-1.8-7-4.5l-2-4a1.7 1.7 0 0 1 2.7-2L8 14',
+  shieldTerminal:
+    'm12 2.5 7.4 3.2A2 2 0 0 1 20.5 7.5V12a8.5 8.5 0 0 1-17 0V7.5a2 2 0 0 1 1.1-1.8L12 2.5Zm-4.5 6 2.5 3-2.5 3M13 15h3',
+  shieldAlert:
+    'm12 2.5 7.4 3.2A2 2 0 0 1 20.5 7.5V12a8.5 8.5 0 0 1-17 0V7.5a2 2 0 0 1 1.1-1.8L12 2.5ZM12 7.5v5M12 16v.1',
   check: 'm5 12 4 4L19 6',
   reset: 'M4 10a8 8 0 1 1 1 8M4 4v6h6',
   settings:
@@ -332,42 +335,50 @@ const PermissionsMenu = ({ state }: { state: ActOneState }) => (
       transform: `translateY(${(1 - state.permissionMenu) * 5}px)`,
     }}
   >
-    <div className="act1-menu-heading">权限</div>
+    <div className="act1-menu-heading">
+      <span>应如何批准 ChatGPT 操作?</span>
+      <span className="act1-menu-learn-more">了解更多</span>
+    </div>
     <div
       className="act1-permission-option"
       role="menuitemradio"
       aria-checked={!state.permission}
     >
-      <Glyph name="shield" size={21} />
+      <Glyph name="hand" size={24} />
       <div>
         <strong>请求批准</strong>
         <p>编辑外部文件和使用互联网时始终询问</p>
       </div>
-      {!state.permission ? <Glyph name="check" size={20} /> : null}
+      <span className="act1-permission-check" aria-hidden="true">
+        {!state.permission ? <Glyph name="check" size={24} /> : null}
+      </span>
     </div>
     <div
-      className="act1-permission-option"
+      className="act1-permission-option is-assisted"
       role="menuitemradio"
       aria-checked={false}
     >
-      <Glyph name="check" size={21} />
+      <Glyph name="shieldTerminal" size={24} />
       <div>
         <strong>帮我批准</strong>
         <p>仅对检测到的风险操作请求批准</p>
       </div>
+      <span className="act1-permission-check" aria-hidden="true" />
     </div>
     <div
-      className={`act1-permission-option is-full-access ${state.permissionHover ? 'is-hovered' : ''}`}
+      className={`act1-permission-option is-full-access ${state.permissionHover && !state.permission ? 'is-hovered' : ''}`}
       role="menuitemradio"
       aria-checked={state.permission}
       data-testid="full-access-option"
     >
-      <Glyph name="alert" size={21} />
+      <Glyph name="shieldAlert" size={24} />
       <div>
-        <strong>完全访问</strong>
+        <strong>完全访问权限</strong>
         <p>可不受限制地访问互联网和你电脑上的任何文件</p>
       </div>
-      {state.permission ? <Glyph name="check" size={20} /> : null}
+      <span className="act1-permission-check" aria-hidden="true">
+        {state.permission ? <Glyph name="check" size={24} /> : null}
+      </span>
     </div>
   </div>
 );
@@ -533,7 +544,7 @@ const Composer = ({ state }: { state: ActOneState }) => (
         aria-expanded={state.permissionMenu > 0}
         data-testid="permission-label"
       >
-        <Glyph name={state.permission ? 'alert' : 'shield'} size={19} />
+        <Glyph name={state.permission ? 'shieldAlert' : 'hand'} size={19} />
         <span>
           {state.takeover
             ? '完全接管'

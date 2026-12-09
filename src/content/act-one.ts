@@ -39,11 +39,11 @@ export const actOne = {
 // Film-space coordinates, shared by the controls and the performed cursor.
 export const actOneLayout = {
   composer: { x: 584, y: 844, width: 1112, height: 144 },
-  permissionMenu: { x: 642, y: 610, width: 490, height: 316 },
+  permissionMenu: { x: 642, y: 682, width: 482, height: 244 },
   reasoning: { x: 1210, y: 716, width: 452, height: 210 },
   rail: { x: 1242, y: 850, width: 388, min: 1258, max: 1614 },
   permissionButton: { x: 733, y: 954 },
-  fullAccessOption: { x: 833, y: 862 },
+  fullAccessOption: { x: 833, y: 886 },
   reasoningButton: { x: 1487, y: 954 },
   fastButton: { x: 1250, y: 758 },
   input: { x: 1016, y: 881 },
