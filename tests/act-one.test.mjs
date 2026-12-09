@@ -47,6 +47,26 @@ test('Fast stays independent of reasoning effort while the slider advances throu
   assert.equal(stateAt(actOne.reachMax).unlocked, false);
 });
 
+test('each detent seats on the audible frame and holds until the next pull', () => {
+  const clicks = audioCues.filter((cue) => cue.file === 'detent.wav');
+  assert.equal(clicks.length, 3);
+  const { min, max } = actOneLayout.rail;
+  clicks.forEach(({ at }, index) => {
+    const frame = Math.round(at * fps);
+    const previous = getActOneState(frame - 1, fps);
+    const seated = getActOneState(frame, fps);
+    const target = min + ((index + 2) * (max - min)) / 4;
+    assert.ok(previous.sliderX < target);
+    assert.equal(previous.levelIndex, index + 1);
+    assert.equal(seated.levelIndex, index + 2);
+    assert.equal(seated.sliderX, target);
+    assert.equal(getActOneState(frame + 1, fps).sliderX, target);
+  });
+  const opening = audioCues.filter((cue) => cue.file === 'expand.wav');
+  assert.equal(opening.length, 1);
+  assert.equal(opening[0].at, actOne.breakthrough);
+});
+
 test('the answer interrupts an unfinished question, which stays in the composer', () => {
   const before = stateAt(actOne.answer - 1 / fps);
   const interrupted = stateAt(actOne.answer);

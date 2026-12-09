@@ -64,6 +64,10 @@ type Point = { at: number; x: number; y: number };
 const layout = actOneLayout;
 const initialSliderX =
   layout.rail.min + (layout.rail.max - layout.rail.min) / 4;
+// Landing frames in the 60 fps performance. The same contacts drive the UI sounds.
+const detentContacts = [351 / 60, 367 / 60, actOne.reachMax] as const;
+const detentSpacing =
+  (layout.rail.max - layout.rail.min) / (reasoningLevels.length - 1);
 const escapedSliderX = layout.rail.max + 112;
 const pointerPath: readonly Point[] = [
   { at: 0, x: 1084, y: 628 },
@@ -110,6 +114,26 @@ export const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 export const ramp = (time: number, start: number, duration: number) =>
   clamp01((time - start) / duration);
 const ease = (value: number) => value * value * (3 - 2 * value);
+
+const detentPosition = (time: number, pointerX: number) => {
+  let stop = initialSliderX;
+  let lastContact: number = actOne.grab;
+  for (const contact of detentContacts) {
+    if (time < contact) {
+      // The thumb gives a little under the pointer, then seats in the next notch.
+      const preload = Math.min(
+        detentSpacing * 0.3,
+        Math.max(0, pointerX - stop) * 0.45,
+      );
+      const snap = ease(ramp(time, contact - 4 / 60, 4 / 60));
+      const give = preload * ease(ramp(time, lastContact + 4 / 60, 3 / 60));
+      return stop + give + (detentSpacing - give) * snap;
+    }
+    stop += detentSpacing;
+    lastContact = contact;
+  }
+  return stop;
+};
 
 export const pointerAt = (time: number): { x: number; y: number } => {
   let previous = pointerPath[0]!;
@@ -188,11 +212,9 @@ export const getActOneState = (frame: number, fps: number) => {
       ? initialSliderX
       : unlocked
         ? layout.rail.max + expansion
-        : Math.min(layout.rail.max, pointer.x);
-  const levelIndex = Math.round(
-    clamp01((sliderX - layout.rail.min) / (layout.rail.max - layout.rail.min)) *
-      4,
-  );
+        : detentPosition(time, pointer.x);
+  const levelIndex =
+    1 + detentContacts.filter((contact) => time >= contact).length;
   const typedCount = actOne.typing.filter((at) => time >= at).length;
   const final = reveal(time, actOne.final);
   return {
@@ -253,6 +275,13 @@ export const audioCues = [
     volume: 0.48,
     rate: 1,
   })),
+  ...detentContacts.map((at, index) => ({
+    at,
+    file: 'detent.wav',
+    duration: 0.075,
+    volume: 0.55 + index * 0.035,
+    rate: 1 + index * 0.065,
+  })),
   {
     at: actOne.grab,
     file: 'mouse.mp3',
@@ -288,6 +317,13 @@ export const audioCues = [
     file: 'break.wav',
     duration: 0.8,
     volume: 0.65,
+    rate: 1,
+  },
+  {
+    at: actOne.breakthrough,
+    file: 'expand.wav',
+    duration: 0.85,
+    volume: 0.64,
     rate: 1,
   },
   {
