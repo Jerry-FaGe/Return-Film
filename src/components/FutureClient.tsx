@@ -348,7 +348,7 @@ const PermissionsMenu = ({ state }: { state: ActOneState }) => (
     }}
   >
     <div className="act1-menu-heading">
-      <span>应如何批准 ChatGPT 操作?</span>
+      <span>应如何批准 ChatGPT 操作？</span>
       <span className="act1-menu-learn-more">了解更多</span>
     </div>
     <div
@@ -366,7 +366,7 @@ const PermissionsMenu = ({ state }: { state: ActOneState }) => (
       </span>
     </div>
     <div
-      className="act1-permission-option is-assisted"
+      className="act1-permission-option"
       role="menuitemradio"
       aria-checked={false}
     >

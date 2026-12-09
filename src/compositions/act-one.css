@@ -468,44 +468,56 @@
   border-radius: 50%;
 }
 .act1-permissions-menu {
-  --film-permission-accent: #e25521;
+  --permission-gutter: 6px;
+  --permission-border: 1px;
+  --permission-radius: 25px;
+  /* Electron menu typography at the film scale of 1.5. */
+  --permission-description: rgb(255 255 255 / 50%);
+  font-size: 19.5px;
+  font-weight: 430;
   position: absolute;
-  padding: 8px 10px 4px;
-  border: 1px solid #ffffff14;
-  border-radius: 25px;
+  padding: var(--permission-gutter);
+  border: var(--permission-border) solid #ffffff14;
+  border-radius: var(--permission-radius);
   background: linear-gradient(180deg, #2b2a2af5, #2f2e2ef5);
   backdrop-filter: blur(20px);
   box-shadow: 0 8px 28px #0000001a;
   font-family:
-    'Segoe UI Variable', 'Segoe UI', 'Noto Sans SC', 'Noto Sans CJK SC',
-    'Source Han Sans SC', 'Microsoft YaHei UI', sans-serif;
+    'Segoe UI', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC',
+    'Microsoft YaHei UI', sans-serif;
   font-synthesis: auto;
   z-index: 3;
 }
 .act1-menu-heading {
   height: 38px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  column-gap: 24px;
   justify-content: space-between;
-  padding: 0 8px;
-  color: #959494;
-  font-size: 19.5px;
-  font-weight: 500;
-  line-height: 26px;
-  white-space: nowrap;
+  padding: 7px 16px 0;
+  color: var(--permission-description);
+  line-height: 24px;
+}
+.act1-menu-heading > :first-child {
+  flex: 1;
+  min-width: 0;
 }
 .act1-menu-learn-more {
+  flex: none;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
 .act1-permission-option {
   height: 64px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 13px;
+  gap: 9px;
+  padding: 6px 16px;
+  border-radius: calc(
+    var(--permission-radius) - var(--permission-border) -
+      var(--permission-gutter)
+  );
   color: #d3d3d3;
 }
 .act1-permission-option > div {
@@ -515,20 +527,14 @@
 .act1-permission-option strong {
   display: block;
   color: #ffffff;
-  font-size: 19.5px;
-  line-height: 24px;
-  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+  font-weight: inherit;
 }
 .act1-permission-option p {
   margin: 0;
   font-size: 18px;
-  line-height: 24px;
-  font-weight: 500;
-  color: #959494;
-  white-space: nowrap;
-}
-.act1-permission-option.is-assisted p {
-  color: #969595;
+  line-height: calc(7 / 6);
+  color: var(--permission-description);
 }
 .act1-permission-check {
   flex: 0 0 24px;
@@ -541,12 +547,8 @@
 .act1-permission-option.is-full-access p {
   color: var(--film-permission-accent);
 }
-.act1-permission-option.is-full-access strong,
-.act1-permission-option.is-full-access p {
-  font-weight: 400;
-}
 .act1-permission-option.is-hovered {
-  background: #ffffff08;
+  background: rgb(255 255 255 / 8%);
 }
 .act1-reasoning {
   position: absolute;

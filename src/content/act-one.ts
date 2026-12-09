@@ -37,7 +37,7 @@ export const actOne = {
 } as const;
 
 // Film-space coordinates, shared by the controls and the performed cursor.
-const permissionMenu = { x: 642, y: 682, width: 482, height: 244 } as const;
+const permissionMenu = { x: 642, y: 682, width: 498, height: 244 } as const;
 const popoverBottom = permissionMenu.y + permissionMenu.height;
 const reasoningTop = popoverBottom - 145;
 const capsuleHeight = 42;
