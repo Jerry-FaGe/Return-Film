@@ -383,6 +383,33 @@ const PermissionsMenu = ({ state }: { state: ActOneState }) => (
   </div>
 );
 
+const ModelMenu = ({ state }: { state: ActOneState }) => (
+  <div
+    className="act1-model-menu"
+    role="menu"
+    aria-label="选择模型"
+    style={{ ...bounds(actOneLayout.modelMenu), opacity: state.modelMenu }}
+  >
+    <div
+      className="act1-model-default"
+      role="menuitemradio"
+      aria-checked="true"
+    >
+      <span>
+        默认<small>自动选择模型</small>
+      </span>
+      <Glyph name="check" size={17} />
+    </div>
+    <div
+      className={`act1-model-option ${state.pointer.y >= actOneLayout.modelOption.y - 18 && state.pointer.y <= actOneLayout.modelOption.y + 18 ? 'is-hovered' : ''}`}
+      role="menuitemradio"
+      aria-checked="false"
+    >
+      GPT-10
+    </div>
+  </div>
+);
+
 const ReasoningPanel = ({ state }: { state: ActOneState }) => {
   const box = actOneLayout.reasoning;
   const rail = actOneLayout.rail;
@@ -395,7 +422,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         ...bounds(box),
         opacity: state.panel,
         transform: `translateX(${state.shake}px) scale(${state.panelScale})`,
-        borderColor:
+        outlineColor:
           state.refusal > 0.03
             ? `rgba(242, 103, 92, ${state.refusal})`
             : undefined,
@@ -415,11 +442,11 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         <FastIcon active={state.fast} />
       </div>
       <div className="act1-reasoning-heading">
-        <strong data-testid="reasoning-level">{state.effort}</strong>
-        <span data-testid="reasoning-model">
-          {state.model}
-          <Glyph name="right" size={14} />
-        </span>
+        <strong data-testid="reasoning-level">
+          {state.effort}
+          {!state.unlocked && <Glyph name="right" size={15} />}
+        </strong>
+        <span data-testid="reasoning-model">{state.model}</span>
       </div>
       <span className="act1-reset">
         <Glyph name="reset" size={20} />
@@ -428,7 +455,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         className="act1-slider"
         style={{
           left: rail.x - box.x,
-          top: rail.y - box.y - 17,
+          top: rail.y - box.y - 16,
           width: rail.width,
         }}
         role="slider"
@@ -441,7 +468,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         <div className="act1-slider-track">
           <div className="act1-slider-fill" style={{ width: fillWidth }} />
           {state.fast ? (
-            <div className="act1-speed-streaks">
+            <div className="act1-speed-streaks" style={{ width: fillWidth }}>
               {[0, 1, 2, 3].map((i) => (
                 <i
                   key={i}
@@ -492,13 +519,6 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         >
           {state.unlocked ? '∞' : null}
         </div>
-      </div>
-      <div className="act1-reasoning-note">
-        {state.unlocked
-          ? ' '
-          : state.levelIndex === 4
-            ? '用量消耗更快'
-            : '选择推理强度'}
       </div>
     </div>
   );
@@ -555,10 +575,10 @@ const Composer = ({ state }: { state: ActOneState }) => (
         <Glyph name="chevron" size={15} />
       </div>
       <div
-        className={`act1-inference ${state.panel > 0 ? 'is-open' : ''} ${state.unlocked ? 'is-unlocked' : ''}`}
+        className={`act1-inference ${state.panel > 0 || state.modelMenu > 0 ? 'is-open' : ''} ${state.unlocked ? 'is-unlocked' : ''}`}
         role="button"
         aria-label="选择推理强度"
-        aria-expanded={state.panel > 0}
+        aria-expanded={state.panel > 0 || state.modelMenu > 0}
         data-testid="model-name"
       >
         {state.fast ? (
@@ -566,8 +586,16 @@ const Composer = ({ state }: { state: ActOneState }) => (
             <FastIcon active size={19} />
           </span>
         ) : null}
-        <span>{state.model}</span>
-        <span className="act1-current-effort">{state.effort}</span>
+        {state.time < actOne.openPanel ? (
+          <span>默认模型</span>
+        ) : state.panel > 0 && !state.unlocked ? (
+          <span>选择推理强度</span>
+        ) : (
+          <>
+            <span>{state.model}</span>
+            <span className="act1-current-effort">{state.effort}</span>
+          </>
+        )}
         <Glyph name="chevron" size={15} />
       </div>
       <span className="act1-microphone">
@@ -648,6 +676,7 @@ export const FutureClient = ({ state }: { state: ActOneState }) => (
     )}
     <Composer state={state} />
     {state.permissionMenu > 0 ? <PermissionsMenu state={state} /> : null}
+    {state.modelMenu > 0 && <ModelMenu state={state} />}
     {state.panel > 0 ? <ReasoningPanel state={state} /> : null}
     {state.rupture > 0 ? (
       <div className="act1-rupture" style={{ opacity: state.rupture * 0.1 }} />

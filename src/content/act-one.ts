@@ -11,8 +11,9 @@ export const actOne = {
   openPermission: 1.35,
   permission: 2.5,
   closePermission: 2.68,
-  openPanel: 3.65,
-  fast: 4.65,
+  openModels: 3.65,
+  openPanel: 4.45,
+  fast: 5.0,
   grab: 5.45,
   reachMax: 6.55,
   refusals: [7.35, 8.5],
@@ -40,12 +41,14 @@ export const actOne = {
 export const actOneLayout = {
   composer: { x: 584, y: 844, width: 1112, height: 144 },
   permissionMenu: { x: 642, y: 682, width: 482, height: 244 },
-  reasoning: { x: 1210, y: 716, width: 452, height: 210 },
-  rail: { x: 1242, y: 850, width: 388, min: 1258, max: 1614 },
+  modelMenu: { x: 1342, y: 797, width: 244, height: 132 },
+  modelOption: { x: 1458, y: 899 },
+  reasoning: { x: 1262, y: 779, width: 324, height: 150 },
+  rail: { x: 1280, y: 888, width: 288, min: 1296, max: 1552 },
   permissionButton: { x: 733, y: 954 },
   fullAccessOption: { x: 833, y: 886 },
   reasoningButton: { x: 1487, y: 954 },
-  fastButton: { x: 1250, y: 758 },
+  fastButton: { x: 1295, y: 813 },
   input: { x: 1016, y: 881 },
 } as const;
 
@@ -61,7 +64,7 @@ type Point = { at: number; x: number; y: number };
 const layout = actOneLayout;
 const initialSliderX =
   layout.rail.min + (layout.rail.max - layout.rail.min) / 4;
-const escapedSliderX = 1726;
+const escapedSliderX = layout.rail.max + 112;
 const pointerPath: readonly Point[] = [
   { at: 0, x: 1084, y: 628 },
   { at: 0.55, x: 1084, y: 628 },
@@ -71,20 +74,22 @@ const pointerPath: readonly Point[] = [
   { at: 2.72, ...layout.fullAccessOption },
   { at: 3.46, ...layout.reasoningButton },
   { at: 3.88, ...layout.reasoningButton },
-  { at: 4.43, ...layout.fastButton },
-  { at: 4.92, ...layout.fastButton },
-  { at: 5.28, x: initialSliderX, y: layout.rail.y },
+  { at: 4.25, ...layout.modelOption },
+  { at: actOne.openPanel, ...layout.modelOption },
+  { at: 4.9, ...layout.fastButton },
+  { at: actOne.fast + 0.08, ...layout.fastButton },
+  { at: 5.38, x: initialSliderX, y: layout.rail.y },
   { at: actOne.grab, x: initialSliderX, y: layout.rail.y },
   { at: actOne.reachMax, x: layout.rail.max, y: layout.rail.y },
   { at: 6.95, x: layout.rail.max, y: layout.rail.y },
-  { at: actOne.refusals[0], x: 1653, y: 848 },
-  { at: 7.59, x: layout.rail.max, y: 851 },
-  { at: 8.02, x: layout.rail.max, y: 851 },
-  { at: actOne.refusals[1], x: 1664, y: 848 },
-  { at: 8.77, x: layout.rail.max, y: 851 },
-  { at: actOne.finalPull, x: layout.rail.max, y: 851 },
-  { at: 10.32, x: 1668, y: 848 },
-  { at: 10.66, x: 1680, y: 848 },
+  { at: actOne.refusals[0], x: layout.rail.max + 39, y: layout.rail.y - 2 },
+  { at: 7.59, x: layout.rail.max, y: layout.rail.y + 1 },
+  { at: 8.02, x: layout.rail.max, y: layout.rail.y + 1 },
+  { at: actOne.refusals[1], x: layout.rail.max + 50, y: layout.rail.y - 2 },
+  { at: 8.77, x: layout.rail.max, y: layout.rail.y + 1 },
+  { at: actOne.finalPull, x: layout.rail.max, y: layout.rail.y + 1 },
+  { at: 10.32, x: layout.rail.max + 54, y: layout.rail.y - 2 },
+  { at: 10.66, x: layout.rail.max + 66, y: layout.rail.y - 2 },
   { at: actOne.breakthrough, x: escapedSliderX, y: layout.rail.y },
   { at: 11.28, x: escapedSliderX, y: layout.rail.y },
   { at: 11.8, x: 1748, y: 889 },
@@ -124,6 +129,7 @@ const reveal = (
 const clickTimes = [
   actOne.openPermission,
   actOne.permission,
+  actOne.openModels,
   actOne.openPanel,
   actOne.fast,
   actOne.focusInput,
@@ -173,6 +179,8 @@ export const getActOneState = (frame: number, fps: number) => {
       (1 - ramp(time, actOne.closePermission, 0.12)),
     permissionHover: time >= 2.02 && time < actOne.closePermission,
     fast: time >= actOne.fast,
+    modelMenu:
+      time < actOne.openPanel ? ramp(time, actOne.openModels, 0.12) : 0,
     panel:
       ramp(time, actOne.openPanel, 0.18) *
       (1 - ramp(time, actOne.focusInput, 0.14)),
