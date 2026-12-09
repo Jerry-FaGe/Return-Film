@@ -125,11 +125,17 @@ const bounds = (box: {
   width: box.width,
   height: box.height,
 });
-const stars = Array.from({ length: 36 }, (_, index) => ({
-  x: (index * 47 + 9) % 100,
-  y: (index * 31 + 13) % 100,
-  size: index % 6 === 0 ? 2.4 : 1.3,
-}));
+// Four-point glints travel away from the newly released endpoint.
+const glints = Array.from({ length: 15 }, (_, i) => {
+  const angle = i * 2.4;
+  const distance = 16 + ((i * 13) % 35);
+  return {
+    dx: Math.cos(angle) * distance,
+    dy: Math.sin(angle) * distance * 0.72,
+    size: 3 + ((i * 7) % 9),
+    delay: (i % 4) * 0.06,
+  };
+});
 
 const ClientChrome = ({ state }: { state: ActOneState }) => (
   <>
@@ -420,6 +426,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
       data-testid="reasoning-panel"
       style={{
         ...bounds(box),
+        width: box.width + state.expansion,
         opacity: state.panel,
         transform: `translateX(${state.shake}px) scale(${state.panelScale})`,
         outlineColor:
@@ -456,7 +463,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
         style={{
           left: rail.x - box.x,
           top: rail.y - box.y - 16,
-          width: rail.width,
+          width: rail.width + state.expansion,
         }}
         role="slider"
         aria-label="推理强度"
@@ -467,7 +474,7 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
       >
         <div className="act1-slider-track">
           <div className="act1-slider-fill" style={{ width: fillWidth }} />
-          {state.fast ? (
+          {state.fast && !state.unlocked ? (
             <div className="act1-speed-streaks" style={{ width: fillWidth }}>
               {[0, 1, 2, 3].map((i) => (
                 <i
@@ -490,35 +497,51 @@ const ReasoningPanel = ({ state }: { state: ActOneState }) => {
               }}
             />
           ))}
-        </div>
-        {state.unlocked ? (
-          <div
-            className="act1-starfield"
-            style={{ width: fillWidth + 18 }}
-            aria-hidden="true"
-          >
-            {stars.map((star, index) => (
-              <i
-                key={index}
-                style={{
-                  left: `${star.x}%`,
-                  top: `${star.y}%`,
-                  width: star.size,
-                  height: star.size,
-                  opacity:
-                    0.3 + (Math.sin(state.time * 1.4 + index) + 1) * 0.22,
-                }}
+          {state.unlocked && (
+            <div
+              className="act1-limit-color"
+              style={{ opacity: state.colorMix }}
+            >
+              <span
+                className="act1-limit-sweep"
+                style={{ left: `${-35 + state.lightSweep * 145}%` }}
               />
-            ))}
-          </div>
-        ) : null}
+            </div>
+          )}
+        </div>
         <div
           className="act1-knob"
           data-testid="reasoning-knob"
           style={{ left: fillWidth }}
-        >
-          {state.unlocked ? '∞' : null}
-        </div>
+        />
+        {state.unlocked && state.sparkProgress < 1 && (
+          <div
+            className="act1-glints"
+            aria-hidden="true"
+            style={{ left: fillWidth }}
+          >
+            {glints.map(({ dx, dy, size, delay }, i) => {
+              const t = Math.max(
+                0,
+                (state.sparkProgress - delay) / (1 - delay),
+              );
+              const travel = 1 - (1 - t) ** 2;
+              return (
+                <i
+                  key={i}
+                  style={{
+                    width: size,
+                    height: size,
+                    left: dx * (0.25 + travel),
+                    top: dy * (0.25 + travel),
+                    opacity: state.sparkProgress >= delay ? (1 - t) ** 1.4 : 0,
+                    transform: `translate(-50%, -50%) rotate(${i * 17}deg) scale(${1 - t * 0.5})`,
+                  }}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -678,8 +701,5 @@ export const FutureClient = ({ state }: { state: ActOneState }) => (
     {state.permissionMenu > 0 ? <PermissionsMenu state={state} /> : null}
     {state.modelMenu > 0 && <ModelMenu state={state} />}
     {state.panel > 0 ? <ReasoningPanel state={state} /> : null}
-    {state.rupture > 0 ? (
-      <div className="act1-rupture" style={{ opacity: state.rupture * 0.1 }} />
-    ) : null}
   </>
 );

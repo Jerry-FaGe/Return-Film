@@ -122,7 +122,15 @@ test('two refused pulls stay inside the panel before the last pull breaks throug
   assert.equal(breakthrough.unlocked, true);
   assert.equal(breakthrough.model, 'GPT-42 Eschaton');
   assert.equal(breakthrough.effort, '∞');
-  assert.ok(breakthrough.sliderX > boundary);
+  assert.equal(breakthrough.sliderX, actOneLayout.rail.max);
+  const middle = stateAt(actOne.breakthrough + 0.16);
+  const released = stateAt(actOne.breakthrough + 0.35);
+  assert.ok(middle.expansion > 0 && middle.expansion < released.expansion);
+  assert.ok(released.sliderX > boundary);
+  for (const state of [middle, released, stateAt(12)]) {
+    assert.equal(state.sliderX, actOneLayout.rail.max + state.expansion);
+  }
+  assert.equal(stateAt(12).sparkProgress, 1);
   assert.equal(stateAt(actOne.breakthrough + 0.05).takeover, true);
 });
 

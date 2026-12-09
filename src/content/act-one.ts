@@ -90,7 +90,12 @@ const pointerPath: readonly Point[] = [
   { at: actOne.finalPull, x: layout.rail.max, y: layout.rail.y + 1 },
   { at: 10.32, x: layout.rail.max + 54, y: layout.rail.y - 2 },
   { at: 10.66, x: layout.rail.max + 66, y: layout.rail.y - 2 },
-  { at: actOne.breakthrough, x: escapedSliderX, y: layout.rail.y },
+  { at: actOne.breakthrough, x: layout.rail.max + 72, y: layout.rail.y },
+  {
+    at: actOne.breakthrough + 0.32,
+    x: escapedSliderX + 5,
+    y: layout.rail.y + 5,
+  },
   { at: 11.28, x: escapedSliderX, y: layout.rail.y },
   { at: 11.8, x: 1748, y: 889 },
   { at: 12.4, x: 1748, y: 889 },
@@ -154,13 +159,17 @@ export const getActOneState = (frame: number, fps: number) => {
         : 0)
     );
   }, 0);
+  const sinceBreak = time - actOne.breakthrough;
+  // The thumb resists the pointer until the panel yields at the detent.
+  const expansion = unlocked
+    ? (escapedSliderX - layout.rail.max) * ease(ramp(sinceBreak, 0, 0.32))
+    : 0;
   const sliderX =
     time < actOne.grab
       ? initialSliderX
       : unlocked
-        ? escapedSliderX
-        : Math.min(layout.rail.max, pointer.x) +
-          Math.max(0, pointer.x - layout.rail.max) * 0.26;
+        ? layout.rail.max + expansion
+        : Math.min(layout.rail.max, pointer.x);
   const levelIndex = Math.round(
     clamp01((sliderX - layout.rail.min) / (layout.rail.max - layout.rail.min)) *
       4,
@@ -193,7 +202,10 @@ export const getActOneState = (frame: number, fps: number) => {
     shake,
     unlocked,
     takeover: unlocked,
-    rupture: unlocked ? 1 - ramp(time, actOne.breakthrough, 0.5) : 0,
+    expansion,
+    sparkProgress: ramp(sinceBreak, 0, 0.48),
+    colorMix: ease(ramp(sinceBreak, 0.04, 0.25)),
+    lightSweep: ramp(sinceBreak, 0.24, 1.15),
     focusInput: time >= actOne.focusInput,
     input: actOne.question.slice(0, typedCount),
     caret:

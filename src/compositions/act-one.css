@@ -610,8 +610,7 @@
   color: #bcbcbc;
   font-size: 17px;
 }
-.act1-slider,
-.act1-starfield {
+.act1-slider {
   height: 32px;
 }
 .act1-slider {
@@ -666,48 +665,58 @@
   background: #cbe4ff;
 }
 .act1-reasoning.is-unlocked {
-  outline-color: #76658d;
-  background: #28252e;
+  --effort-blue: #d3b6ff;
   box-shadow:
-    0 14px 45px #0007,
-    0 0 36px #7755aa19;
-}
-.act1-reasoning.is-unlocked .act1-reasoning-heading strong {
-  color: #e0cfff;
-  font-size: 27px;
-  letter-spacing: 0.3px;
+    inset 0 0 0 1px #ffffff12,
+    0 8px 24px #0005,
+    0 0 28px #9662db19;
 }
 .act1-reasoning.is-unlocked .act1-slider-track {
-  overflow: visible;
-  background: #29243a;
+  box-shadow: 0 0 12px #a47fea38;
 }
-.act1-reasoning.is-unlocked .act1-slider-fill {
-  border-radius: 18px;
-  background: linear-gradient(90deg, #223959, #514078 66%, #9072ba);
-  box-shadow:
-    0 0 23px #8163bd66,
-    inset 0 0 12px #130d26;
+.act1-limit-color {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    #5ca9fb 0%,
+    #869af9 43%,
+    #b18cf6 72%,
+    #d599f0 100%
+  );
+}
+.act1-limit-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, #fff5, transparent);
 }
 .act1-reasoning.is-unlocked .act1-knob {
-  background: #e3d4f7;
-  border-color: #ede3ff;
+  background: #fff;
   box-shadow:
-    0 0 16px #b188d599,
-    0 0 42px #7a55b555;
+    0 0 8px #fff9,
+    0 0 18px #dca2f589;
 }
-.act1-starfield {
+.act1-glints {
   position: absolute;
-  left: 0;
-  top: 0;
-  height: 32px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: radial-gradient(ellipse at 70% 50%, #9d6ec03b, transparent 70%);
+  top: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px #e3b4ff);
 }
-.act1-starfield i {
+.act1-glints i {
   position: absolute;
-  background: #eee5ff;
-  border-radius: 50%;
+  background: #fff2ff;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
 }
 .act1-response {
   position: absolute;
@@ -863,13 +872,4 @@
   font-size: 26px;
   border-radius: 50%;
   background: #352222;
-}
-.act1-rupture {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, transparent 76%, #947abb 76.15%, transparent 76.4%),
-    #9d83bd;
-  pointer-events: none;
-  mix-blend-mode: screen;
 }
