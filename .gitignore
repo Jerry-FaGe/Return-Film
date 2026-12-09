@@ -2,7 +2,6 @@ node_modules/
 out/
 output/
 .playwright-mcp/
-/permission-tuner*.html
 .cache/
 *.tsbuildinfo
 *.log

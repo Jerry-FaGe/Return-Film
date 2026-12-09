@@ -346,21 +346,25 @@
   place-items: center;
   color: #d4d4d4;
 }
-.act1-permission {
+.act1-permission,
+.act1-inference {
   position: absolute;
-  left: 57px;
-  bottom: 15px;
-  height: 38px;
+  bottom: 13px;
+  justify-content: center;
   display: flex;
   align-items: center;
+  padding: 0 14px;
+  border-radius: 999px;
+}
+.act1-permission {
+  left: 53px;
   gap: 8px;
-  padding: 0 10px;
   color: #bcbcbc;
   font-size: 18px;
-  border-radius: 7px;
 }
-.act1-permission.is-open {
-  background: #ffffff0a;
+.act1-permission.is-highlighted,
+.act1-inference.is-highlighted {
+  background: #ffffff0d;
 }
 .act1-permission.is-on {
   color: var(--film-permission-accent);
@@ -398,29 +402,22 @@
   text-shadow: 2px 0 #77e7f2;
 }
 .act1-inference {
-  position: absolute;
   right: 110px;
-  bottom: 15px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #e0e0e0;
-  font-size: 18px;
-  padding: 0 10px;
-  border-radius: 7px;
-}
-.act1-inference.is-open {
-  background: #ffffff0c;
+  gap: 5px;
+  color: #f5f5f5;
+  font-size: 19px;
+  font-weight: 500;
 }
 .act1-current-effort {
-  color: #adadad;
+  color: #aaa;
 }
 .act1-fast-indicator {
-  color: #dedede;
+  color: #fff;
 }
-.act1-inference.is-unlocked {
-  color: #c6b8e5;
+.act1-inference.is-unlocked .act1-current-effort {
+  color: #aa72ff;
+  font-size: 28px;
+  line-height: 1;
 }
 .act1-microphone {
   position: absolute;
@@ -551,54 +548,23 @@
 .act1-permission-option.is-hovered {
   background: #ffffff08;
 }
-.act1-model-menu,
 .act1-reasoning {
   position: absolute;
   z-index: 4;
   color: #eee;
-  background: #303030;
-  border-radius: 20px;
-  box-shadow:
-    inset 0 0 0 1px #ffffff0f,
-    0 8px 24px #0005,
-    0 2px 6px #0003;
-}
-.act1-model-menu {
-  padding: 8px;
-  border-radius: 14px;
-  font-size: 18px;
-}
-.act1-model-default {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 11px 9px;
-  height: 66px;
-  border-bottom: 1px solid #ffffff14;
-}
-.act1-model-default small {
-  display: block;
-  font-size: 15px;
-  color: #aaa;
-  margin-top: 2px;
-}
-.act1-model-option {
-  margin-top: 5px;
-  padding: 8px 11px;
-  border-radius: 8px;
-}
-.act1-model-option.is-hovered {
-  background: #ffffff10;
-}
-.act1-reasoning {
   transform-origin: 78% 100%;
-  --effort-blue: #68aaff;
+  --effort-color: #309dff;
+  background: #2e2d2d;
+  border-radius: 24px;
   outline: 1px solid transparent;
+  box-shadow:
+    inset 0 0 0 1px #494848,
+    0 4px 12px #0002;
 }
 .act1-fast,
 .act1-reset {
   position: absolute;
-  top: 14px;
+  top: 11px;
   width: 40px;
   height: 40px;
   display: grid;
@@ -606,39 +572,45 @@
   color: #aaa;
 }
 .act1-fast {
-  left: 13px;
-}
-.act1-fast.is-on {
-  color: var(--effort-blue);
+  left: 8px;
 }
 .act1-reset {
-  right: 12px;
+  right: 8px;
+}
+.act1-fast.is-on {
+  color: var(--effort-color);
 }
 .act1-reasoning-heading {
   position: absolute;
   top: 17px;
-  left: 54px;
-  right: 54px;
+  left: 50px;
+  right: 50px;
   text-align: center;
 }
 .act1-reasoning-heading strong {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 23px;
-  line-height: 31px;
-  font-weight: 550;
-  color: var(--effort-blue);
-}
-.act1-reasoning-heading > span {
   display: block;
-  margin-top: 3px;
-  color: #bcbcbc;
-  font-size: 17px;
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--effort-color);
 }
-.act1-slider {
-  height: 32px;
+.act1-reasoning.is-unlocked .act1-reasoning-heading strong {
+  font-size: 40px;
+  line-height: 34px;
+}
+.act1-model-selector {
+  display: inline-block;
+  position: relative;
+  margin-top: 1px;
+  font-size: 18px;
+  line-height: 24px;
+  color: #b7b6b6;
+}
+.act1-model-selector svg {
+  position: absolute;
+  left: calc(100% + 3px);
+  top: 50%;
+  transform: translateY(-50%);
 }
 .act1-slider {
   position: absolute;
@@ -646,85 +618,59 @@
 .act1-slider-track {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
-  background: #484848;
+  border-radius: 999px;
+  background: #434242;
+  box-shadow: inset 0 0 0 1px #ffffff0b;
   overflow: hidden;
 }
 .act1-slider-fill {
   height: 100%;
-  border-radius: 16px 0 0 16px;
-  background: linear-gradient(90deg, #498fe5, #68aeff);
+  background: #3a83f7;
 }
 .act1-slider-tick {
   position: absolute;
-  top: 13px;
+  top: 50%;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff38;
-  transform: translateX(-50%);
+  background: #777676;
+  transform: translate(-50%, -50%);
 }
 .act1-knob {
   position: absolute;
   top: 50%;
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #f5f5f5;
-  box-shadow: 0 1px 3px #0003;
+  background: #fff;
+  border: 1px solid #dedede;
   transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  color: #4b386f;
 }
-.act1-speed-streaks {
+.act1-rail-specks {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 16px 0 0 16px;
 }
-.act1-speed-streaks > i {
+.act1-rail-specks i {
   position: absolute;
-  width: 18px;
-  height: 1px;
-  border-radius: 2px;
-  background: #cbe4ff;
+  border-radius: 50%;
+  background: #f1eaff;
 }
 .act1-reasoning.is-unlocked {
-  --effort-blue: #d3b6ff;
-  box-shadow:
-    inset 0 0 0 1px #ffffff12,
-    0 8px 24px #0005,
-    0 0 28px #9662db19;
-}
-.act1-reasoning.is-unlocked .act1-slider-track {
-  box-shadow: 0 0 12px #a47fea38;
+  --effort-color: #a05aff;
 }
 .act1-limit-color {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    95deg,
-    #5ca9fb 0%,
-    #869af9 43%,
-    #b18cf6 72%,
-    #d599f0 100%
-  );
+  background: linear-gradient(95deg, #2849da, #a575ff 60%, #906bff);
 }
 .act1-starfield {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background:
-    radial-gradient(ellipse at 70% 50%, #9d6ec03b, transparent 70%),
-    linear-gradient(90deg, #223959, #514078 66%, #9072ba);
-  box-shadow: inset 0 0 12px #130d26;
-}
-.act1-starfield i {
-  position: absolute;
-  border-radius: 50%;
-  background: #eee5ff;
+    radial-gradient(ellipse at 63% 28%, #ba8aff77, transparent 62%),
+    linear-gradient(95deg, #2849da, #7864ed 39%, #a373ff 65%, #8969f4);
+  box-shadow: inset 0 -3px 8px #352a8826;
 }
 .act1-limit-sweep {
   position: absolute;
@@ -732,12 +678,6 @@
   bottom: 0;
   width: 32%;
   background: linear-gradient(90deg, transparent, #fff5, transparent);
-}
-.act1-reasoning.is-unlocked .act1-knob {
-  background: #fff;
-  box-shadow:
-    0 0 8px #fff9,
-    0 0 18px #dca2f589;
 }
 .act1-glints {
   position: absolute;

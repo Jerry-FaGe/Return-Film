@@ -11,6 +11,39 @@ import {
 const fps = 60;
 const stateAt = (seconds) => getActOneState(Math.round(seconds * fps), fps);
 
+test('capsules highlight on approach before the click and both popovers share the permission gap', () => {
+  for (const [arrival, click, hover, open, capsule, popup] of [
+    [
+      1.17,
+      actOne.openPermission,
+      'permissionButtonHover',
+      'permissionMenu',
+      actOneLayout.permissionCapsule,
+      actOneLayout.permissionMenu,
+    ],
+    [
+      3.46,
+      actOne.openPanel,
+      'modelButtonHover',
+      'panel',
+      actOneLayout.modelCapsule,
+      actOneLayout.reasoning,
+    ],
+  ]) {
+    assert.equal(stateAt(arrival - 0.6)[hover], false);
+    for (
+      let frame = Math.ceil(arrival * fps);
+      frame < Math.round(click * fps);
+      frame++
+    ) {
+      const state = getActOneState(frame, fps);
+      assert.equal(state[hover], true);
+      assert.equal(state[open], 0);
+    }
+    assert.equal(capsule.y - (popup.y + popup.height), 6);
+  }
+});
+
 test('opening permissions leaves the mode unchanged until the full-access option is selected', () => {
   const menu = stateAt(actOne.openPermission + 0.2);
   assert.equal(menu.permissionMenu, 1);
@@ -132,9 +165,10 @@ test('two refused pulls stay inside the panel before the last pull breaks throug
   for (const refusalAt of actOne.refusals) {
     const rejected = stateAt(refusalAt);
     assert.ok(rejected.refusal > 0.5);
-    assert.ok(rejected.sliderX < boundary);
+    assert.equal(rejected.sliderX, actOneLayout.rail.max);
+    assert.equal(rejected.expansion, 0);
     assert.equal(rejected.unlocked, false);
-    assert.equal(rejected.model, 'GPT-10');
+    assert.equal(rejected.model, 'GPT-10 Galaxy');
     assert.equal(rejected.effort, 'Max');
     assert.equal(stateAt(refusalAt + 0.6).refusal, 0);
   }
@@ -147,9 +181,13 @@ test('two refused pulls stay inside the panel before the last pull breaks throug
   const released = stateAt(actOne.breakthrough + 0.35);
   assert.ok(middle.expansion > 0 && middle.expansion < released.expansion);
   assert.ok(released.sliderX > boundary);
-  for (const state of [middle, released, stateAt(12)]) {
-    assert.equal(state.sliderX, actOneLayout.rail.max + state.expansion);
-  }
+  const rail = actOneLayout.rail;
+  assert.equal(rail.max + rail.height / 2, rail.x + rail.width);
+  assert.ok(
+    middle.sliderX > breakthrough.sliderX && middle.sliderX < released.sliderX,
+  );
+  assert.equal(released.sliderX, rail.max + released.expansion);
+  assert.equal(stateAt(12).sliderX, released.sliderX);
   assert.equal(stateAt(12).sparkProgress, 1);
   assert.equal(stateAt(actOne.breakthrough + 0.05).takeover, true);
 });

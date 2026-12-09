@@ -11,8 +11,7 @@ export const actOne = {
   openPermission: 1.35,
   permission: 2.5,
   closePermission: 2.68,
-  openModels: 3.65,
-  openPanel: 4.45,
+  openPanel: 3.65,
   fast: 5.0,
   grab: 5.45,
   reachMax: 6.55,
@@ -38,17 +37,36 @@ export const actOne = {
 } as const;
 
 // Film-space coordinates, shared by the controls and the performed cursor.
+const permissionMenu = { x: 642, y: 682, width: 482, height: 244 } as const;
+const popoverBottom = permissionMenu.y + permissionMenu.height;
+const reasoningTop = popoverBottom - 145;
+const capsuleHeight = 42;
+const capsuleTop = popoverBottom + 6;
+
 export const actOneLayout = {
   composer: { x: 584, y: 844, width: 1112, height: 144 },
-  permissionMenu: { x: 642, y: 682, width: 482, height: 244 },
-  modelMenu: { x: 1342, y: 797, width: 244, height: 132 },
-  modelOption: { x: 1458, y: 899 },
-  reasoning: { x: 1262, y: 779, width: 324, height: 150 },
-  rail: { x: 1280, y: 888, width: 288, min: 1296, max: 1552 },
+  permissionMenu,
+  permissionCapsule: {
+    x: 638,
+    y: capsuleTop,
+    width: 150,
+    height: capsuleHeight,
+  },
+  modelCapsule: { x: 1360, y: capsuleTop, width: 225, height: capsuleHeight },
+  panelExtension: 112,
+  reasoning: { x: 1203, y: reasoningTop, width: 383, height: 145 },
+  rail: {
+    x: 1222,
+    y: reasoningTop + 108,
+    width: 345,
+    min: 1240,
+    max: 1549,
+    height: 36,
+  },
   permissionButton: { x: 733, y: 954 },
   fullAccessOption: { x: 833, y: 886 },
-  reasoningButton: { x: 1487, y: 954 },
-  fastButton: { x: 1295, y: 813 },
+  reasoningButton: { x: 1535, y: 954 },
+  fastButton: { x: 1231, y: reasoningTop + 31 },
   input: { x: 1016, y: 881 },
 } as const;
 
@@ -68,7 +86,7 @@ const initialSliderX =
 const detentContacts = [351 / 60, 367 / 60, actOne.reachMax] as const;
 const detentSpacing =
   (layout.rail.max - layout.rail.min) / (reasoningLevels.length - 1);
-const escapedSliderX = layout.rail.max + 112;
+const escapedSliderX = layout.rail.max + layout.panelExtension;
 const pointerPath: readonly Point[] = [
   { at: 0, x: 1084, y: 628 },
   { at: 0.55, x: 1084, y: 628 },
@@ -78,8 +96,6 @@ const pointerPath: readonly Point[] = [
   { at: 2.72, ...layout.fullAccessOption },
   { at: 3.46, ...layout.reasoningButton },
   { at: 3.88, ...layout.reasoningButton },
-  { at: 4.25, ...layout.modelOption },
-  { at: actOne.openPanel, ...layout.modelOption },
   { at: 4.9, ...layout.fastButton },
   { at: actOne.fast + 0.08, ...layout.fastButton },
   { at: 5.38, x: initialSliderX, y: layout.rail.y },
@@ -150,6 +166,18 @@ export const pointerAt = (time: number): { x: number; y: number } => {
   return { x: previous.x, y: previous.y };
 };
 
+const insideCapsule = (
+  pointer: { x: number; y: number },
+  box: { x: number; y: number; width: number; height: number },
+) => {
+  const radius = box.height / 2;
+  const nearestX = Math.max(
+    box.x + radius,
+    Math.min(pointer.x, box.x + box.width - radius),
+  );
+  return Math.hypot(pointer.x - nearestX, pointer.y - box.y - radius) <= radius;
+};
+
 const reveal = (
   time: number,
   cue: { text: string; start: number; step: number },
@@ -159,7 +187,6 @@ const takeoverGlitch: readonly number[] = [7, -5, 9, 3, 0, -6, 4, -2, 0, 3, -1];
 const clickTimes = [
   actOne.openPermission,
   actOne.permission,
-  actOne.openModels,
   actOne.openPanel,
   actOne.fast,
   actOne.focusInput,
@@ -204,9 +231,8 @@ export const getActOneState = (frame: number, fps: number) => {
   );
   const glitchShift = takeoverGlitch[glitchStep] ?? 0;
   // The thumb resists the pointer until the panel yields at the detent.
-  const expansion = unlocked
-    ? (escapedSliderX - layout.rail.max) * ease(ramp(sinceBreak, 0, 0.32))
-    : 0;
+  const release = unlocked ? ease(ramp(sinceBreak, 0, 0.32)) : 0;
+  const expansion = layout.panelExtension * release;
   const sliderX =
     time < actOne.grab
       ? initialSliderX
@@ -223,14 +249,14 @@ export const getActOneState = (frame: number, fps: number) => {
     pressed:
       clickTimes.some((at) => time >= at && time < at + 0.12) ||
       (time >= actOne.grab && time < actOne.breakthrough + 0.45),
+    permissionButtonHover: insideCapsule(pointer, layout.permissionCapsule),
+    modelButtonHover: insideCapsule(pointer, layout.modelCapsule),
     permission: time >= actOne.permission,
     permissionMenu:
       ramp(time, actOne.openPermission, 0.16) *
       (1 - ramp(time, actOne.closePermission, 0.12)),
     permissionHover: time >= 2.02 && time < actOne.closePermission,
     fast: time >= actOne.fast,
-    modelMenu:
-      time < actOne.openPanel ? ramp(time, actOne.openModels, 0.12) : 0,
     panel:
       ramp(time, actOne.openPanel, 0.18) *
       (1 - ramp(time, actOne.focusInput, 0.14)),
@@ -238,7 +264,7 @@ export const getActOneState = (frame: number, fps: number) => {
     sliderX,
     levelIndex,
     effort: unlocked ? '∞' : reasoningLevels[levelIndex]!,
-    model: unlocked ? 'GPT-42 Eschaton' : 'GPT-10',
+    model: unlocked ? 'GPT-42 Eschaton' : 'GPT-10 Galaxy',
     refusal,
     shake: refusalShake + tremor + recoil,
     glitchShift,
