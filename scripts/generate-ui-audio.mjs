@@ -83,25 +83,6 @@ writeWave('detent.wav', 0.075, (time) => {
   return (edge + contact) * fade(time, 0.075, 0.0007, 0.012);
 });
 
-// A rising servo sweep follows the opening rail. The resonator catches when
-// the panel reaches full width at 320 ms and rings down into the existing hum.
-const ventNoise = noiseSource(4281);
-let vent = 0;
-writeWave('expand.wav', 0.85, (time) => {
-  const travel = Math.min(time, 0.32);
-  const phase = 260 * travel + 1050 * travel * travel;
-  vent += (ventNoise() - vent) * 0.26;
-  const sweep =
-    (0.32 * sine(1, phase) + 0.12 * sine(1.63, phase) + vent * 0.52) *
-    fade(time, 0.32, 0.055, 0.045);
-  const latch = Math.max(0, time - 0.32);
-  const ring =
-    (0.32 * sine(1120, latch) + 0.13 * sine(1835, latch)) *
-    Math.exp(-latch * 10) *
-    fade(latch, 0.53, 0.005, 0.12);
-  return sweep + ring;
-});
-
 const humNoise = noiseSource(2038);
 let lowNoise = 0;
 writeWave('hum.wav', 4.9, (time) => {

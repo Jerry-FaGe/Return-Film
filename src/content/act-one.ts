@@ -322,8 +322,8 @@ export const audioCues = [
   {
     at: actOne.breakthrough,
     file: 'expand.wav',
-    duration: 0.85,
-    volume: 0.64,
+    duration: 0.34,
+    volume: 0.5,
     rate: 1,
   },
   {

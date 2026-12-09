@@ -9,6 +9,8 @@
 
 `drag.wav`、`refuse.wav`、`break.wav`、`hum.wav` 为本工程脚本合成的临时声音，代码见 `scripts/generate-ui-audio.mjs`。可运行 `npm run audio:generate` 重建，输出为 48 kHz / 16-bit / 单声道 WAV。它们分别表示拖动摩擦、系统拒绝、突破卡扣与装置低频嗡鸣；没有加入背景音乐。
 
-新增的 `detent.wav` 与 `expand.wav` 同样由上述脚本原创合成。前者是短促的弹簧卡点声，随三个实际落档点略微提高音高。后者是随轨道伸展的上行机械扫音，在展开到位的 320 毫秒处接一声金属余响，与原有破限卡扣、低频嗡鸣叠放。
+逐档吸附用的 `detent.wav` 也由同一脚本合成，每个落档点触发一次短促的弹簧卡点声。
+
+V14 的 `expand.wav` 取自 Qvantor 的 [UI Hover Micro Swish](https://freesound.org/people/Qvantor/sounds/878248/)（CC0）。本次审阅使用 HQ MP3 试听素材，合并为单声道、裁去静音，降速至 0.34 秒，衰减 1 kHz 以上的高频，并做 10 毫秒淡入、30 毫秒淡出。成品为 48 kHz、16-bit PCM。该文件独立于系统音生成脚本。
 
 声画使用 `src/content/act-one.ts` 中的同一组秒数定位到帧。初次选材记录：键盘素材约 1,255 次下载、4.8/5（15 个评分）；鼠标素材约 8,978 次下载、4.6/5（158 个评分）。数值仅是选材时的参考，素材长度与实际动作是否相符优先于热度。
