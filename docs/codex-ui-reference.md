@@ -52,7 +52,7 @@
 
 ### Windows 桌面权限框的实际调用链
 
-本机用户设置选择默认字体。权限菜单的中文观感以用户对照选出的 Noto Sans SC 为参照，Windows 已安装该可变字体。影片指定 Segoe UI 排西文、Noto Sans SC 排中文。这是影片的字体选择；静态资源只能确认宿主使用继承的 UI 字体栈，无法单独证明正在运行的 Codex 对每个汉字的实际选字。
+本机 Codex 使用默认字体设置。对照权限菜单里的中文字形后，我们为影片选用了 Noto Sans SC，西文沿用 Segoe UI。Windows 已安装 Noto Sans SC 可变字体。客户端的静态资源能确认菜单继承了界面字体栈。至于运行时每个汉字实际用了哪款字体，单凭这些资源还无法确定。
 
 权限选项从 `420138.60f634bb0f.js` 的 `PermissionsModeDropdown` 进入 `ZgGf` 的 Item（`766965.5c9c8179e0.js`）。行基础样式在 `729a7f9e70ed.css` 的 `itemBase-Uk8vyp`。Electron 宿主覆盖见 `1fb245946cf5.css` 的 `data-codex-window-type=electron`。前表的共享 descriptive 菜单属于另一个组件，优先使用这条调用链。
 
