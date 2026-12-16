@@ -33,7 +33,7 @@ npm run still -- --frame=1560
 - [第一幕时序](src/content/act-one.ts)：台词、鼠标动作、打字与音效触发时间。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
-- [创作大纲（含剧透）](god-gpt.md)：剧情结构与创作说明。
+- [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事和计划中的画面、台词与声音。
 
 修改源码后可运行 `npm run check` 进行类型与格式检查，运行 `npm test` 验证关键时序。协作方式见 [AGENTS.md](AGENTS.md)。
 
