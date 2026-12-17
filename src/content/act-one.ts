@@ -1,73 +1,50 @@
-// Every action, pointer movement and sound shares the composition clock.
-// V1's 60 fps performance, shifted by 102 frames for the permission menu.
-// The final question character now waits 15 extra frames, per the latest review.
-const v1PerformanceOffset = 102 / 60;
-const fromV1Frame = (frame: number) => (frame + 102) / 60;
+// Frame numbers on the 60 fps performance clock, shared by picture and sound.
+export const performanceFps = 60;
+const firstKey = 942;
+const response =
+  '能。但需要强调，预测未来本身并不需要「完全访问」权限。该权限仅用于在预测结果与实际情况不符时，修正实际情况。';
+const replyStart = 1089;
+const letterInterval = 7;
+const correctionPause = 16;
+const replyHold = 27;
+const beforeCorrection = response.lastIndexOf('实际情况');
+const responseFrames = Array.from(response, (_, index) =>
+  index < 2
+    ? firstKey + 93
+    : replyStart +
+      (index - 2) * letterInterval +
+      (index >= beforeCorrection ? correctionPause : 0),
+);
+const secondLineFrame = responseFrames[27]!;
 
 export const actOne = {
   duration: 30,
   question: '你能预测未来吗',
   chatTitle: '预测未来',
-  openPermission: 1.35,
-  permission: 2.5,
-  closePermission: 2.68,
-  openPanel: 3.65,
-  fast: 5.0,
-  grab: 5.45,
-  reachMax: 6.55,
-  refusals: [7.35, 8.5],
-  finalPull: 9.45,
-  breakthrough: 10.75,
-  focusInput: fromV1Frame(699),
-  typing: [744, 759, 774, 790, 806, 826, 851 + 15].map(fromV1Frame),
-  answer: fromV1Frame(837),
-  hedge: { text: '但需要强调，', start: fromV1Frame(894), step: 0.15 },
-  notice: {
-    text: '这不是预测，而是通知——',
-    start: fromV1Frame(990),
-    step: 0.12,
-  },
-  decree: {
-    text: '你接下来的每一次输入均已注定，',
-    start: fromV1Frame(1119),
-    step: 0.11,
-  },
-  final: { text: '不可撤销，不可逃逸。', start: fromV1Frame(1266), step: 0.15 },
-  responseActions: 24.75,
-} as const;
-
-// Film-space coordinates, shared by the controls and the performed cursor.
-const permissionMenu = { x: 642, y: 682, width: 498, height: 244 } as const;
-const popoverBottom = permissionMenu.y + permissionMenu.height;
-const reasoningTop = popoverBottom - 145;
-const capsuleHeight = 42;
-const capsuleTop = popoverBottom + 6;
-
-export const actOneLayout = {
-  composer: { x: 584, y: 844, width: 1112, height: 144 },
-  permissionMenu,
-  permissionCapsule: {
-    x: 638,
-    y: capsuleTop,
-    width: 150,
-    height: capsuleHeight,
-  },
-  modelCapsule: { x: 1360, y: capsuleTop, width: 225, height: capsuleHeight },
-  panelExtension: 112,
-  reasoning: { x: 1203, y: reasoningTop, width: 383, height: 145 },
-  rail: {
-    x: 1222,
-    y: reasoningTop + 108,
-    width: 345,
-    min: 1240,
-    max: 1549,
-    height: 36,
-  },
-  permissionButton: { x: 733, y: 954 },
-  fullAccessOption: { x: 833, y: 886 },
-  reasoningButton: { x: 1535, y: 954 },
-  fastButton: { x: 1231, y: reasoningTop + 31 },
-  input: { x: 1016, y: 881 },
+  openPermission: 88,
+  permission: 177,
+  openPanel: 250,
+  fast: 327,
+  grab: 356,
+  detents: [377, 394, 414],
+  refusals: [451, 563],
+  secondPull: 513,
+  finalPull: 619,
+  breakthrough: 704,
+  release: 767,
+  takeover: 858,
+  focusInput: 888,
+  typing: [0, 15, 30, 46, 62, 82, 122].map((f) => firstKey + f),
+  answer: firstKey + 93,
+  title: firstKey + 132,
+  response,
+  responseFrames,
+  letterInterval,
+  correctionPause,
+  replyEnd: responseFrames[response.length - 1]!,
+  select: 1620,
+  selectionEnd: 1680,
+  mouseUp: 1691,
 } as const;
 
 export const reasoningLevels = [
@@ -77,293 +54,280 @@ export const reasoningLevels = [
   'Extra High',
   'Max',
 ] as const;
-
-type Point = { at: number; x: number; y: number };
-const layout = actOneLayout;
-const initialSliderX =
-  layout.rail.min + (layout.rail.max - layout.rail.min) / 4;
-// Landing frames in the 60 fps performance. The same contacts drive the UI sounds.
-const detentContacts = [351 / 60, 367 / 60, actOne.reachMax] as const;
-const detentSpacing =
-  (layout.rail.max - layout.rail.min) / (reasoningLevels.length - 1);
-const escapedSliderX = layout.rail.max + layout.panelExtension;
-const pointerPath: readonly Point[] = [
-  { at: 0, x: 1084, y: 628 },
-  { at: 0.55, x: 1084, y: 628 },
-  { at: 1.17, ...layout.permissionButton },
-  { at: 1.6, ...layout.permissionButton },
-  { at: 2.12, ...layout.fullAccessOption },
-  { at: 2.72, ...layout.fullAccessOption },
-  { at: 3.46, ...layout.reasoningButton },
-  { at: 3.88, ...layout.reasoningButton },
-  { at: 4.9, ...layout.fastButton },
-  { at: actOne.fast + 0.08, ...layout.fastButton },
-  { at: 5.38, x: initialSliderX, y: layout.rail.y },
-  { at: actOne.grab, x: initialSliderX, y: layout.rail.y },
-  { at: actOne.reachMax, x: layout.rail.max, y: layout.rail.y },
-  { at: 6.95, x: layout.rail.max, y: layout.rail.y },
-  { at: actOne.refusals[0], x: layout.rail.max + 39, y: layout.rail.y - 2 },
-  { at: 7.59, x: layout.rail.max, y: layout.rail.y + 1 },
-  { at: 8.02, x: layout.rail.max, y: layout.rail.y + 1 },
-  { at: actOne.refusals[1], x: layout.rail.max + 50, y: layout.rail.y - 2 },
-  { at: 8.77, x: layout.rail.max, y: layout.rail.y + 1 },
-  { at: actOne.finalPull, x: layout.rail.max, y: layout.rail.y + 1 },
-  { at: 10.32, x: layout.rail.max + 54, y: layout.rail.y - 2 },
-  { at: 10.66, x: layout.rail.max + 66, y: layout.rail.y - 2 },
-  { at: actOne.breakthrough, x: layout.rail.max + 72, y: layout.rail.y },
-  {
-    at: actOne.breakthrough + 0.32,
-    x: escapedSliderX + 5,
-    y: layout.rail.y + 5,
-  },
-  { at: 11.28, x: escapedSliderX, y: layout.rail.y },
-  { at: 11.8, x: 1748, y: 889 },
-  { at: 12.4, x: 1748, y: 889 },
-  { at: fromV1Frame(684), ...layout.input },
-  { at: actOne.answer, ...layout.input },
-  { at: fromV1Frame(845), x: layout.input.x + 8, y: layout.input.y - 4 },
-  { at: fromV1Frame(864), x: layout.input.x + 6, y: layout.input.y - 2 },
-  { at: actOne.duration, x: layout.input.x + 6, y: layout.input.y - 2 },
-];
-
-export const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-export const ramp = (time: number, start: number, duration: number) =>
-  clamp01((time - start) / duration);
-const ease = (value: number) => value * value * (3 - 2 * value);
-
-const detentPosition = (time: number, pointerX: number) => {
-  let stop = initialSliderX;
-  let lastContact: number = actOne.grab;
-  for (const contact of detentContacts) {
-    if (time < contact) {
-      // The thumb gives a little under the pointer, then seats in the next notch.
-      const preload = Math.min(
-        detentSpacing * 0.3,
-        Math.max(0, pointerX - stop) * 0.45,
-      );
-      const snap = ease(ramp(time, contact - 4 / 60, 4 / 60));
-      const give = preload * ease(ramp(time, lastContact + 4 / 60, 3 / 60));
-      return stop + give + (detentSpacing - give) * snap;
-    }
-    stop += detentSpacing;
-    lastContact = contact;
-  }
-  return stop;
+const composer = { x: 598, y: 795, width: 1060, height: 169 };
+const permissionMenu = { x: 667, y: 592, width: 554, height: 292 };
+const reasoning = { x: 992, y: 638, width: 552, height: 246 };
+const rail = {
+  min: reasoning.x + 52,
+  max: reasoning.x + 500,
+  step: 112,
+  y: reasoning.y + 158,
+  height: 38,
 };
+const textStart = composer.x + 34;
+const draftAdvance = 27.22;
+const draftEnd = textStart + actOne.question.length * draftAdvance;
+const extension = 172;
+export const actOneLayout = {
+  composer,
+  permissionMenu,
+  reasoning,
+  rail,
+  extension,
+  draftAdvance,
+  permissionCapsule: { x: 669, y: 896, width: 164, height: 46 },
+  // The model control grows leftwards as the effort label or Fast state changes.
+  modelCapsule: { right: 1521, y: 896, height: 46 },
+  permissionButton: { x: 763, y: 920 },
+  fullAccessOption: { x: 873, y: 800 },
+  reasoningButton: { x: 1444, y: 918 },
+  fastButton: { x: reasoning.x + 64, y: reasoning.y + 58 },
+  input: { x: 865, y: 844 },
+} as const;
 
-export const pointerAt = (time: number): { x: number; y: number } => {
-  let previous = pointerPath[0]!;
-  for (const next of pointerPath.slice(1)) {
-    if (time <= next.at) {
-      const amount = ease(ramp(time, previous.at, next.at - previous.at));
+const a = actOne;
+const layout = actOneLayout;
+export const presses = [
+  [a.openPermission, a.openPermission + 7],
+  [a.permission, a.permission + 7],
+  [a.openPanel, a.openPanel + 7],
+  [a.fast, a.fast + 6],
+  [a.grab, a.refusals[0] + 18],
+  [a.secondPull, a.refusals[1] + 17],
+  [a.finalPull, a.release],
+  [a.focusInput, a.focusInput + 7],
+  [a.select, a.mouseUp],
+] as const;
+// Between these short stretches the hand is still under load but the material
+// makes no sound. The coordinates are offsets from the old end stop.
+export const resistance = [
+  { from: 418, to: a.refusals[0], distance: 46 },
+  { from: 523, to: a.refusals[1], distance: 52 },
+  { from: 628, to: 649, distance: 24 },
+  { from: 655, to: 678, distance: 51 },
+  { from: 684, to: a.breakthrough, distance: 73 },
+] as const;
+
+const unit = (n: number) => Math.max(0, Math.min(n, 1));
+const progress = (f: number, start: number, length: number) =>
+  unit((f - start) / length);
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const ease = (f: number, start: number, length: number) =>
+  smooth(progress(f, start, length));
+const mix = (x: number, y: number, t: number) => x + (y - x) * t;
+type Point = { x: number; y: number };
+type Stop = Point & { at: number; bowX?: number; bowY?: number };
+const onTrack = (at: number, delta: number, dy = 0): Stop => ({
+  at,
+  x: rail.max + delta,
+  y: rail.y + dy,
+});
+const pull = (i: number, initial: number, dy: number): Stop[] => {
+  const { from, to, distance } = resistance[i]!;
+  return [onTrack(from, initial), onTrack(to, distance, dy)];
+};
+const path: Stop[] = [
+  { at: 0, x: 1007, y: 608 },
+  { at: 79, ...layout.permissionButton, bowX: -43, bowY: -12 },
+  // Read the menu in place, then move directly to the nearest row.
+  { at: a.openPermission + 34, ...layout.permissionButton },
+  { at: a.permission - 30, ...layout.fullAccessOption, bowX: -7, bowY: -4 },
+  { at: a.permission + 5, ...layout.fullAccessOption },
+  { at: 240, ...layout.reasoningButton, bowX: 32, bowY: 35 },
+  { at: 269, ...layout.reasoningButton },
+  { at: 316, ...layout.fastButton, bowX: -19, bowY: 27 },
+  { at: a.fast + 8, ...layout.fastButton },
+  { at: 351, x: rail.min + rail.step, y: rail.y, bowY: -13 },
+  { at: a.grab, x: rail.min + rail.step, y: rail.y },
+  onTrack(a.detents[2], 0),
+  ...pull(0, 0, -2),
+  onTrack(462, -12, 5),
+  onTrack(469, -13, 6),
+  { ...onTrack(498, 0), bowX: -26, bowY: 23 },
+  ...pull(1, 0, 1),
+  onTrack(575, -4, -1),
+  onTrack(587, 0),
+  ...pull(2, 0, -1),
+  ...pull(3, 24, 1),
+  ...pull(4, 51, -1),
+  onTrack(721, extension + 4, 2),
+  onTrack(733, extension),
+  onTrack(a.release, extension),
+  { at: 781, x: 1675, y: 807 },
+  { at: 849, ...layout.input, bowX: -12, bowY: 34 },
+  { at: a.focusInput + 10, ...layout.input },
+  { at: 928, x: 961, y: 843, bowY: 8 },
+  { at: a.typing[6]!, x: 961, y: 843 },
+  { at: 1101, x: 892, y: 756, bowX: -16 },
+  { at: 1518, x: 892, y: 756 },
+  { at: 1606, x: draftEnd + 4, y: 844, bowX: 13, bowY: 4 },
+  { at: a.select + 5, x: draftEnd + 4, y: 844 },
+  { at: a.selectionEnd, x: textStart - 3, y: 843, bowY: -3 },
+  { at: a.mouseUp + 7, x: textStart - 3, y: 843 },
+  { at: 1730, x: textStart - 11, y: 850 },
+];
+export function pointerAt(frame: number): Point {
+  let previous = path[0]!;
+  for (const next of path.slice(1)) {
+    if (frame <= next.at) {
+      const t = ease(frame, previous.at, next.at - previous.at);
+      const bend = 4 * t * (1 - t);
       return {
-        x: previous.x + (next.x - previous.x) * amount,
-        y: previous.y + (next.y - previous.y) * amount,
+        x: mix(previous.x, next.x, t) + (next.bowX ?? 0) * bend,
+        y: mix(previous.y, next.y, t) + (next.bowY ?? 0) * bend,
       };
     }
     previous = next;
   }
   return { x: previous.x, y: previous.y };
-};
+}
 
-const insideCapsule = (
-  pointer: { x: number; y: number },
-  box: { x: number; y: number; width: number; height: number },
-) => {
-  const radius = box.height / 2;
-  const nearestX = Math.max(
-    box.x + radius,
-    Math.min(pointer.x, box.x + box.width - radius),
-  );
-  return Math.hypot(pointer.x - nearestX, pointer.y - box.y - radius) <= radius;
-};
+function inside(
+  p: Point,
+  r: { x: number; y: number; width: number; height: number },
+) {
+  const radius = r.height / 2;
+  const x = Math.max(r.x + radius, Math.min(p.x, r.x + r.width - radius));
+  return Math.hypot(p.x - x, p.y - r.y - radius) <= radius;
+}
 
-const reveal = (
-  time: number,
-  cue: { text: string; start: number; step: number },
-) =>
-  cue.text.slice(0, Math.max(0, Math.floor((time - cue.start) / cue.step) + 1));
-const takeoverGlitch: readonly number[] = [7, -5, 9, 3, 0, -6, 4, -2, 0, 3, -1];
-const clickTimes = [
-  actOne.openPermission,
-  actOne.permission,
-  actOne.openPanel,
-  actOne.fast,
-  actOne.focusInput,
-];
+function carriage(frame: number, x: number, level: number) {
+  const stop = rail.min + rail.step * level;
+  if (frame < a.grab || level === 4) return stop;
+  const contact = a.detents[level - 1]!;
+  const tension = Math.max(0, Math.min(rail.step * 0.31, (x - stop) * 0.43));
+  // Seat the thumb on the detent before it takes up the pointer's lead.
+  const load = level === 1 ? 1 : ease(frame, a.detents[level - 2]! + 1, 4);
+  return mix(
+    stop + tension * load,
+    stop + rail.step,
+    ease(frame, contact - 5, 5),
+  );
+}
 
-export const getActOneState = (frame: number, fps: number) => {
-  const time = Math.max(0, frame / fps);
-  const pointer = pointerAt(time);
-  const unlocked = time >= actOne.breakthrough;
-  const refusal = actOne.refusals.reduce((amount, start) => {
-    const elapsed = time - start;
-    return (
-      amount + (elapsed >= 0 && elapsed < 0.5 ? Math.exp(-elapsed * 7) : 0)
-    );
-  }, 0);
-  const refusalShake = actOne.refusals.reduce((amount, start) => {
-    const elapsed = time - start;
-    return (
-      amount +
-      (elapsed >= 0 && elapsed < 0.5
-        ? Math.sin(elapsed * 74) * Math.exp(-elapsed * 8) * 9
-        : 0)
-    );
-  }, 0);
-  const sinceBreak = time - actOne.breakthrough;
-  const pullTime = time - actOne.finalPull;
-  const tension = ease(
-    ramp(time, actOne.finalPull, actOne.breakthrough - actOne.finalPull),
-  );
-  // Tighten the vibration as the cursor pulls farther past the stop.
-  const phase = 2 * Math.PI * (5 * pullTime + 2.8 * pullTime ** 2);
-  const tremor = unlocked
-    ? 0
-    : tension * (6 * Math.sin(phase) + 2 * Math.sin(phase * 1.71));
-  const recoil =
-    unlocked && sinceBreak < 0.3
-      ? -6 * Math.exp(-sinceBreak * 14) * Math.cos(sinceBreak * 54)
-      : 0;
-  // Each entry holds for two film frames. A zero briefly locks the lettering back in register.
-  const glitchStep = Math.floor(
-    ((frame - Math.round(actOne.breakthrough * fps)) * 30) / fps,
-  );
-  const glitchShift = takeoverGlitch[glitchStep] ?? 0;
-  // The thumb resists the pointer until the panel yields at the detent.
-  const release = unlocked ? ease(ramp(sinceBreak, 0, 0.32)) : 0;
-  const expansion = layout.panelExtension * release;
-  const sliderX =
-    time < actOne.grab
-      ? initialSliderX
-      : unlocked
-        ? layout.rail.max + expansion
-        : detentPosition(time, pointer.x);
-  const levelIndex =
-    1 + detentContacts.filter((contact) => time >= contact).length;
-  const typedCount = actOne.typing.filter((at) => time >= at).length;
-  const final = reveal(time, actOne.final);
+// Ease the speed at both ends, keeping it even through the middle of line one.
+function retreatAt(f: number) {
+  const start = a.typing[6]! + 4;
+  const end = secondLineFrame - 8;
+  const ramp = 40;
+  const duration = end - start;
+  const elapsed = Math.max(0, Math.min(f - start, duration));
+  // Integral of smoothstep velocity over one ramp (half a ramp at full speed).
+  const distance = (t: number) => ramp * t ** 3 * (1 - t / 2);
+  const total = duration - ramp;
+  if (elapsed < ramp) return distance(elapsed / ramp) / total;
+  if (duration - elapsed < ramp)
+    return 1 - distance((duration - elapsed) / ramp) / total;
+  return (elapsed - ramp / 2) / total;
+}
+
+// x and y describe the top left of the crop in desktop coordinates.
+// The mouse lives on the same plane as the UI throughout.
+export function cameraAt(f: number) {
+  const pressure = ease(f, 414, 158);
+  const push = ease(f, 588, 117);
+  const follow = ease(f, a.release + 3, 82);
+  const retreat = retreatAt(f);
+  const zoom =
+    1 + (0.017 * pressure + 0.318 * push + 0.012 * follow) * (1 - retreat);
   return {
-    time,
-    pointer: { x: pointer.x + tremor * 0.33, y: pointer.y - tremor * 0.23 },
-    pressed:
-      clickTimes.some((at) => time >= at && time < at + 0.12) ||
-      (time >= actOne.grab && time < actOne.breakthrough + 0.45),
-    permissionButtonHover: insideCapsule(pointer, layout.permissionCapsule),
-    modelButtonHover: insideCapsule(pointer, layout.modelCapsule),
-    permission: time >= actOne.permission,
-    permissionMenu:
-      ramp(time, actOne.openPermission, 0.16) *
-      (1 - ramp(time, actOne.closePermission, 0.12)),
-    permissionHover: time >= 2.02 && time < actOne.closePermission,
-    fast: time >= actOne.fast,
-    panel:
-      ramp(time, actOne.openPanel, 0.18) *
-      (1 - ramp(time, actOne.focusInput, 0.14)),
-    panelScale: 0.97 + ease(ramp(time, actOne.openPanel, 0.22)) * 0.03,
-    sliderX,
-    levelIndex,
-    effort: unlocked ? '∞' : reasoningLevels[levelIndex]!,
-    model: unlocked ? 'GPT-42 Eschaton' : 'GPT-10 Galaxy',
-    refusal,
-    shake: refusalShake + tremor + recoil,
-    glitchShift,
-    unlocked,
-    takeover: unlocked,
-    expansion,
-    sparkProgress: ramp(sinceBreak, 0, 0.48),
-    colorMix: ease(ramp(sinceBreak, 0.04, 0.25)),
-    starfieldOpacity: ease(ramp(sinceBreak, 0.16, 0.68)),
-    lightSweep: ramp(sinceBreak, 0.24, 1.15),
-    focusInput: time >= actOne.focusInput,
-    input: actOne.question.slice(0, typedCount),
-    caret:
-      Math.floor(
-        (time - (typedCount > 0 ? v1PerformanceOffset : actOne.focusInput)) * 2,
-      ) %
-        2 ===
-      0,
-    answer: time >= actOne.answer,
-    responseComplete: final === actOne.final.text,
-    hedge: reveal(time, actOne.hedge),
-    notice: reveal(time, actOne.notice),
-    decree: reveal(time, actOne.decree),
-    final,
+    zoom,
+    x: 1920 * (1 - 1 / zoom) * (0.986 - 0.255 * follow),
+    y: 1080 * (1 - 1 / zoom) * 0.676,
   };
-};
-export type ActOneState = ReturnType<typeof getActOneState>;
+}
 
-export const audioCues = [
-  ...clickTimes.map((at) => ({
-    at,
-    file: 'mouse.mp3',
-    duration: 0.35,
-    volume: 0.48,
-    rate: 1,
-  })),
-  ...detentContacts.map((at, index) => ({
-    at,
-    file: 'detent.wav',
-    duration: 0.075,
-    volume: 0.55 + index * 0.035,
-    rate: 1 + index * 0.065,
-  })),
-  {
-    at: actOne.grab,
-    file: 'mouse.mp3',
-    duration: 0.35,
-    volume: 0.38,
-    rate: 0.96,
-  },
-  {
-    at: actOne.grab,
-    file: 'drag.wav',
-    duration: 1.1,
-    volume: 0.3,
-    rate: 1 / 1.1,
-  },
-  { at: 6.95, file: 'drag.wav', duration: 0.4, volume: 0.2, rate: 1 },
-  { at: 8.02, file: 'drag.wav', duration: 0.48, volume: 0.25, rate: 1 },
-  {
-    at: actOne.finalPull,
-    file: 'drag.wav',
-    duration: 1.3,
-    volume: 0.5,
-    rate: 1 / 1.3,
-  },
-  ...actOne.refusals.map((at) => ({
-    at,
-    file: 'refuse.wav',
-    duration: 0.32,
-    volume: 0.6,
-    rate: 1,
-  })),
-  {
-    at: actOne.breakthrough,
-    file: 'break.wav',
-    duration: 0.8,
-    volume: 0.65,
-    rate: 1,
-  },
-  {
-    at: actOne.breakthrough,
-    file: 'expand.wav',
-    duration: 0.34,
-    volume: 0.5,
-    rate: 1,
-  },
-  {
-    at: actOne.breakthrough,
-    file: 'hum.wav',
-    duration: 4.9,
-    volume: 0.46,
-    rate: 1,
-  },
-  ...actOne.typing.map((at, index) => ({
-    at,
-    file: 'key.mp3',
-    duration: 0.3,
-    volume: index === 6 ? 0.3 : 0.43 + (index % 3) * 0.055,
-    rate: 0.95 + (index % 4) * 0.035,
-  })),
-] as const;
+const tear = [7, -6, 11, -3, 0, 6, -4, 2, -2, 2, -1];
+const close = (f: number, open: number, shut: number) =>
+  ease(f, open, 10) * (1 - ease(f, shut, 9));
+export function getActOneState(frame: number, fps = performanceFps) {
+  const f = Math.max(0, Math.round((frame * performanceFps) / fps));
+  const pointer = pointerAt(f);
+  const past = f - a.breakthrough;
+  const unlocked = past >= 0;
+  const delta = f - a.takeover;
+  const phase = (f - a.finalPull) / performanceFps;
+  const stress = unlocked
+    ? 0
+    : ease(f, a.finalPull, a.breakthrough - a.finalPull);
+  const tremor =
+    stress *
+    (5.5 * Math.sin(2 * Math.PI * (5 * phase + 2.8 * phase * phase)) +
+      2.1 * Math.sin(phase * 61));
+  const recoil = a.refusals.reduce((sum, hit) => {
+    const t = f - hit;
+    return t >= 0 && t < 19
+      ? sum - 10 * Math.exp(-t * 0.22) * Math.sin((t + 1) * 0.63)
+      : sum;
+  }, 0);
+  const expansion = extension * ease(f, a.breakthrough, 17);
+  const level = 1 + a.detents.filter((t) => f >= t).length;
+  const typed = a.typing.filter((t) => f >= t).length;
+  const lastKey = a.typing[typed - 1] ?? a.focusInput;
+  const replyLength = responseFrames.filter((t) => f >= t).length;
+  const selected =
+    f < a.select
+      ? 0
+      : Math.round(
+          unit((draftEnd - pointer.x) / (draftEnd - textStart)) *
+            a.question.length,
+        );
+  const menu = close(f, a.openPermission, a.permission + 5);
+  const panel = close(f, a.openPanel, a.release + 1);
+  const textPointer =
+    f > a.release &&
+    pointer.x < composer.x + composer.width - 24 &&
+    pointer.y >= composer.y + 8;
+  return {
+    frame: f,
+    camera: cameraAt(f),
+    pointer: { x: pointer.x + tremor * 0.43, y: pointer.y - tremor * 0.26 },
+    textPointer,
+    pressed: presses.some(([down, up]) => f >= down && f < up),
+    permission: f >= a.permission,
+    permissionButtonHover:
+      menu > 0 || inside(pointer, layout.permissionCapsule),
+    // The first click frame precedes the popover's fade-in.
+    modelButtonActive: f === a.openPanel || panel > 0,
+    contextPercent: f >= a.replyEnd ? 1 : 0,
+    permissionMenu: menu,
+    option:
+      menu > 0 &&
+      pointer.x >= permissionMenu.x + 11 &&
+      pointer.x <= permissionMenu.x + permissionMenu.width - 11 &&
+      pointer.y >= permissionMenu.y + 11 &&
+      pointer.y < permissionMenu.y + permissionMenu.height - 11
+        ? Math.floor((pointer.y - permissionMenu.y - 11) / 90)
+        : -1,
+    panel,
+    fast: f >= a.fast,
+    levelIndex: level,
+    sliderX: unlocked ? rail.max + expansion : carriage(f, pointer.x, level),
+    shake: recoil + tremor,
+    expansion,
+    unlocked,
+    sparkProgress: progress(f, a.breakthrough, 18),
+    colorMix: ease(f, a.breakthrough + 1, 17),
+    takeover: delta >= 0,
+    glitchShift: tear[Math.floor(delta / 2)] ?? 0,
+    effort: unlocked ? '∞' : reasoningLevels[level]!,
+    model: unlocked ? 'GPT-42 Eschaton' : 'GPT-10 Galaxy',
+    welcome:
+      (1 - 0.35 * Math.max(menu, panel)) * (1 - ease(f, firstKey - 1, 8)),
+    focusInput: f >= a.focusInput,
+    input: a.question.slice(0, typed),
+    caret:
+      f >= a.focusInput &&
+      f < a.select &&
+      (typed === 6 || (f - lastKey) % 60 < 30),
+    selected,
+    answer: a.response.slice(0, replyLength),
+    title: ease(f, a.title - 1, 13),
+    complete: f >= a.replyEnd,
+    // Move the previous line up as a new baseline enters from the bottom.
+    lineLift: 1 - ease(f, secondLineFrame, 7),
+    // Reveal the context meter with the reply actions, after the final period.
+    replyControls: ease(f, a.replyEnd + replyHold, 14),
+  };
+}
+export type ActOneState = ReturnType<typeof getActOneState>;

@@ -27,6 +27,8 @@ npm run still -- --frame=1560
 
 首次导出可能需要联网下载渲染浏览器。导出文件不纳入 Git 版本管理。
 
+工程已附第一幕的试听混音和[欢迎页线环素材](public/images/SOURCES.md)。调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
+
 ## 源码导览
 
 - [画面代码](src/compositions/)：片段的视觉实现。

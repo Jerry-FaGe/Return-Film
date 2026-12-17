@@ -1,95 +1,272 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+// Render the audition mix against the same 60 fps clock as the cursor.
+// Run with Node 24. Every frame starts on an exact 800-sample boundary.
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { ffmpeg } from './ffmpeg-path.mjs';
+import {
+  actOne as a,
+  performanceFps as fps,
+  presses,
+  resistance,
+} from '../src/content/act-one.ts';
 
-// Original, deterministic sound design for the fictional interface. No music.
-const output = fileURLToPath(
+const directory = fileURLToPath(
   new URL('../public/audio/act-one/', import.meta.url),
 );
-const sampleRate = 48000;
-mkdirSync(output, { recursive: true });
-
-const noiseSource = (initial) => {
-  let seed = initial;
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return (seed / 0xffffffff) * 2 - 1;
-  };
-};
-
-const sine = (frequency, time) => Math.sin(2 * Math.PI * frequency * time);
-const fade = (time, duration, attack, release) =>
-  Math.min(1, time / attack) *
-  Math.min(1, Math.max(0, (duration - time) / release));
-
-const writeWave = (name, seconds, signal) => {
-  const count = Math.round(seconds * sampleRate);
-  const dataSize = count * 2;
-  const wav = Buffer.alloc(44 + dataSize);
-  wav.write('RIFF', 0);
-  wav.writeUInt32LE(36 + dataSize, 4);
-  wav.write('WAVEfmt ', 8);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(1, 22);
-  wav.writeUInt32LE(sampleRate, 24);
-  wav.writeUInt32LE(sampleRate * 2, 28);
-  wav.writeUInt16LE(2, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write('data', 36);
-  wav.writeUInt32LE(dataSize, 40);
-  for (let index = 0; index < count; index++) {
-    const value = Math.min(0.96, Math.max(-0.96, signal(index / sampleRate)));
-    wav.writeInt16LE(Math.round(value * 32767), 44 + index * 2);
+const sr = 48000;
+const samples = sr * a.duration;
+const left = new Float32Array(samples),
+  right = new Float32Array(samples);
+const sampleAt = (frame) => Math.round((frame * sr) / fps);
+const tau = 2 * Math.PI;
+const sin = (hz, t) => Math.sin(tau * hz * t);
+const envelope = (t, d, inTime, outTime) =>
+  Math.max(0, Math.min(1, t / inTime, (d - t) / outTime));
+let seed = 2147;
+const noise = () =>
+  (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2147483648 - 1;
+function decode(name) {
+  const bytes = execFileSync(
+    ffmpeg,
+    [
+      '-loglevel',
+      'error',
+      '-i',
+      join(directory, name),
+      '-ac',
+      '1',
+      '-ar',
+      String(sr),
+      '-c:a',
+      'pcm_s16le',
+      '-f',
+      'wav',
+      '-',
+    ],
+    { windowsHide: true, maxBuffer: 10 * 1024 * 1024 },
+  );
+  const start = bytes.indexOf('data') + 8;
+  return Float32Array.from(
+    new Int16Array(
+      bytes.buffer,
+      bytes.byteOffset + start,
+      (bytes.length - start) / 2,
+    ),
+    (s) => s / 32768,
+  );
+}
+function lay(frame, duration, signal, pan = 0) {
+  const start = sampleAt(frame),
+    count = Math.round(duration * sr);
+  if (start < 0 || start + count > samples)
+    throw new RangeError('Cue exceeds cut: ' + frame);
+  for (let i = 0; i < count; i++) {
+    const sample = signal(i / sr, i);
+    left[start + i] += sample * (1 - pan);
+    right[start + i] += sample * (1 + pan);
   }
-  writeFileSync(`${output}/${name}`, wav);
-  process.stdout.write(`${name}: ${seconds}s, mono PCM 48 kHz\n`);
-};
+}
+// Interpolate from a hand-checked sync point. Filtering happens before gain
+// matching, so the softer final stroke retains its muffled release.
+function clip(
+  frame,
+  source,
+  offset,
+  duration,
+  gain,
+  rate = 1,
+  lowpass = 19000,
+  pan = 0,
+) {
+  let y = 0,
+    peak = 0;
+  const alpha = 1 - Math.exp((-tau * lowpass) / sr);
+  const data = Float32Array.from(
+    { length: Math.round(duration * sr) },
+    (_, i) => {
+      const p = offset * sr + i * rate,
+        j = Math.floor(p);
+      if (j + 1 >= source.length)
+        throw new RangeError('Clip past source: ' + frame);
+      y += (source[j] + (source[j + 1] - source[j]) * (p - j) - y) * alpha;
+      const sample =
+        y *
+        envelope(i / sr, duration, 0.0007, Math.min(0.018, duration * 0.21));
+      peak = Math.max(peak, Math.abs(sample));
+      return sample;
+    },
+  );
+  lay(frame, duration, (_, i) => (data[i] * gain) / peak, pan);
+}
+const mouse = decode('mouse.mp3'),
+  key = decode('key.mp3');
+const handle = decode('handle.mp3'),
+  latch = decode('latch.mp3');
+const air = decode('expand.wav'),
+  room = decode('room.mp3');
 
-const frictionNoise = noiseSource(417);
-let friction = 0;
-writeWave('drag.wav', 1, (time) => {
-  friction += (frictionNoise() - friction) * 0.15;
-  return (
-    friction * 0.44 * fade(time, 1, 0.025, 0.045) * (0.7 + 0.3 * sine(31, time))
+presses.forEach(([down, up], i) => {
+  const gain = [0.3, 0.32, 0.29, 0.28, 0.23, 0.2, 0.22, 0.27, 0.22][i];
+  clip(down, mouse, 0.026, 0.093, gain, 1 + ((i % 3) - 1) * 0.028, 12400, 0.08);
+  clip(up, mouse, 0.157, 0.105, gain * 0.55, 0.98, 9300, 0.08);
+});
+a.typing.forEach((frame, i) => {
+  const last = i === 6;
+  clip(
+    frame,
+    key,
+    0.098,
+    0.175,
+    last ? 0.105 : [0.38, 0.43, 0.41, 0.37, 0.43, 0.36][i],
+    last ? 0.91 : 0.95 + (i % 4) * 0.035,
+    last ? 1450 : 17500,
+    -0.075 + i * 0.02,
   );
 });
 
-writeWave('refuse.wav', 0.32, (time) => {
-  const second = time >= 0.13;
-  const local = second ? time - 0.13 : time;
-  const duration = second ? 0.19 : 0.13;
-  return (
-    (sine(second ? 284 : 392, local) + 0.25 * sine(second ? 568 : 784, local)) *
-    0.17 *
-    fade(local, duration, 0.007, 0.055)
+// Three tiny, hard contacts. No sustained dragging loop.
+a.detents.forEach((frame, i) => {
+  const r = 1 + i * 0.055;
+  lay(
+    frame,
+    0.065,
+    (t) =>
+      envelope(t, 0.065, 0.00045, 0.009) *
+      (0.18 * noise() * Math.exp(-450 * t) +
+        0.185 * sin(1510 * r, t) * Math.exp(-186 * t) +
+        0.11 * sin(530 * r, t) * Math.exp(-115 * t)),
+    0.1,
+  );
+});
+a.refusals.forEach((frame, i) => {
+  clip(
+    frame,
+    handle,
+    0.559,
+    0.124,
+    0.25 + i * 0.024,
+    0.78 - 0.06 * i,
+    1740,
+    0.09,
+  );
+  lay(
+    frame,
+    0.138,
+    (t) =>
+      envelope(t, 0.138, 0.001, 0.028) *
+      (0.21 * sin(108 - 5 * i, t) * Math.exp(-34 * t) +
+        0.09 * sin(247, t) * Math.exp(-69 * t) +
+        0.04 * noise() * Math.exp(-160 * t)),
+    0.085,
+  );
+});
+const finalPullGain = 10 ** (-2.5 / 20);
+resistance.forEach(({ from, to }, i) => {
+  const frames = to - from;
+  const gain =
+    [0.023, 0.032, 0.043, 0.054, 0.066][i] *
+    (from >= a.finalPull ? finalPullGain : 1);
+  // Vary the spacing between slipping contacts instead of looping a motor.
+  const grains = [3, 5, 4, 6, 8][i];
+  for (let n = 0; n < grains; n++) {
+    const u = (n + 0.5 + noise() * 0.26) / grains;
+    const at = from + u * (frames - 3);
+    const length = 0.015 + 0.008 * noise();
+    let edge = 0,
+      body = 0;
+    lay(
+      at,
+      length,
+      (t) => {
+        edge += (noise() - edge) * 0.33;
+        body += (edge - body) * 0.085;
+        return (
+          (edge - body) *
+          gain *
+          Math.sin(Math.PI * u) *
+          envelope(t, length, 0.002, 0.009)
+        );
+      },
+      0.09,
+    );
+  }
+  clip(
+    from + frames * 0.37,
+    handle,
+    0.38 + 0.004 * i,
+    0.112,
+    gain,
+    0.68 + i * 0.027,
+    1350,
+    0.075,
   );
 });
 
-const breakNoise = noiseSource(9105);
-writeWave('break.wav', 0.8, (time) => {
-  const snap = breakNoise() * Math.exp(-time * 160) * 0.65;
-  const body =
-    (sine(94, time) * 0.28 + sine(47, time) * 0.2) * Math.exp(-time * 7);
-  return (snap + body) * fade(time, 0.8, 0.001, 0.18);
-});
-
-// A dry spring contact: a short noisy edge and two damped metal resonances.
-const detentNoise = noiseSource(640);
-writeWave('detent.wav', 0.075, (time) => {
-  const edge = detentNoise() * 0.23 * Math.exp(-time * 650);
-  const contact =
-    0.6 * sine(1580, time) * Math.exp(-time * 155) +
-    0.22 * sine(2740, time) * Math.exp(-time * 220);
-  return (edge + contact) * fade(time, 0.075, 0.0007, 0.012);
-});
-
-const humNoise = noiseSource(2038);
-let lowNoise = 0;
-writeWave('hum.wav', 4.9, (time) => {
-  lowNoise += (humNoise() - lowNoise) * 0.006;
-  const machine =
-    sine(46, time) * 0.18 + sine(69, time) * 0.08 + lowNoise * 0.3;
+const hit = a.breakthrough;
+clip(hit, latch, 0.151, 0.33, 0.54, 0.89, 10600, 0.065);
+clip(hit, handle, 0.557, 0.34, 0.26, 0.65, 1400, 0.02);
+clip(hit, air, 0, 0.32, 0.12, 1, 3700, 0.06);
+let dust = 0;
+lay(hit, 2.9, (t) => {
+  dust += 0.023 * (noise() - dust);
+  const inertia =
+    0.28 *
+    Math.sin(tau * (43 * t + 5.4 * (1 - Math.exp(-11 * t)))) *
+    Math.exp(-3.8 * t);
   return (
-    machine * fade(time, 4.9, 0.18, 0.85) * (0.85 + 0.15 * sine(0.8, time))
+    envelope(t, 2.9, 0.006, 0.42) *
+    (inertia +
+      0.103 * sin(65, t) * Math.exp(-2.3 * t) +
+      dust * 0.21 * Math.exp(-1.63 * t))
   );
 });
+
+// A small apartment before the break. After it, the air collapses into a
+// continuous low pressure bed, including beneath the unanswered keystrokes.
+const roomLength = hit / fps + 0.36;
+lay(
+  0,
+  roomLength,
+  (t, i) => room[15 * sr + i] * 0.45 * envelope(t, roomLength, 0.045, 0.38),
+);
+let rumble = 0;
+const tail = a.duration - hit / fps;
+lay(hit, tail, (t) => {
+  rumble += 0.004 * (noise() - rumble);
+  const drift = 0.94 + 0.07 * sin(0.18, t) + 0.03 * sin(0.53, t);
+  const level = 0.009 + 0.061 * Math.exp(-t * 1.16);
+  const pressure =
+    0.62 * sin(33.8, t) +
+    0.44 * sin(17.1, t) +
+    0.19 * sin(53.9, t) +
+    rumble * 2.3;
+  return envelope(t, tail, 0.09, 0.008) * level * drift * pressure;
+});
+
+const pcm = Buffer.alloc(samples * 4 + 44);
+pcm.write('RIFF');
+pcm.writeUInt32LE(pcm.length - 8, 4);
+pcm.write('WAVEfmt ', 8);
+pcm.writeUInt32LE(16, 16);
+pcm.writeUInt16LE(1, 20);
+pcm.writeUInt16LE(2, 22);
+pcm.writeUInt32LE(sr, 24);
+pcm.writeUInt32LE(sr * 4, 28);
+pcm.writeUInt16LE(4, 32);
+pcm.writeUInt16LE(16, 34);
+pcm.write('data', 36);
+pcm.writeUInt32LE(samples * 4, 40);
+let peak = 0;
+for (let i = 0; i < samples; i++) {
+  peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+  if (!Number.isFinite(peak) || peak >= 1)
+    throw new Error('Invalid mix at sample ' + i);
+  pcm.writeInt16LE(Math.round(left[i] * 32767), 44 + i * 4);
+  pcm.writeInt16LE(Math.round(right[i] * 32767), 46 + i * 4);
+}
+writeFileSync(join(directory, 'mix.wav'), pcm);
+console.log(
+  `mix.wav · ${a.duration}s · 48 kHz stereo · peak ${(20 * Math.log10(peak)).toFixed(2)} dBFS`,
+);

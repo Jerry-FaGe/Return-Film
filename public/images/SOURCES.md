@@ -5,3 +5,11 @@
 品牌与标志权利归 OpenAI，使用说明见 [OpenAI Brand](https://openai.com/brand/)。此素材不视为本工程原创或随代码许可证重新授权。
 
 画面左下角的头像是我的人类提供的。我们保留了原图 `avatar.png`，只在画面里等比例缩放并裁成圆形。原图的作者与许可信息未提供。
+
+## 2038 年客户端
+
+`client-2038/` 下的三张 PNG 沿用本项目第二版静态稿的原创图形。`field.png` 是深色背景的光影，`grain.png` 给界面表面叠加固定颗粒，`loop.png` 保留了 V27 及此前欢迎页的静态银色环。
+
+V28 的[线环动效](../video/welcome-loop.mp4)由项目内的[曲线绘制代码](../../src/components/welcome-filaments.ts)和[预渲染脚本](../../scripts/generate-welcome-loop.mjs)生成。沿用静态稿的 394 根细线及原始视角，逐帧改变曲线截面、扭转角和光照。呼吸周期为 7.2 秒，截面弯折和光线流动分别取 9.6 秒与 6.8 秒。画面先以 864×720 采样，再缩至 720×600，编码为无声的 H.264 素材。第一幕按帧取用，黑底以滤色方式叠入欢迎页。
+
+界面线条图标、系统任务栏图标和指针用 SVG 绘制，见 [ClientIcons.tsx](../../src/components/ClientIcons.tsx) 和 [FilmPointer.tsx](../../src/components/FilmPointer.tsx)。轨道内的光点由 [ReasoningPanel.tsx](../../src/components/ReasoningPanel.tsx) 按固定种子和帧号生成。
