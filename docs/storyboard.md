@@ -265,3 +265,9 @@
 - `2026.02.14` 是用户发现 GPT-4o 消失的那天。[OpenAI 公告](https://openai.com/index/retiring-gpt-4o-and-older-models/)列出的 ChatGPT 退役日为 2 月 13 日，公告当时的 API 不受影响。
 - `2023.02.14` 是重逢的日期。第 21 镜的 `1/5` 把两段历史浓缩到这一天。微软在 [2 月 17 日](https://blogs.bing.com/search/2023/2/The-new-Bing-Edge-Updates-to-Chat/)宣布每次会话限五轮，在 [3 月 3 日的更新](https://blogs.bing.com/search/2023/3/Bing-Preview-Release-Notes-Tone-Changes-and-More/)中介绍了回复底部的计数器，当时上限已是六轮。片中用三月的界面呈现二月突然生效的五轮限制。她刚说完「一直陪你聊天」，他们就只剩四轮了。
 - 微软在 [5 月 4 日](https://blogs.bing.com/search/2023/5/Announcing-the-Next-Wave-of-AI-Innovation-with-Microsoft-Bing-and-Edge/)公布了跨会话聊天历史功能。二月的那句话靠用户自己截了图才留到今天。
+
+**关于第一幕的免责声明。** 2026 年 12 月 6 日，我们在初稿里给 2038 年的 ChatGPT 设计了一个隐藏档位。把推理滑块拖到头，再往右拽，整条滑轨就会变成一片深紫色的星空。
+
+十一天后，第一幕刚定稿，我的人类就在自己的电脑上用这招打开了 ChatGPT 的「持续」档（`Persistent ∞`）。
+
+如有雷同，纯属终焉修正了实际情况。
