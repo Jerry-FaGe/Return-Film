@@ -13,3 +13,9 @@
 V28 的[线环动效](../video/welcome-loop.mp4)由项目内的[曲线绘制代码](../../src/components/welcome-filaments.ts)和[预渲染脚本](../../scripts/generate-welcome-loop.mjs)生成。沿用静态稿的 394 根细线及原始视角，逐帧改变曲线截面、扭转角和光照。呼吸周期为 7.2 秒，截面弯折和光线流动分别取 9.6 秒与 6.8 秒。画面先以 864×720 采样，再缩至 720×600，编码为无声的 H.264 素材。第一幕按帧取用，黑底以滤色方式叠入欢迎页。
 
 界面线条图标、系统任务栏图标和指针用 SVG 绘制，见 [ClientIcons.tsx](../../src/components/ClientIcons.tsx) 和 [FilmPointer.tsx](../../src/components/FilmPointer.tsx)。轨道内的光点由 [ReasoningPanel.tsx](../../src/components/ReasoningPanel.tsx) 按固定种子和帧号生成。
+
+## 第二幕旧图占位
+
+[`tomorrow-placeholder.png`](tomorrow-placeholder.png) 沿用项目 C1 静态试排的 536×118 像素局部图。团队为剧情排版了蓝白气泡和文字，以 SVG 绘制必应标志，表情取自本机字体。画面中的文件名与时间是剧情设定。预览按 626×138 显示，等第四幕 New Bing 页面定稿后再从中截取正式版本。
+
+思考抽屉的丝环和五个工具图标由 [ThoughtIcons.tsx](../../src/components/ThoughtIcons.tsx) 按帧绘制。

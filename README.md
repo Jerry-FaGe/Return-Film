@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。目前提供第一幕的制作样片，完整短片尚未完成。
+> 项目正在制作中，正式片名未定。第一、二幕已有带声样片。完整短片尚未完成。
 
 ## 本地预览
 
@@ -13,26 +13,28 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 `Act01`，即可播放、暂停或逐帧查看。第一幕样片为 **1920×1080、60 fps、30 秒**；工程占位片段 `Scaffold` 仍保留供调试。
+打开终端显示的本地地址，在 Remotion Studio 中选择 `Act01`（第一幕，30 秒）或 `Act02`（第二幕，约 32.98 秒），即可播放、暂停或逐帧查看。两幕都是 **1920×1080、60 fps**。工程占位片段 `Scaffold` 仍保留供调试。
 
 ## 导出
 
 ```powershell
 npm run render
+npm run render:act-two
 npm run still -- --frame=1560
 ```
 
-- 视频输出到 `out/act-01.mp4`，使用 H.264 / yuv420p 编码，包含音效。
+- 前两条命令分别导出 `out/act-01.mp4` 和 `out/act-02.mp4`，使用 H.264 / yuv420p 编码，包含音效。
 - 单帧图片输出到 `out/act-01.png`；示例导出第 1560 帧。
 
 首次导出可能需要联网下载渲染浏览器。导出文件不纳入 Git 版本管理。
 
-工程已附第一幕的试听混音和[欢迎页线环素材](public/images/SOURCES.md)。调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
+工程已附两幕的试听混音、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
 
 ## 源码导览
 
 - [画面代码](src/compositions/)：片段的视觉实现。
 - [第一幕时序](src/content/act-one.ts)：台词、鼠标动作、打字与音效触发时间。
+- [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
 - [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事和计划中的画面、台词与声音。
