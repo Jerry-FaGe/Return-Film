@@ -1,0 +1,150 @@
+.act-two-board .act1-desktop .response {
+  transform: translateY(var(--prior-lift));
+  opacity: var(--prior-opacity);
+}
+.thought-drawer {
+  position: absolute;
+  inset: 0 0 305px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 0 757px, transparent);
+}
+.thinking {
+  position: absolute;
+  top: 0;
+  left: 632px;
+  width: 971px;
+  isolation: isolate;
+  letter-spacing: 0.14px;
+  font:
+    420 24px/1.45 'Segoe UI',
+    'Noto Sans SC',
+    sans-serif;
+  color: #e0e5ef;
+}
+.thinking * {
+  box-sizing: border-box;
+}
+.thinking svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Top caption & tool rows */
+.thinking .caption,
+.thinking .task {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0;
+  height: 42px;
+  top: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.thinking .caption {
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.23px;
+  color: #dae2f0;
+}
+.thinking .caption span {
+  background: linear-gradient(
+    106deg,
+    #a2afc4 2%,
+    #d6e0f2 38%,
+    #f2f6ff 58%,
+    #b2bbcf 87%
+  );
+  color: transparent;
+  background-clip: text;
+}
+.thinking .caption > svg {
+  color: #8b98ad;
+  margin: 2px 0 0 -1px;
+}
+.thinking .pivot {
+  width: 42px;
+  height: 42px;
+  position: absolute;
+  left: calc(-46px - 21px);
+  display: grid;
+  place-items: center;
+  top: 0;
+}
+
+.thinking .stem {
+  position: absolute;
+  width: 1px;
+  left: -46px;
+  background: rgba(145, 164, 192, 0.22);
+  border-radius: 1px;
+}
+.thinking .stem.fading {
+  background: linear-gradient(
+    rgba(145, 164, 192, 0.2),
+    rgba(145, 164, 192, 0.11) 60%,
+    rgba(145, 164, 192, 0)
+  );
+}
+.thinking .thought-dot {
+  position: absolute;
+  left: -45.5px;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: rgba(186, 203, 228, 0.78);
+  box-shadow: 0 0 8px rgba(173, 198, 236, 0.28);
+  transform: translate(-50%, -50%);
+}
+.thinking .task {
+  font-size: 23px;
+}
+.thinking .glyph {
+  position: absolute;
+  left: -58.5px;
+}
+.thinking .description {
+  transform-origin: left center;
+  display: flex;
+  align-items: center;
+}
+.thinking .identity,
+.thinking .filename {
+  font:
+    450 23px/1 'Segoe UI',
+    sans-serif;
+  color: #cbd3de;
+  font-variant-numeric: tabular-nums;
+}
+.thinking .photo {
+  position: absolute;
+  left: 0;
+  width: 626px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 6px 30px -18px #0007;
+}
+.thinking .photo img {
+  display: block;
+}
+.thinking .inner {
+  position: absolute;
+  left: 0;
+  font-size: 25.5px;
+  line-height: 41px;
+  font-weight: 410;
+  letter-spacing: 0.12px;
+  color: #cdd5e3;
+}
+.thinking .inner div {
+  height: 41px;
+}
+.thinking .closing .pause {
+  color: #8e9aaf;
+}
+.thinking .closing div:last-child {
+  margin-top: 6px;
+  color: #e7edf8;
+  font-weight: 430;
+}

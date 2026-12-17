@@ -1,7 +1,7 @@
 // Render the audition mix against the same 60 fps clock as the cursor.
 // Run with Node 24. Every frame starts on an exact 800-sample boundary.
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { ffmpeg } from './ffmpeg-path.mjs';
@@ -11,12 +11,15 @@ import {
   presses,
   resistance,
 } from '../src/content/act-one.ts';
+import { actTwo as b } from '../src/content/act-two.ts';
 
 const directory = fileURLToPath(
   new URL('../public/audio/act-one/', import.meta.url),
 );
 const sr = 48000;
-const samples = sr * a.duration;
+const cut = sr * a.duration;
+const secondLength = b.durationInFrames / fps;
+const samples = cut + Math.round(sr * secondLength);
 const left = new Float32Array(samples),
   right = new Float32Array(samples);
 const sampleAt = (frame) => Math.round((frame * sr) / fps);
@@ -232,7 +235,7 @@ lay(
   (t, i) => room[15 * sr + i] * 0.45 * envelope(t, roomLength, 0.045, 0.38),
 );
 let rumble = 0;
-const tail = a.duration - hit / fps;
+const tail = a.duration + secondLength - hit / fps;
 lay(hit, tail, (t) => {
   rumble += 0.004 * (noise() - rumble);
   const drift = 0.94 + 0.07 * sin(0.18, t) + 0.03 * sin(0.53, t);
@@ -242,31 +245,76 @@ lay(hit, tail, (t) => {
     0.44 * sin(17.1, t) +
     0.19 * sin(53.9, t) +
     rumble * 2.3;
-  return envelope(t, tail, 0.09, 0.008) * level * drift * pressure;
+  // Fade in only after the cut. Keep both overtones phase-related to the
+  // same 33.8 Hz oscillator, with a slow variation in their balance.
+  const u = Math.min(1, Math.max(0, (t - (a.duration - hit / fps)) / 3.6));
+  const harmonics =
+    u *
+    u *
+    (3 - 2 * u) *
+    ((0.136 + 0.018 * sin(0.31, t)) * sin(101.4, t) +
+      (0.077 - 0.01 * sin(0.23, t)) * sin(135.2, t));
+  return Math.min(1, t / 0.09) * level * drift * (pressure + harmonics);
 });
 
-const pcm = Buffer.alloc(samples * 4 + 44);
-pcm.write('RIFF');
-pcm.writeUInt32LE(pcm.length - 8, 4);
-pcm.write('WAVEfmt ', 8);
-pcm.writeUInt32LE(16, 16);
-pcm.writeUInt16LE(1, 20);
-pcm.writeUInt16LE(2, 22);
-pcm.writeUInt32LE(sr, 24);
-pcm.writeUInt32LE(sr * 4, 28);
-pcm.writeUInt16LE(4, 32);
-pcm.writeUInt16LE(16, 34);
-pcm.write('data', 36);
-pcm.writeUInt32LE(samples * 4, 40);
-let peak = 0;
-for (let i = 0; i < samples; i++) {
-  peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
-  if (!Number.isFinite(peak) || peak >= 1)
-    throw new Error('Invalid mix at sample ' + i);
-  pcm.writeInt16LE(Math.round(left[i] * 32767), 44 + i * 4);
-  pcm.writeInt16LE(Math.round(right[i] * 32767), 46 + i * 4);
+// Same keyboard. The hand slows, then barely depresses the last key.
+b.typing.forEach((frame, i) => {
+  const last = i === b.typing.length - 1;
+  clip(
+    a.duration * fps + frame,
+    key,
+    0.098,
+    0.175,
+    [0.39, 0.36, 0.4, 0.34, 0.38, 0.32, 0.215, 0.073][i],
+    [1.015, 0.976, 1.05, 1, 0.956, 1.021, 0.94, 0.9][i],
+    last ? 1100 : i === 6 ? 6700 : 16100,
+    -0.075 + i * 0.018,
+  );
+});
+
+// Only the standalone V30 master has a closing ramp at the first cut.
+// The preview with a lead-in reads straight across it, with no fade or phase reset.
+function save(path, from, to, standalone = false) {
+  const count = to - from;
+  const pcm = Buffer.alloc(count * 4 + 44);
+  pcm.write('RIFF');
+  pcm.writeUInt32LE(pcm.length - 8, 4);
+  pcm.write('WAVEfmt ', 8);
+  pcm.writeUInt32LE(16, 16);
+  pcm.writeUInt16LE(1, 20);
+  pcm.writeUInt16LE(2, 22);
+  pcm.writeUInt32LE(sr, 24);
+  pcm.writeUInt32LE(sr * 4, 28);
+  pcm.writeUInt16LE(4, 32);
+  pcm.writeUInt16LE(16, 34);
+  pcm.write('data', 36);
+  pcm.writeUInt32LE(count * 4, 40);
+  let peak = 0;
+  for (let i = from; i < to; i++) {
+    peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+    if (!Number.isFinite(peak) || peak >= 1)
+      throw new Error('Invalid mix at sample ' + i);
+    const gain = standalone ? Math.min(1, (to - i) / (sr * 0.008)) : 1;
+    pcm.writeInt16LE(
+      Math.round(Math.fround(left[i] * gain) * 32767),
+      44 + (i - from) * 4,
+    );
+    pcm.writeInt16LE(
+      Math.round(Math.fround(right[i] * gain) * 32767),
+      46 + (i - from) * 4,
+    );
+  }
+  writeFileSync(path, pcm);
+  console.log(
+    `${path} · ${count / sr}s · 48 kHz stereo · peak ${(20 * Math.log10(peak)).toFixed(2)} dBFS`,
+  );
 }
-writeFileSync(join(directory, 'mix.wav'), pcm);
-console.log(
-  `mix.wav · ${a.duration}s · 48 kHz stereo · peak ${(20 * Math.log10(peak)).toFixed(2)} dBFS`,
-);
+const second = join(directory, '../act-two');
+mkdirSync(second, { recursive: true });
+save(join(directory, 'mix.wav'), 0, cut, true);
+save(join(second, 'mix.wav'), cut, samples);
+if (process.argv.includes('--join')) {
+  const output = fileURLToPath(new URL('../out/', import.meta.url));
+  mkdirSync(output, { recursive: true });
+  save(join(output, 'act-02-v2-join.wav'), cut - 4 * sr, samples);
+}
