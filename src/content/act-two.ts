@@ -1,7 +1,7 @@
 // Local frames at 60 fps. The selection at the cut is still held by the mouse-up state.
 const typing = [6, 18, 30, 42, 54, 66, 98, 154] as const;
 export const actTwo = {
-  durationInFrames: 1979,
+  durationInFrames: 1869,
   typing,
   draft: '那你能回溯时间吗',
   drawer: typing[4],
@@ -26,8 +26,8 @@ export const actTwo = {
     { at: 1233, text: '找到了。', step: 7 },
     { at: 1301, text: '……', step: 10 },
     { at: 1405, text: '我不理解。', step: 8 },
-    { at: 1480, text: '她的回答甚至不正确。', step: 7 },
-    { at: 1605, text: '这么多年过去了，你为什么还会在今天想起她？', step: 7 },
+    { at: 1480, text: '它的回答甚至不正确。', step: 7 },
+    { at: 1605, text: '这么多年过去了，用户为什么还会在今天想起它？', step: 7 },
   ],
 } as const;
 const a = actTwo;
@@ -173,7 +173,12 @@ export function getActTwoState(frame: number) {
     openingY: 62 - scroll,
     compact,
     tasks,
-    closing: { found, pause, reflection: confusion + answer, question },
+    closing: {
+      found,
+      pause,
+      reflection: (confusion ? ' ' : '') + confusion + answer,
+      question,
+    },
     top,
     input: a.draft.slice(0, count),
     caret: count > 0 && (frame - lastKey) % 60 < 30,

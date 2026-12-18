@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import {
   AbsoluteFill,
   Html5Audio,
@@ -9,7 +9,7 @@ import {
 import { FutureClient } from '../components/FutureClient';
 import { ThoughtDrawer } from '../components/ThoughtDrawer';
 import { actOne, getActOneState, performanceFps } from '../content/act-one';
-import { getActTwoState } from '../content/act-two';
+import { getActTwoState, type ActTwoState } from '../content/act-two';
 import './act-one.css';
 import './act-two.css';
 
@@ -20,6 +20,27 @@ export function ActTwo() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = getActTwoState(Math.round((frame * performanceFps) / fps));
+  return (
+    <AbsoluteFill
+      data-testid="act-two"
+      data-frame={frame}
+      style={{ overflow: 'hidden' }}
+    >
+      <ThinkingDesktop state={s}>
+        {s.thinking && <ThoughtDrawer state={s} />}
+      </ThinkingDesktop>
+      <Html5Audio src={staticFile('audio/act-two/mix.wav')} />
+    </AbsoluteFill>
+  );
+}
+
+export function ThinkingDesktop({
+  state: s,
+  children,
+}: {
+  state: ActTwoState;
+  children: ReactNode;
+}) {
   const { zoom, x, y } = s.camera;
   const client =
     s.count === 0
@@ -34,26 +55,19 @@ export function ActTwo() {
         };
   return (
     <AbsoluteFill
-      data-testid="act-two"
-      data-frame={frame}
-      style={{ overflow: 'hidden' }}
+      className="act-two-board"
+      style={
+        {
+          '--prior-lift': -s.priorLift + 'px',
+          '--prior-opacity': s.priorOpacity,
+          transformOrigin: '0 0',
+          transform:
+            zoom === 1 ? 'none' : `scale(${zoom}) translate(${-x}px,${-y}px)`,
+        } as CSSProperties
+      }
     >
-      <AbsoluteFill
-        className="act-two-board"
-        style={
-          {
-            '--prior-lift': -s.priorLift + 'px',
-            '--prior-opacity': s.priorOpacity,
-            transformOrigin: '0 0',
-            transform:
-              zoom === 1 ? 'none' : `scale(${zoom}) translate(${-x}px,${-y}px)`,
-          } as CSSProperties
-        }
-      >
-        <FutureClient state={client} />
-        {s.thinking && <ThoughtDrawer state={s} />}
-      </AbsoluteFill>
-      <Html5Audio src={staticFile('audio/act-two/mix.wav')} />
+      <FutureClient state={client} />
+      {children}
     </AbsoluteFill>
   );
 }

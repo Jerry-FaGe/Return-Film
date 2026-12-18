@@ -158,25 +158,25 @@ test('five writing beats occupy three fixed lines, with the full pause and final
   assert.equal(second(1300), '');
   assert.equal(second(1301), '…');
   for (let f = 1311; f < 1405; f++) assert.equal(second(f), '……');
-  assert.equal(second(1405), '……我');
-  assert.equal(second(1479), '……我不理解。');
-  assert.equal(second(1480), '……我不理解。她');
-  assert.equal(second(1604), '……我不理解。她的回答甚至不正确。');
+  assert.equal(second(1405), '…… 我');
+  assert.equal(second(1479), '…… 我不理解。');
+  assert.equal(second(1480), '…… 我不理解。它');
+  assert.equal(second(1604), '…… 我不理解。它的回答甚至不正确。');
   assert.equal(at(1604).closing.question, '');
   assert.equal(at(1605).closing.question, '这');
   for (let f = 1313; f < 1597; f++) {
     assert.equal(at(f).guide, 26 + 41);
   }
   const end = thoughtFrames.at(-1).at(-1);
-  assert.equal(end, 1754);
+  assert.equal(end, 1761);
   assert.equal(at(end).guide, 26 + 2 * 41);
   assert.deepEqual(at(end).closing, {
     found: '找到了。',
     pause: '……',
-    reflection: '我不理解。她的回答甚至不正确。',
-    question: '这么多年过去了，你为什么还会在今天想起她？',
+    reflection: ' 我不理解。它的回答甚至不正确。',
+    question: '这么多年过去了，用户为什么还会在今天想起它？',
   });
-  assert.equal(a.durationInFrames - end, 225);
+  assert.equal(a.durationInFrames - end, 108);
   assert.deepEqual(at(last).closing, at(end).closing);
   assert.notEqual(at(last).caret, at(last - 30).caret);
   assert.equal(at(last).input, '那你能回溯时间吗');

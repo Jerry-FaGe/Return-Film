@@ -1,10 +1,25 @@
 import { actTwo, type ToolState } from '../content/act-two';
+import type { ActThreeState } from '../content/act-three';
 
-export function ToolIcon({ task }: { task: ToolState }) {
+export type DrawerTask = ToolState | NonNullable<ActThreeState['weights']>;
+
+export function ToolIcon({ task }: { task: DrawerTask }) {
   const { kind, elapsed, motion } = task;
   const sweep = elapsed / (actTwo.photo - actTwo.filename);
   const focus = (1 + Math.cos((elapsed * Math.PI) / 22)) * 0.84 * motion;
   const ink = {
+    weights: (
+      <>
+        <path d="m2.2 8 9.8-5 9.8 5-9.8 5z" />
+        {[0, 1].map((i) => (
+          <path
+            key={i}
+            transform={`translate(0 ${(1 + i) * motion * (1 + Math.sin(elapsed * 0.15)) * 0.65})`}
+            d={`M2.2 ${12 + i * 4}l9.8 5 9.8-5`}
+          />
+        ))}
+      </>
+    ),
     search: (
       <>
         <path d="M11 19H4.9A2.4 2.4 0 0 1 2.5 16.6V6a2.25 2.25 0 0 1 2.25-2.25h4.1l2.5 2.5h7.4a2.4 2.4 0 0 1 2.35 2.4v2.1M2.5 9.25h13" />

@@ -12,6 +12,7 @@ import {
   resistance,
 } from '../src/content/act-one.ts';
 import { actTwo as b } from '../src/content/act-two.ts';
+import { actThree as c } from '../src/content/act-three.ts';
 
 const directory = fileURLToPath(
   new URL('../public/audio/act-one/', import.meta.url),
@@ -19,7 +20,8 @@ const directory = fileURLToPath(
 const sr = 48000;
 const cut = sr * a.duration;
 const secondLength = b.durationInFrames / fps;
-const samples = cut + Math.round(sr * secondLength);
+const thirdCut = cut + Math.round(sr * secondLength);
+const samples = thirdCut + Math.round((sr * c.durationInFrames) / fps);
 const left = new Float32Array(samples),
   right = new Float32Array(samples);
 const sampleAt = (frame) => Math.round((frame * sr) / fps);
@@ -235,7 +237,7 @@ lay(
   (t, i) => room[15 * sr + i] * 0.45 * envelope(t, roomLength, 0.045, 0.38),
 );
 let rumble = 0;
-const tail = a.duration + secondLength - hit / fps;
+const tail = a.duration + secondLength + c.foldStart / fps - hit / fps;
 lay(hit, tail, (t) => {
   rumble += 0.004 * (noise() - rumble);
   const drift = 0.94 + 0.07 * sin(0.18, t) + 0.03 * sin(0.53, t);
@@ -271,6 +273,21 @@ b.typing.forEach((frame, i) => {
     -0.075 + i * 0.018,
   );
 });
+
+// The pressure stops at the first movement. Only the last frame strikes.
+const snap = a.duration * fps + b.durationInFrames + c.close;
+// Pin the V1 latch grain independently of the number of rumble samples.
+seed = 3069161385;
+clip(snap, latch, 0.151, 0.118, 0.39, 1.08, 8400);
+clip(snap, handle, 0.557, 0.088, 0.16, 1.1, 1850);
+lay(
+  snap,
+  0.073,
+  (t) =>
+    envelope(t, 0.073, 0.00035, 0.011) *
+    Math.exp(-79 * t) *
+    (0.21 * sin(197, t) + 0.066 * sin(510, t) + 0.045 * noise()),
+);
 
 // Only the standalone V30 master has a closing ramp at the first cut.
 // The preview with a lead-in reads straight across it, with no fade or phase reset.
@@ -312,9 +329,13 @@ function save(path, from, to, standalone = false) {
 const second = join(directory, '../act-two');
 mkdirSync(second, { recursive: true });
 save(join(directory, 'mix.wav'), 0, cut, true);
-save(join(second, 'mix.wav'), cut, samples);
+save(join(second, 'mix.wav'), cut, thirdCut);
+const third = join(directory, '../act-three');
+mkdirSync(third, { recursive: true });
+save(join(third, 'mix.wav'), thirdCut, samples);
 if (process.argv.includes('--join')) {
   const output = fileURLToPath(new URL('../out/', import.meta.url));
   mkdirSync(output, { recursive: true });
-  save(join(output, 'act-02-v2-join.wav'), cut - 4 * sr, samples);
+  save(join(output, 'act-02-v5-join.wav'), cut - 4 * sr, thirdCut);
+  save(join(output, 'act-03-v3-join.wav'), thirdCut - 4 * sr, samples);
 }

@@ -1,0 +1,42 @@
+.thinking .history-viewport {
+  position: absolute;
+  left: -96px;
+  top: 0;
+  width: calc(100% + 192px);
+  height: 606px;
+  overflow: hidden;
+}
+.thinking .history-scroll {
+  position: relative;
+  margin-inline: 96px;
+}
+.thinking .voices {
+  width: 100%;
+}
+.thinking .monologue {
+  margin: 22px 0 0;
+  white-space: normal;
+}
+.act-three .thinking .pivot {
+  opacity: calc(1 - var(--fold) * 0.22);
+}
+/* At the client font size the two-digit label is 20.2px wider. */
+.act-three .thought-drawer .caption > svg {
+  transform: translateX(calc(20.2px * var(--fold)))
+    rotate(calc(-90deg * var(--fold)));
+}
+.thinking.folded .caption > svg {
+  transform: rotate(-90deg);
+}
+.thinking-time {
+  color: #c5cede;
+  font-variant-numeric: tabular-nums;
+  font-weight: 460;
+  white-space: pre;
+}
+.thinking-time b {
+  display: inline-block;
+  font-weight: inherit;
+  text-align: right;
+  min-width: 2ch;
+}
