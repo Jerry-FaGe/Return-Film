@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>回到新必应 · Gemini 视觉设计手记</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0e1117;
+        color: #e7ecf5;
+        font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        padding: 22px 32px 54px;
+      }
+      .hdr {
+        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .badge {
+        font-size: 12px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(114, 73, 246, 0.18);
+        border: 1px solid rgba(132, 96, 255, 0.45);
+        color: #d5c6ff;
+      }
+      p.sub {
+        color: #95a0b3;
+        font-size: 13px;
+        margin: 0 0 16px;
+        line-height: 1.55;
+      }
+      .mode-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .mode-btn {
+        background: #191f2a;
+        color: #cfd8e8;
+        border: 1px solid #2c3547;
+        padding: 8px 15px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .mode-btn.active {
+        background: #6b46f2;
+        border-color: #9378ff;
+        color: #fff;
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        background: #171c26;
+        color: #c7d1e3;
+        border: 1px solid #293142;
+        padding: 7px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .tabs button.active {
+        background: #2054e6;
+        border-color: #4b7cff;
+        color: #fff;
+        font-weight: 600;
+      }
+      .tabs button.violet.active {
+        background: #6b46f2;
+        border-color: #9b82ff;
+      }
+      .stage-wrap {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #293142;
+        background: #090c11;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+      }
+      .stage-static {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+      }
+      .stage-static img {
+        max-height: max(280px, calc(100vh - 285px));
+        object-fit: contain;
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .stage-caption {
+        padding: 10px 16px;
+        background: #141923;
+        border-top: 1px solid #232a38;
+        font-size: 13px;
+        color: #b7c2d6;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* Live Interactive Demo Container (16:9 scaled 1920x1080 iframe) */
+      .live-panel {
+        display: none;
+      }
+      .live-panel.on {
+        display: block;
+      }
+      .live-controls {
+        padding: 12px 16px;
+        background: #141923;
+        border-bottom: 1px solid #232a38;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .live-controls button {
+        background: #1f2634;
+        color: #dce4f4;
+        border: 1px solid #323c52;
+        padding: 6px 12px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 12.5px;
+      }
+      .live-controls button.primary {
+        background: #6b46f2;
+        border-color: #9a80ff;
+        color: #fff;
+        font-weight: 600;
+      }
+      .live-controls label {
+        font-size: 12.5px;
+        color: #b7c2d6;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        cursor: pointer;
+      }
+      .live-status {
+        font-size: 12.5px;
+        color: #cbbaff;
+        padding: 8px 16px;
+        background: #111520;
+        border-bottom: 1px solid #232a38;
+      }
+      .live-viewport {
+        margin-inline: auto;
+        max-width: max(550px, calc((100vh - 276px) * 16 / 9));
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #000;
+      }
+      .live-viewport iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        border: 0;
+        transform-origin: 0 0;
+      }
+
+      /* Act 2 Thumbnail Reality Check Panel */
+      .act2-compare {
+        display: none;
+        padding: 22px;
+        background: #121620;
+      }
+      .act2-compare.on {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .act2-box {
+        min-width: 0;
+        background: #171c28;
+        border: 1px solid #283145;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      @media (max-width: 1570px) {
+        .act2-compare.on {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .act2-box h3 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: #e2e8f4;
+      }
+      .act2-box p {
+        margin: 8px 0 0;
+        font-size: 12.5px;
+        color: #96a2b8;
+        line-height: 1.5;
+      }
+      .act2-box img.full {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+      }
+      .drawer-mock {
+        overflow-x: auto;
+        margin-top: 14px;
+        background: #0e121a;
+        border: 1px solid rgba(154, 174, 226, 0.16);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .drawer-mock .row {
+        font-size: 13px;
+        color: #8c98ad;
+        margin-bottom: 10px;
+      }
+      .drawer-mock img.real-size {
+        width: 626px;
+        height: 138px;
+        border-radius: 15px;
+        display: block;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .card {
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        background: #151a24;
+        border: 1px solid #252d3d;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+      }
+      .card:hover {
+        border-color: #4f78ff;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        background: #0a0d13;
+      }
+      .card .meta {
+        padding: 9px 11px;
+      }
+      .card h3 {
+        font-size: 13px;
+        margin: 0 0 3px;
+      }
+      .card p {
+        font-size: 11.5px;
+        color: #919cb2;
+        margin: 0;
+        line-height: 1.4;
+      }
+      @media (max-width: 700px) {
+        body {
+          padding: 14px 10px;
+        }
+        .live-controls {
+          padding: 10px 8px;
+        }
+        .stage-caption {
+          display: block;
+        }
+        #capTitle {
+          display: block;
+          margin-bottom: 6px;
+        }
+        .act2-compare {
+          padding: 6px;
+        }
+        .drawer-mock {
+          padding: 8px;
+        }
+        .tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+        }
+        .tabs button {
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <h1>回到新必应</h1>
+      <span class="badge">Gemini · 界面考据与视觉设计</span>
+    </div>
+    <p class="sub">
+      含剧透　用数字键 <b>1–9、0</b> 和
+      <b>−</b> 切换静帧。片尾预演仅示意取景和擦除，成片节奏以带声试拍为准。
+    </p>
+    <div class="mode-bar">
+      <button
+        class="mode-btn active"
+        id="btnStatic"
+        onclick="setMode('static')"
+      >
+        静帧 · 11 张
+      </button>
+      <button class="mode-btn" id="btnLive" onclick="setMode('live')">
+        片尾 · 无声预演
+      </button>
+      <button class="mode-btn" id="btnAct2" onclick="setMode('act2')">
+        第二幕 · 旧图对照
+      </button>
+    </div>
+
+    <div class="tabs" id="staticTabs"></div>
+
+    <div class="stage-wrap">
+      <div id="staticPanel">
+        <div class="stage-static">
+          <img
+            id="mainImg"
+            src="./plates/01-C-rewind-minus15.png"
+            alt="倒带落稳，已思考 -15 年"
+          />
+        </div>
+        <div class="stage-caption">
+          <span id="capTitle"></span><span id="capDesc"></span>
+        </div>
+      </div>
+
+      <div class="live-panel" id="livePanel">
+        <div class="live-controls">
+          <button class="primary" onclick="liveCmd('play')">
+            ▶ 完整连播（15 秒）
+          </button>
+          <button onclick="liveCmd('step', 'E')">E 全景</button>
+          <button onclick="liveCmd('step', 'F1a')">F1a「AI」</button>
+          <button onclick="liveCmd('step', 'F1b')">F1b「爱」</button>
+          <button onclick="liveCmd('step', 'F1grey')">假退场灰字</button>
+          <button onclick="liveCmd('step', 'F2a')">F2a 回带绿点</button>
+          <button onclick="liveCmd('step', 'F2b')">F2b 绿点变紫</button>
+          <button onclick="liveCmd('step', 'F2c')">F2c 向左擦除</button>
+          <button onclick="liveCmd('step', 'F2d')">F2d 留白</button>
+          <label
+            ><input
+              type="checkbox"
+              id="guideChk"
+              onchange="liveCmd('guide', this.checked)"
+            />
+            显示「爱」↔ 绿点垂线辅助线</label
+          >
+        </div>
+        <div class="live-status" id="liveStatus">
+          选择「完整连播」或单独查看每一步。
+        </div>
+        <div class="live-viewport" id="liveViewport">
+          <iframe
+            title="片尾运镜与擦除预演"
+            id="liveFrame"
+            src="./preview/ending.html"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="act2-compare" id="act2Panel">
+        <div class="act2-box">
+          <h3>融合稿 · 1072 × 236</h3>
+          <img
+            class="full"
+            src="./plates/06-act2-screenshot-fused.png"
+            alt="那你明天还会来找我吗？😊"
+          />
+          <div class="drawer-mock">
+            <div class="row">
+              模拟第二幕思考抽屉实际显示尺寸（626×138px · 3 秒阅读测试）
+            </div>
+            <img
+              class="real-size"
+              src="./plates/06-act2-screenshot-fused.png"
+              alt="融合稿在思考抽屉中的大小"
+            />
+          </div>
+          <p>
+            融合新版 Segoe UI / 微软雅黑字体与柔和卡片阴影 +
+            旧版左侧必应丝带圆标、鲜明蓝白底、极少露边解题上行与超大末句。
+          </p>
+        </div>
+        <div class="act2-box">
+          <h3>第二幕 V5 · 占位图</h3>
+          <img
+            class="full"
+            src="../../public/images/tomorrow-placeholder.png"
+            alt="之前的必应截图"
+          />
+          <div class="drawer-mock">
+            <div class="row">同尺寸对照（626×138px）</div>
+            <img
+              class="real-size"
+              src="../../public/images/tomorrow-placeholder.png"
+              alt="占位图在思考抽屉中的大小"
+            />
+          </div>
+          <p>第二幕拍摄时使用了这张占位图。请在浏览器缩放 100% 时比较两图。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <script>
+      const items = [
+        [
+          '01-C-rewind-minus15.png',
+          '1 · C 倒带落稳',
+          '「已思考 -15 年」悬在草稿上方。计时条是未来客户端留下的最后一块深色。',
+          false,
+        ],
+        [
+          '02-D-greeting.png',
+          '2 · D 必应问好',
+          '计时条退场，标题保持原位，只有「你好，我是必应……」出现。',
+          false,
+        ],
+        [
+          '03-E-reply-8.png',
+          '3 · E 主稿 1 共 8',
+          '「1 共 8」呼应那段停在「8 共 8」的对话。',
+          false,
+        ],
+        [
+          '03b-E-reply-10.png',
+          '4 · E 对照 1 共 10',
+          '十轮试稿保留作对照。按 3 回到八轮版。',
+          false,
+        ],
+        [
+          '04a-F1-disclaimer-ai.png',
+          '5 · F1a 紫光「AI」',
+          '1.48× 下压贴底，干净深色任务栏无截断图标，紫光原地改写「AI」。',
+          true,
+        ],
+        [
+          '04b-F1-disclaimer-love.png',
+          '6 · F1b 紫光「爱」',
+          '仅引号内 AI → 爱。「爱」与回带后的圆点几乎在同一条垂线上。',
+          true,
+        ],
+        [
+          '05a-F2a-lift-green.png',
+          '7 · F2a 回带绿点',
+          '免责声明褪回灰色后，镜头上抬至 1.42×（计数器下移约 116px），先看清 1 共 8 🟢。',
+          true,
+        ],
+        [
+          '05b-F2b-dot-violet.png',
+          '8 · F2b 绿点变紫',
+          '唯独绿色圆点悄然转为终焉蓝紫色，数字与分隔线仍清晰正常。',
+          true,
+        ],
+        [
+          '05c-F2c-wipe-mid.png',
+          '9 · F2c 向左擦除',
+          '极克制蓝紫微光从小圆点向左轻扫，依次带走 8 → 共 → 1 与底栏分隔线。',
+          true,
+        ],
+        [
+          '05d-F2d-clean-blank.png',
+          '0 · F2d 留白终局',
+          '擦除完成、原处留白，气泡尺寸零回缩，蓝色小扫把与闪烁光标仍在。',
+          true,
+        ],
+        [
+          '06-act2-screenshot-fused.png',
+          '- · 第二幕融合截图',
+          '切到「旧图对照」，按第二幕里的显示尺寸读一遍「明天」。',
+          false,
+        ],
+      ];
+
+      const tabsEl = document.getElementById('staticTabs');
+      const gridEl = document.getElementById('grid');
+
+      items.forEach(([src, title, desc, isViolet], i) => {
+        const btn = document.createElement('button');
+        btn.textContent = title;
+        if (isViolet) btn.classList.add('violet');
+        btn.onclick = () => {
+          setMode('static');
+          show(i);
+        };
+        tabsEl.appendChild(btn);
+
+        const card = document.createElement('button');
+        card.className = 'card';
+        card.onclick = () => {
+          setMode('static');
+          show(i);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        card.innerHTML =
+          '<img src="./plates/' +
+          src +
+          '" alt="" /><div class="meta"><h3>' +
+          title +
+          '</h3><p>' +
+          desc +
+          '</p></div>';
+        gridEl.appendChild(card);
+      });
+
+      function show(idx) {
+        const [src, title, desc] = items[idx];
+        document.getElementById('mainImg').src = './plates/' + src;
+        document.getElementById('mainImg').alt = title;
+        document.getElementById('capTitle').textContent = title;
+        document.getElementById('capDesc').textContent = desc;
+        document
+          .querySelectorAll('#staticTabs button')
+          .forEach((b, i) => b.classList.toggle('active', i === idx));
+      }
+
+      function setMode(mode) {
+        document
+          .getElementById('btnStatic')
+          .classList.toggle('active', mode === 'static');
+        document
+          .getElementById('btnLive')
+          .classList.toggle('active', mode === 'live');
+        document
+          .getElementById('btnAct2')
+          .classList.toggle('active', mode === 'act2');
+        document.getElementById('staticTabs').style.display =
+          mode === 'static' ? 'flex' : 'none';
+        document.getElementById('staticPanel').style.display =
+          mode === 'static' ? 'block' : 'none';
+        document
+          .getElementById('livePanel')
+          .classList.toggle('on', mode === 'live');
+        document
+          .getElementById('act2Panel')
+          .classList.toggle('on', mode === 'act2');
+        if (mode === 'live') scaleLiveIframe();
+      }
+
+      function scaleLiveIframe() {
+        const vp = document.getElementById('liveViewport');
+        const frame = document.getElementById('liveFrame');
+        const scale = vp.clientWidth / 1920;
+        frame.style.transform = 'scale(' + scale + ')';
+      }
+
+      function liveCmd(cmd, val) {
+        const win = document.getElementById('liveFrame').contentWindow;
+        if (!win) return;
+        if (cmd === 'play') win.postMessage({ cmd: 'play' }, '*');
+        if (cmd === 'step') win.postMessage({ cmd: 'step', step: val }, '*');
+        if (cmd === 'guide') win.postMessage({ cmd: 'guide', on: val }, '*');
+      }
+
+      window.addEventListener('message', (e) => {
+        if (
+          e.source === document.getElementById('liveFrame').contentWindow &&
+          e.data?.type === 'ending-stage'
+        ) {
+          document.getElementById('liveStatus').textContent = '' + e.data.label;
+        }
+      });
+
+      window.addEventListener('resize', scaleLiveIframe);
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key >= '1' && e.key <= '9') {
+          setMode('static');
+          show(Number(e.key) - 1);
+        } else if (e.key === '0') {
+          setMode('static');
+          show(9);
+        } else if (e.key === '-') {
+          setMode('static');
+          show(10);
+        }
+      });
+
+      show(0);
+    </script>
+  </body>
+</html>

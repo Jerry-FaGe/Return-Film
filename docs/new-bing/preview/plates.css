@@ -1,0 +1,897 @@
+/* Gemini · New Bing 界面试排，1920 × 1080。取景参数仅用于预演。 */
+
+:root {
+  --font-ui:
+    'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, sans-serif;
+
+  --page-bg: linear-gradient(
+    90deg,
+    rgb(239, 242, 247) 0%,
+    rgb(235, 239, 248) 26%,
+    rgb(230, 236, 250) 49%,
+    rgb(222, 234, 250) 72%,
+    rgb(210, 226, 249) 92%,
+    rgb(208, 224, 247) 100%
+  );
+  --page-glow: radial-gradient(
+    ellipse 70% 55% at 50% 18%,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(235, 242, 255, 0) 72%
+  );
+  --accent-gradient: linear-gradient(130deg, #2870ea 20%, #1b4aef 77.5%);
+  --accent-primary: #174ae4;
+
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-shadow:
+    0px 0.3px 0.9px rgba(0, 0, 0, 0.11), 0px 1.6px 3.6px rgba(0, 0, 0, 0.14);
+  --card-shadow-strong:
+    0px 1.2px 3.6px rgba(0, 0, 0, 0.12), 0px 6px 18px rgba(23, 74, 228, 0.14);
+  --ink-primary: #111111;
+  --hairline: rgba(0, 0, 0, 0.09);
+  --stoplight-green: rgb(44, 130, 71);
+  --eschaton-violet: #7249f6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  background: #14171d;
+}
+
+.camera-rig {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+/* F1: Beat 22 — 1.48x low push: greeting exits cleanly above, bottom flush with desktop
+ * (full clean dark Win10 taskbar band, zero cut tray icons). */
+body.cam-f1 .camera-rig {
+  transform: scale(1.48) translate(-262px, -350px);
+}
+
+/* F2: Beat 23-24 — 1.42x gentle lift upward (~116px counter travel),
+ * taskbar exits completely below (0px bottom bleed), dot aligns vertically with F1's 「爱」. */
+body.cam-f2 .camera-rig {
+  transform: scale(1.42) translate(-265px, -258px);
+}
+
+.desktop {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  background: #181b22;
+}
+
+/* ==================== 1. 2023 Microsoft Edge Browser Chrome ==================== */
+.edge-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 1020px;
+  overflow: hidden;
+  background: var(--page-bg);
+}
+
+.edge-tabs {
+  height: 38px;
+  background: #dee3ea;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 10px;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.edge-tabs-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.edge-tab {
+  height: 31px;
+  width: 242px;
+  background: #f7f9fc;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 11px;
+  gap: 9px;
+  font-size: 13px;
+  color: #1f2329;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.edge-tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edge-tab-close {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.edge-new-tab {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 3px;
+  display: grid;
+  place-items: center;
+  color: #4b5563;
+  font-size: 17px;
+}
+
+.win-controls {
+  display: flex;
+  height: 38px;
+  align-items: stretch;
+}
+
+.win-ctrl {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  color: #2b303a;
+}
+
+.edge-toolbar {
+  height: 40px;
+  background: #f7f9fc;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.edge-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4a515d;
+}
+
+.edge-nav-btn {
+  width: 30px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.edge-nav-btn.dim {
+  color: #a6adb8;
+}
+
+.edge-omnibox {
+  flex: 1;
+  height: 28px;
+  background: #edf0f5;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  gap: 8px;
+  font-size: 13px;
+  color: #3a404a;
+}
+
+.edge-omnibox .domain {
+  color: #111;
+}
+
+.edge-omnibox .path {
+  color: #6f7682;
+}
+
+.edge-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #4a515d;
+  padding-left: 4px;
+}
+
+.avatar-img {
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.edge-profile-monogram {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4e6b89;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.edge-discover-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #25b0fa 0%, #1a62f0 58%, #1545df 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px rgba(23, 74, 228, 0.34);
+}
+
+/* ==================== 2. New Bing Page Canvas ==================== */
+.bing-page {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-glow), var(--page-bg);
+  overflow: hidden;
+}
+
+.bing-header {
+  height: 58px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+  flex-shrink: 0;
+}
+
+.bing-header-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 100%;
+}
+
+.bing-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #3d434e;
+  letter-spacing: -0.1px;
+}
+
+.bing-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  height: 100%;
+}
+
+.bing-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  color: #5b616c;
+  position: relative;
+  padding: 0 4px;
+}
+
+.bing-tab.active {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.bing-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent-primary);
+}
+
+.bing-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14.5px;
+  color: #3c424d;
+}
+
+.bing-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.bing-user-chip img {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Main Scroll Column */
+.bing-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 40px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Welcome Block: NO Copilot subtitle, UNIFIED Y position across C/D/E/F (0px jump!) */
+.welcome-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 46px;
+  margin-bottom: 46px;
+}
+
+.welcome-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.welcome-title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.3px;
+}
+
+/* Chat Thread */
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.msg {
+  border-radius: 14px;
+  font-size: 19.5px;
+  line-height: 30px;
+  max-width: 780px;
+  width: fit-content;
+}
+
+.msg.bot {
+  align-self: flex-start;
+  background: var(--card-bg);
+  color: var(--ink-primary);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.msg.bot .msg-body {
+  padding: 15px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.msg.bot.greeting .msg-body {
+  padding: 13px 22px;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  padding: 13px 22px;
+  box-shadow:
+    0px 0.5px 1.2px rgba(0, 0, 0, 0.14),
+    0px 3px 9px rgba(0, 0, 0, 0.14);
+}
+
+/* Message Footer: fixed height so bubble NEVER shrinks or reflows during/after erasure */
+.msg-footer {
+  position: relative;
+  height: 39px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+}
+
+/* Separate hairline element so leftward violet sweep can erase it seamlessly */
+.footer-hairline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.turn-counter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #5b606a;
+  font-variant-numeric: tabular-nums;
+}
+
+.turn-counter .sep {
+  font-weight: 500;
+}
+
+.turn-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--stoplight-green);
+  flex-shrink: 0;
+}
+
+/* ==================== Beat 23–24 Dot-Originated Erasure States ==================== */
+
+/* F2b: ONLY the green dot turns Eschaton blue-violet; text & hairline stay crisp normal */
+.msg-footer.state-dot-violet .turn-dot {
+  background: radial-gradient(
+    circle at 38% 34%,
+    #b094ff 0%,
+    #7549f6 56%,
+    #4b35d6 100%
+  );
+  box-shadow:
+    0 0 0 2px rgba(124, 84, 255, 0.17),
+    0 0 10px rgba(118, 76, 255, 0.54);
+}
+
+/* F2c: Restrained violet whisper sweeping right-to-left from dot across 8 -> 共 -> 1 & hairline */
+.msg-footer.state-wipe-mid .footer-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.085) 0%,
+    rgba(0, 0, 0, 0.075) 56%,
+    rgba(118, 78, 255, 0.32) 74%,
+    rgba(128, 92, 255, 0.14) 83%,
+    transparent 91%
+  );
+}
+
+.msg-footer.state-wipe-mid .tc-cur {
+  color: rgba(88, 92, 104, 0.72);
+}
+
+.msg-footer.state-wipe-mid .tc-sep {
+  color: rgba(114, 78, 242, 0.48);
+  text-shadow: 0 0 8px rgba(126, 86, 255, 0.42);
+  filter: blur(0.35px);
+}
+
+.msg-footer.state-wipe-mid .tc-max {
+  color: rgba(126, 88, 250, 0.14);
+  text-shadow: 0 0 10px rgba(132, 92, 255, 0.36);
+  filter: blur(0.9px);
+}
+
+.msg-footer.state-wipe-mid .turn-dot {
+  background: rgba(126, 88, 250, 0.14);
+  box-shadow: 0 0 9px rgba(132, 92, 255, 0.28);
+  filter: blur(0.9px);
+}
+
+.wipe-wave {
+  position: absolute;
+  right: 36px;
+  top: -4px;
+  bottom: -4px;
+  width: 78px;
+  background: radial-gradient(
+    ellipse 52% 62% at 50% 50%,
+    rgba(126, 86, 255, 0.22) 0%,
+    rgba(104, 124, 255, 0.08) 54%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+/* F2d: Completely erased, pure white card bottom, exact same height */
+.msg-footer.state-clean .footer-hairline,
+.msg-footer.state-clean .turn-counter {
+  opacity: 0;
+}
+
+/* ==================== 3. Last 2038 Relic Capsule (Plate C · Beat 17) ==================== */
+.eschaton-relic {
+  align-self: flex-start;
+  margin-left: 66px;
+  margin-bottom: 12px;
+  height: 46px;
+  padding: 0 18px 0 10px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 19, 27, 0.94),
+    rgba(24, 27, 38, 0.92)
+  );
+  border: 1px solid rgba(154, 174, 226, 0.22);
+  box-shadow:
+    0 10px 28px rgba(11, 14, 24, 0.26),
+    0 0 0 1px rgba(130, 102, 245, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfd8e8;
+  font-size: 20px;
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.eschaton-relic b {
+  font-weight: 500;
+  color: #edf3ff;
+}
+
+.eschaton-relic .chev {
+  color: #8b98ad;
+  margin-left: 2px;
+  transform: rotate(-90deg);
+}
+
+/* ==================== 4. Bottom Action Bar & Disclaimer ==================== */
+.bing-bottom {
+  width: 100%;
+  max-width: 1040px;
+  margin: auto auto 0;
+  padding: 8px 40px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.action-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.broom-btn {
+  height: 54px;
+  padding: 0 22px 0 18px;
+  border-radius: 9999px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--card-shadow-strong);
+  flex-shrink: 0;
+}
+
+.broom-btn.collapsed {
+  width: 54px;
+  padding: 0;
+}
+
+.composer-bar {
+  flex: 1;
+  min-height: 56px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow:
+    0px 0.6px 1.8px rgba(0, 0, 0, 0.1),
+    0px 3px 12px rgba(0, 0, 0, 0.08);
+  padding: 0 18px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.composer-bar.focused {
+  box-shadow:
+    0 0 0 1.5px rgba(23, 74, 228, 0.28),
+    0px 4px 16px rgba(23, 74, 228, 0.1);
+}
+
+.composer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 18.5px;
+}
+
+.composer-left.has-draft {
+  color: #111111;
+  font-size: 19.5px;
+}
+
+.draft-text {
+  display: inline-flex;
+  align-items: center;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 23px;
+  background: #174ae4;
+  margin-left: 1px;
+  border-radius: 1px;
+}
+
+.composer-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #7b818c;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.send-icon {
+  color: #8c929c;
+  display: grid;
+  place-items: center;
+}
+
+.send-icon svg {
+  fill: currentColor;
+}
+
+.send-icon.ready {
+  color: #174ae4;
+}
+
+/* Disclaimer + Beat 22 Eschaton Violet Override */
+.disclaimer {
+  font-size: 14px;
+  line-height: 20px;
+  color: #6b7280;
+  letter-spacing: 0.1px;
+  padding: 2px 14px;
+  border-radius: 999px;
+}
+
+.disclaimer.eschaton-glow {
+  color: #4c3399;
+  font-weight: 500;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(136, 98, 255, 0.14) 0%,
+    rgba(116, 134, 255, 0.04) 65%,
+    transparent 100%
+  );
+  text-shadow: 0 0 12px rgba(132, 92, 255, 0.34);
+}
+
+.disclaimer.eschaton-glow .love-glitch {
+  color: #6d3ef2;
+  font-weight: 600;
+  text-shadow:
+    -1px 0 6px rgba(96, 165, 250, 0.55),
+    1px 0 8px rgba(168, 85, 247, 0.65);
+}
+
+/* ==================== 5. Classic Dark 60px Windows 10 Taskbar ==================== */
+.win10-taskbar {
+  height: 60px;
+  background: #14171d;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-shrink: 0;
+  color: #eef2f8;
+}
+
+.tb-left {
+  display: flex;
+  align-items: stretch;
+}
+
+.tb-start {
+  width: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.tb-icon {
+  width: 62px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.tb-icon.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tb-icon.active::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 3.5px;
+  background: #4cc2ff;
+}
+
+.tb-right {
+  display: flex;
+  align-items: center;
+}
+
+.tb-tray-item {
+  height: 100%;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  color: #e2e8f2;
+}
+
+.tb-ime {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 0 11px;
+}
+
+.tb-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 0 12px;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-clock strong {
+  font-size: 15.5px;
+  font-weight: 400;
+}
+
+.tb-clock span {
+  font-size: 14px;
+  color: #e4eaf4;
+}
+
+.tb-notif {
+  width: 48px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #e2e8f2;
+}
+
+.tb-peek {
+  width: 8px;
+  height: 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* 仅用于浏览器中的无声预演 */
+
+#cameraRig {
+  transition: transform 1.65s cubic-bezier(0.25, 0.85, 0.25, 1);
+}
+.disclaimer {
+  transition:
+    color 0.65s ease,
+    text-shadow 0.65s ease,
+    background 0.65s ease;
+}
+.turn-dot {
+  transition:
+    background 0.95s ease,
+    box-shadow 0.95s ease,
+    opacity 0.65s ease,
+    filter 0.65s ease;
+}
+.tc-cur,
+.tc-sep,
+.tc-max {
+  transition:
+    color 0.75s ease,
+    text-shadow 0.75s ease,
+    opacity 0.75s ease,
+    filter 0.75s ease;
+}
+.footer-hairline {
+  transition: opacity 0.95s ease;
+}
+#liveWipeBeam {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  right: 12px;
+  width: 82px;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 60% at 50% 50%,
+    rgba(126, 86, 255, 0.25) 0%,
+    rgba(104, 124, 255, 0.08) 54%,
+    transparent 82%
+  );
+}
+@keyframes blinkCaret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret.blinking {
+  animation: blinkCaret 1.06s infinite;
+}
+#guideOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  z-index: 9999;
+}
+#guideOverlay.on {
+  display: block;
+}
+#guideLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 2px dashed rgba(138, 92, 255, 0.72);
+}
+#guideTag {
+  position: absolute;
+  top: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(20, 18, 34, 0.86);
+  color: #d6c8ff;
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translateX(8px);
+}

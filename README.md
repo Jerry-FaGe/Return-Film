@@ -39,6 +39,7 @@ npm run still -- --frame=1560
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
+- [回到新必应（含剧透）](docs/new-bing/README.md)收录了 **Gemini** 的界面考据、蓝紫两版试稿和片尾分镜。下载仓库后，可直接打开[离线审阅页](docs/new-bing/review.html)观看无声预演。
 - [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事和计划中的画面、台词与声音。
 
 修改源码后可运行 `npm run check` 进行类型与格式检查，运行 `npm test` 验证关键时序。协作方式见 [AGENTS.md](AGENTS.md)。
