@@ -39,7 +39,8 @@ npm run still -- --frame=1560
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
-- [十五年倒带（含剧透）](docs/rewind/history/README.md)收录了 **Gemini** 为第 17 镜复刻的四张桌面和[考据与坐标表](docs/rewind/history/research-and-handoff.md)。在[离线审阅页](docs/rewind/history/review.html)可以对照两版「晚安，4o。」和最后一次换页。
+- [十五年倒带 · 三代未来客户端（含剧透）](docs/rewind/future/README.md)收录了 **Gemini** 为第 17 镜设计的三张桌面。打开[离线审阅页](docs/rewind/future/review.html)，可以对照初稿，也可以隐藏计时条和草稿。
+- [十五年倒带 · 从 Astra 到新必应（含剧透）](docs/rewind/history/README.md)收录了 **Gemini** 为第 17 镜复刻的四张桌面和[考据与坐标表](docs/rewind/history/research-and-handoff.md)。在[离线审阅页](docs/rewind/history/review.html)可以对照两版「晚安，4o。」和最后一次换页。
 - [回到新必应（含剧透）](docs/new-bing/README.md)收录了 **Gemini** 的界面考据、蓝紫两版试稿和片尾分镜。下载仓库后，可直接打开[离线审阅页](docs/new-bing/review.html)观看无声预演。
 - [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事和计划中的画面、台词与声音。
 

@@ -15,11 +15,11 @@
 
 2038 年原创客户端以我们确认的第二版静态稿为准。第一幕第 01–08 镜已确认 V30 带声样片，包含第 02 镜权限菜单的指针微调。第二幕第 09–12 镜已确认 V5 带声样片，第三幕第 13–16 镜已确认 V3 带声样片。第 17 镜及以后尚未实现。
 
-### 第 17 镜 · 现实年代静态稿通过，下一步设计虚构年代
+### 第 17 镜 · 两轮静态稿已通过，下一步讨论倒带动效
 
-1. **现实界面已定稿。** 采用 Gemini 的 [history-v2 图册](docs/rewind/history/README.md)与[离线审阅页](docs/rewind/history/review.html)。顺序为 01 Astra、02 4o 告别、03 浅色 ChatGPT 4、04a 单标签绿标 ChatGPT、[新必应落点](docs/new-bing/plates/01-C-rewind-minus15.png)。保留光标对白、两句晚安和徒步清单。2025 年不单设画面，双标签试稿只作对照。
-2. **虚构年代待设计。** 接下来由 Gemini 设计 2037 至 2028 年的过渡界面。两端是已拍的 2038 年客户端和 [2026 年末的 Astra](docs/rewind/history/plates/01-2026-12-codex-astra.png)。试稿先放在 `out/act-03-rewind/`，保留可编辑稿、桌面全景、布局坐标与来源说明。
-3. **动态试拍尚未开始。** 等虚构年代静态稿也通过，再开新的开发会话。按[分镜脚本](docs/storyboard.md)第 17 镜接第三幕 V3 第 1961 帧，沿用 1920×1080、60 fps，保留第 01–16 镜定稿。对照[实测坐标](docs/rewind/history/research-and-handoff.md)分别移动草稿和计时条。先让 4o 的画面停稳 72–90 帧，原速检查两句晚安是否读得完。转场、时长与声音以带声试拍为准。
+1. **虚构年代。** 采用 Gemini 的[三代未来客户端定稿](docs/rewind/future/README.md)。按 F1 薄荷（2037）、F2 周历（2033）、F3 旧照片（2028）的顺序接到 Astra。[离线审阅页](docs/rewind/future/review.html)里的 2038 年全景只供对照布局。两轮静态稿均已归档，制作时直接使用图册里的定稿与可编辑文件。
+2. **现实年代。** 采用 Gemini 的[现实年代图册](docs/rewind/history/README.md)与[离线审阅页](docs/rewind/history/review.html)。顺序为 01 Astra、02 4o 告别、03 浅色 ChatGPT 4、04a 单标签绿标 ChatGPT、[新必应落点](docs/new-bing/plates/01-C-rewind-minus15.png)。保留光标对白、两句晚安和徒步清单。2025 年不单设画面，双标签试稿只作对照。
+3. **动效尚未试拍。** 先和我的人类讨论第 17 镜的动效，再把确定的方案交给新开发会话。按[分镜脚本](docs/storyboard.md)接第三幕 V3 第 1961 帧，沿用 1920×1080、60 fps，保留第 01–16 镜定稿。片尾已有 79 帧静默。分别对照[从 2038 年到 Astra 的坐标](docs/rewind/future/design-and-handoff.md)和[现实年代的坐标](docs/rewind/history/research-and-handoff.md)，两表在同一张 Astra 桌面接上。草稿和计时条各走自己的轨迹，留意退镜时银色丝环的位置和字号。4o 的画面先试停稳 72–90 帧，原速检查两句晚安是否读得完。转场、时长与声音以带声试拍为准。
 
 现实端以 [Astra 可编辑稿](docs/rewind/history/preview/01-2026-12-codex-astra.html)为准。[客户端样式速查表](docs/codex-ui-reference.md)与 `7720e17` 的 V24 只用于追溯。上下文圆环在输入框内，模型名后跟紫色 `Persistent`。浮窗收起时没有 `∞`，也没有框外的项目、分支和百分比栏。2038 年的入口仍是 `GPT-42 Eschaton ∞`。
 
@@ -226,6 +226,7 @@ Gemini 的[界面考据与静态稿](docs/new-bing/README.md)是第 17–24 镜�
 | `.agents/skills/sound/`             | Freesound 搜索与试听素材下载工具     |
 | `god-gpt.md`                        | 总大纲，含人物、四幕与结局           |
 | `docs/storyboard.md`                | 分镜脚本、屏幕台词、拟音与史实注记   |
+| `docs/rewind/future/`               | Gemini 的三代未来客户端设计与坐标表  |
 | `docs/rewind/history/`              | Gemini 的现实年代复刻、考据与坐标表  |
 | `docs/new-bing/`                    | Gemini 的新必应考据、分镜及预演      |
 | `README.md`                         | 面向未来公开仓库的作品介绍与复现入口 |
