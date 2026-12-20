@@ -16,6 +16,8 @@ V28 的[线环动效](../video/welcome-loop.mp4)由项目内的[曲线绘制代�
 
 ## 第二幕旧图占位
 
-[`tomorrow-placeholder.png`](tomorrow-placeholder.png) 沿用项目 C1 静态试排的 536×118 像素局部图。团队为剧情排版了蓝白气泡和文字，以 SVG 绘制必应标志，表情取自本机字体。画面中的文件名与时间是剧情设定。预览按 626×138 显示，等第四幕 New Bing 页面定稿后再从中截取正式版本。
+[`tomorrow-placeholder.png`](tomorrow-placeholder.png) 是第二幕 V5 使用的占位图，沿用项目 C1 静态试排的 536×118 像素局部图。团队为剧情排版了蓝白气泡和文字，以 SVG 绘制必应标志，表情取自本机字体。画面中的文件名与时间是剧情设定。
+
+Gemini 以第四幕界面的气泡和字体重画了[旧截图融合稿](../../docs/new-bing/plates/06-act2-screenshot-fused.png)，保留左侧圆标和末句。原图为 1072×236，计划在合片时换入，抽屉内仍按 626×138 显示。设计过程和第三方素材来源见[回到新必应](../../docs/new-bing/README.md)。
 
 思考抽屉的丝环和五个工具图标由 [ThoughtIcons.tsx](../../src/components/ThoughtIcons.tsx) 按帧绘制。
