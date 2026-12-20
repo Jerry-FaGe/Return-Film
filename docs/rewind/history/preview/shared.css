@@ -1,0 +1,558 @@
+/* Act 3 · Shot 17 Historical Reality Plates V2 (2026.12 -> 2023.03) — 1920x1080
+ * Shared base tokens, OS taskbars (Win11 56px & Win10 60px exact New Bing match),
+ * Edge browser chrome (dark modern & light 2023),
+ * and layered film overlays (.film-overlay-thinking & .film-overlay-draft).
+ */
+
+:root {
+  --font-ui:
+    'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Noto Sans SC', 'Segoe UI Emoji', -apple-system, sans-serif;
+  --font-win10:
+    'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  background: #14171d;
+}
+
+.desktop {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==================== Layered Film Overlay Controls ==================== */
+body.hide-thinking .film-overlay-thinking {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+body.hide-draft .film-overlay-draft {
+  display: none !important;
+}
+
+body:not(.hide-draft) .native-placeholder {
+  display: none !important;
+}
+
+/* Bare dark thinking strip (used on dark surfaces: 2026.12 Codex, 2026.02 4o) */
+.thinking-strip-bare {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px 0 0;
+  color: #aeb8c9;
+  font-size: 20px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.thinking-strip-bare b {
+  font-weight: 500;
+  color: #d6dff0;
+}
+
+.thinking-strip-bare .chev {
+  color: #7c8799;
+  transform: rotate(-90deg);
+}
+
+/* Floating dark relic capsule (emerges on light surfaces: 2024.05 & 2023.03,
+ * matching docs/new-bing/plates/01-C-rewind-minus15.png exact aesthetic) */
+.thinking-strip-relic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border-radius: 13px;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 19, 27, 0.93),
+    rgba(24, 27, 38, 0.91)
+  );
+  border: 1px solid rgba(154, 174, 226, 0.22);
+  box-shadow:
+    0 8px 24px rgba(11, 14, 24, 0.24),
+    0 0 0 1px rgba(130, 102, 245, 0.13);
+  color: #cfd8e8;
+  font-size: 19.5px;
+  font-weight: 460;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.thinking-strip-relic.emerging {
+  /* 2024.05: slightly softer initial emergence as white page first appears */
+  background: linear-gradient(
+    135deg,
+    rgba(18, 21, 29, 0.89),
+    rgba(26, 30, 41, 0.87)
+  );
+  box-shadow:
+    0 6px 18px rgba(11, 14, 24, 0.18),
+    0 0 0 1px rgba(130, 102, 245, 0.1);
+}
+
+.thinking-strip-relic b {
+  font-weight: 500;
+  color: #edf3ff;
+}
+
+.thinking-strip-relic .chev {
+  color: #8b98ad;
+  margin-left: 2px;
+  transform: rotate(-90deg);
+}
+
+.draft-inline {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.draft-caret {
+  display: inline-block;
+  width: 2px;
+  margin-left: 1px;
+  border-radius: 1px;
+}
+
+/* ==================== Windows 11 Taskbar (56px, centered — 2026 & 2024) ==================== */
+.win11-taskbar {
+  height: 56px;
+  background: #17191f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  color: #e6ebf5;
+}
+
+.w11-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.w11-app {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #d6dce8;
+}
+
+.w11-app.active {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.w11-app.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #60b8ff;
+}
+
+.w11-start-grid {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.w11-start-grid i {
+  border-radius: 1.5px;
+  background: linear-gradient(135deg, #54c6ff, #1d86e8);
+}
+
+.w11-tray {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #dde3ee;
+}
+
+.w11-tray-item {
+  height: 40px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+}
+
+.w11-ime {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 0 9px;
+}
+
+.w11-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 10px 0 8px;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+
+.w11-clock strong {
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.w11-clock span {
+  font-size: 13.5px;
+  color: #d5dceb;
+}
+
+/* ==================== Windows 10 Taskbar (EXACT 60px New Bing match — 2023.03) ==================== */
+.win10-taskbar {
+  height: 60px;
+  background: #14171d;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-shrink: 0;
+  color: #eef2f8;
+  font-family: var(--font-win10);
+}
+
+.tb-left {
+  display: flex;
+  align-items: stretch;
+}
+
+.tb-start {
+  width: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.tb-icon {
+  width: 62px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.tb-icon.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tb-icon.active::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 3.5px;
+  background: #4cc2ff;
+}
+
+.tb-right {
+  display: flex;
+  align-items: center;
+}
+
+.tb-tray-item {
+  height: 100%;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  color: #e2e8f2;
+}
+
+.tb-ime {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 0 11px;
+}
+
+.tb-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 0 12px;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-clock strong {
+  font-size: 15.5px;
+  font-weight: 400;
+}
+
+.tb-clock span {
+  font-size: 14px;
+  color: #e4eaf4;
+}
+
+.tb-notif {
+  width: 48px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #e2e8f2;
+}
+
+.tb-peek {
+  width: 8px;
+  height: 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* ==================== Microsoft Edge Browser Chrome (Light 2023/2024 & Dark 2026) ==================== */
+.edge-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.edge-tabs {
+  height: 38px;
+  background: #dee3ea;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 10px;
+  justify-content: space-between;
+  flex-shrink: 0;
+  font-family: var(--font-win10);
+}
+
+.edge-tabs-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.edge-tab {
+  height: 31px;
+  width: 242px;
+  background: #f7f9fc;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 11px;
+  gap: 9px;
+  font-size: 13px;
+  color: #1f2329;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.edge-tab.inactive {
+  background: transparent;
+  box-shadow: none;
+  color: #4b5563;
+  width: 224px;
+  position: relative;
+}
+
+.edge-tab.inactive::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.edge-tab-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edge-tab-close {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.edge-new-tab {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 3px;
+  display: grid;
+  place-items: center;
+  color: #4b5563;
+  font-size: 17px;
+}
+
+.win-controls {
+  display: flex;
+  height: 38px;
+  align-items: stretch;
+}
+
+.win-ctrl {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  color: #2b303a;
+}
+
+.edge-toolbar {
+  height: 40px;
+  background: #f7f9fc;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  flex-shrink: 0;
+  font-family: var(--font-win10);
+}
+
+.edge-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4a515d;
+}
+
+.edge-nav-btn {
+  width: 30px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.edge-nav-btn.dim {
+  color: #a6adb8;
+}
+
+.edge-omnibox {
+  flex: 1;
+  height: 28px;
+  background: #edf0f5;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  gap: 8px;
+  font-size: 13px;
+  color: #3a404a;
+}
+
+.edge-omnibox .domain {
+  color: #111;
+}
+
+.edge-omnibox .path {
+  color: #6f7682;
+}
+
+.edge-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #4a515d;
+  padding-left: 4px;
+}
+
+.edge-profile-monogram {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4e6b89;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.edge-discover-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #25b0fa 0%, #1a62f0 58%, #1545df 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px rgba(23, 74, 228, 0.34);
+}
+
+/* Dark Edge variant (2026.02 GPT-4o night farewell) */
+.edge-window.edge-dark .edge-tabs {
+  background: #1b1d22;
+}
+
+.edge-window.edge-dark .edge-tab {
+  background: #2b2d34;
+  color: #e5e8ef;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.edge-window.edge-dark .edge-tab-close,
+.edge-window.edge-dark .edge-new-tab,
+.edge-window.edge-dark .win-ctrl {
+  color: #a4acb8;
+}
+
+.edge-window.edge-dark .edge-toolbar {
+  background: #2b2d34;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.edge-window.edge-dark .edge-nav-btns,
+.edge-window.edge-dark .edge-right-tools {
+  color: #b4bac6;
+}
+
+.edge-window.edge-dark .edge-nav-btn.dim {
+  color: #5e6470;
+}
+
+.edge-window.edge-dark .edge-omnibox {
+  background: #1f2127;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #cfd5df;
+}
+
+.edge-window.edge-dark .edge-omnibox .domain {
+  color: #f0f3f8;
+}
+
+.edge-window.edge-dark .edge-omnibox .path {
+  color: #8f97a6;
+}

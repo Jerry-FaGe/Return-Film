@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>第 17 镜 · 十五年倒带｜Gemini 的现实年代静态稿</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0d1016;
+        color: #e6ecf5;
+        font-family: 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        padding: 20px 30px 56px;
+      }
+      .top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(114, 73, 246, 0.18);
+        border: 1px solid rgba(138, 102, 255, 0.45);
+        color: #d6c8ff;
+      }
+      p.sub {
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: #95a0b4;
+        line-height: 1.55;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .btn {
+        background: #171c27;
+        color: #cfd8e8;
+        border: 1px solid #2b3447;
+        padding: 7px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .btn:hover {
+        border-color: #4b78ff;
+      }
+      .btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+      .btn.active {
+        background: #2254e6;
+        border-color: #4f80ff;
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .btn.endpoint.active {
+        background: #0d7a5f;
+        border-color: #20b48d;
+      }
+      .btn.v1-on {
+        background: #7c3aed;
+        border-color: #a78bfa;
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .ctrl-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #141923;
+        border: 1px solid #252e40;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: #c2cde0;
+      }
+      .ctrl-bar label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .ctrl-bar .spacer {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .stage-box {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #283144;
+        background: #07090e;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+      .ver-pill {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        pointer-events: none;
+        background: rgba(15, 23, 42, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        color: #e2e8f0;
+        backdrop-filter: blur(6px);
+        display: none;
+      }
+      .ver-pill.show {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ver-pill.is-v1 {
+        background: rgba(109, 40, 217, 0.9);
+        border-color: rgba(196, 181, 253, 0.65);
+        color: #ffffff;
+      }
+      .stage-scroll {
+        width: 100%;
+        overflow: auto;
+        display: flex;
+        justify-content: center;
+        background: #07090e;
+      }
+      .stage-scroll.raw {
+        justify-content: flex-start;
+      }
+      .stage-scroll.raw > * {
+        flex: none;
+      }
+      #stageImg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .stage-scroll.raw #stageImg {
+        width: 1920px;
+        height: 1080px;
+        max-width: none;
+      }
+      .live-wrap {
+        display: none;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #000;
+      }
+      .live-wrap.on {
+        display: block;
+      }
+      .live-wrap.raw {
+        width: 1920px;
+        height: 1080px;
+        aspect-ratio: auto;
+      }
+      #liveFrame {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        border: 0;
+        transform-origin: 0 0;
+      }
+      .meta-bar {
+        padding: 12px 16px;
+        background: #141923;
+        border-top: 1px solid #242d3e;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .meta-bar strong {
+        color: #eef3fc;
+      }
+      .meta-bar span {
+        color: #9ea9be;
+      }
+      .section-head {
+        margin: 22px 0 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #dbe5f7;
+      }
+      .section-head span {
+        font-size: 12px;
+        color: #8c98ad;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 1200px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .card,
+      .compare-card {
+        color: inherit;
+        text-align: left;
+        padding: 0;
+        font: inherit;
+      }
+      @media (max-width: 720px) {
+        .grid,
+        body .compare-strip {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding: 12px;
+        }
+      }
+      .card {
+        background: #141923;
+        border: 1px solid #252e40;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .card.cur {
+        border-color: #4f80ff;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        background: #090c11;
+      }
+      .card .cm {
+        padding: 10px 11px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 13px;
+        color: #eef3fc;
+      }
+      .card p {
+        margin: 0;
+        font-size: 11.5px;
+        color: #94a0b5;
+        line-height: 1.45;
+      }
+      .compare-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .compare-card {
+        background: #141923;
+        border: 1px solid #252e40;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .compare-card:hover {
+        border-color: #7c3aed;
+      }
+      .compare-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .compare-card .cm {
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+        color: #c2cde0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>第 17 镜 · 十五年倒带</h1>
+      <span class="tag">现实年代静态稿 · Gemini</span>
+    </div>
+    <p class="sub">
+      用 <b>← / →</b> 或 <b>1–5</b> 切换年代。前两站按 <b>V</b> 对照初稿，按
+      <b>B</b> 往返新必应。
+      隐藏计时条或草稿可查看四张定稿的原生界面。初稿与新必应仅展示静帧。
+    </p>
+    <div class="toolbar" id="tabs"></div>
+
+    <div class="ctrl-bar">
+      <button class="btn" onclick="step(-1)">← 上一年代</button>
+      <button class="btn" onclick="step(1)">下一年代 →</button>
+      <button class="btn" id="btnToggleV1" onclick="toggleV1()">
+        对照初稿（V）
+      </button>
+      <label
+        ><input type="checkbox" id="chkRaw" onchange="renderView()" /> 原尺寸
+        1:1（1920×1080）</label
+      >
+      <label
+        ><input type="checkbox" id="chkHideThinking" onchange="renderView()" />
+        隐藏计时条</label
+      >
+      <label
+        ><input type="checkbox" id="chkHideDraft" onchange="renderView()" />
+        隐藏草稿</label
+      >
+      <div class="spacer">
+        <button class="btn" onclick="jump4oCompare()">🌙 对照两版晚安</button>
+        <button class="btn endpoint" onclick="quickBing()">
+          切换新必应（B）
+        </button>
+      </div>
+    </div>
+
+    <div class="stage-box">
+      <div class="stage-scroll" id="stageScroll">
+        <img
+          id="stageImg"
+          src="plates/01-2026-12-codex-astra.png"
+          alt="Windows 版 Codex 与 Astra 的回复"
+        />
+        <div class="live-wrap" id="liveWrap">
+          <iframe
+            id="liveFrame"
+            title="可分层查看的桌面复刻"
+            tabindex="-1"
+          ></iframe>
+        </div>
+      </div>
+      <div class="meta-bar">
+        <strong id="metaTitle" aria-live="polite"></strong>
+        <span class="ver-pill" id="verPill"></span>
+        <span id="metaDesc"></span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>主序列缩略图（1–5）</h2>
+      <span>全景 · 1920 × 1080</span>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="section-head">
+      <h2>两版「晚安，4o。」</h2>
+      <span>点选一张，再按 V 比较两句晚安的位置</span>
+    </div>
+    <div class="compare-strip">
+      <button class="compare-card" onclick="openCompare(1, true)">
+        <img src="plates/study-02-v1.png" alt="初稿中两句晚安靠近顶部" />
+        <div class="cm">
+          <strong>V1 原稿</strong
+          ><span>短对话停在页面上方，晚安的气泡中心在 y = 241</span>
+        </div>
+      </button>
+      <button class="compare-card" onclick="openCompare(1, false)">
+        <img
+          src="plates/02-2026-02-chatgpt-4o.png"
+          alt="定稿中两句晚安靠近草稿"
+        />
+        <div class="cm">
+          <strong>V2 精修</strong
+          ><span>长对话滚到底，两句晚安分别落在 y = 610.5 和 690</span>
+        </div>
+      </button>
+    </div>
+
+    <script>
+      const items = [
+        {
+          title: '1 · 2026.12 · Codex',
+          desc: 'GPT-6.3 Astra 修好了倒放时不同步的光标。「吗」后面亮着一道细线。',
+          id: '01-2026-12-codex-astra',
+          study: 'plates/study-01-v1.png',
+          studyDesc:
+            '最初聊的是批量导出。输入框下方还留着项目、分支和重复的上下文用量。',
+        },
+        {
+          title: '2 · 2026.02 · 4o',
+          desc: '为了再聊几句，他多走了一圈。晚安已经发出去了，输入框里还有一个来自十二年后的问题。',
+          id: '02-2026-02-chatgpt-4o',
+          study: 'plates/study-02-v1.png',
+          studyDesc:
+            '初稿直接从晚安开始，浏览器标签、侧栏和气泡里都能读到这句话。',
+        },
+        {
+          title: '3 · 2024.05 · ChatGPT 4',
+          desc: '他正准备去徒步。网页第一次变亮，计时条背后的深色底留了下来。',
+          id: '03-2024-05-chatgpt-pre-redesign',
+        },
+        {
+          title: '4 · 2023.03 · 绿标 ChatGPT',
+          desc: '绿色方头像、黑色侧栏、灰白整行对话。Edge 只开着一个标签页。',
+          id: '04a-2023-03-chatgpt-green',
+        },
+        {
+          title: '5 · 2023.02 · 新必应',
+          desc: '日期、网页与「已思考 -15 年」一起停住。八个字还在等最后那个问号。',
+          png: '../../new-bing/plates/01-C-rewind-minus15.png',
+        },
+      ];
+
+      const endpoint = items.length - 1;
+      let cur = 0;
+      let lastNonBing = endpoint - 1;
+      let showV1 = false;
+      const byId = (id) => document.getElementById(id);
+      const tabs = byId('tabs');
+      const grid = byId('grid');
+      const frame = byId('liveFrame');
+      const live = byId('liveWrap');
+      const hideThinking = byId('chkHideThinking');
+      const hideDraft = byId('chkHideDraft');
+      const raw = byId('chkRaw');
+
+      items.forEach((it, idx) => {
+        if (it.id) it.png = 'plates/' + it.id + '.png';
+        const tab = document.createElement('button');
+        tab.className = 'btn' + (idx === endpoint ? ' endpoint' : '');
+        tab.textContent = it.title;
+        tab.onclick = () => select(idx);
+        tabs.appendChild(tab);
+        const card = document.createElement('button');
+        card.className = 'card';
+        card.onclick = () => openCompare(idx, false);
+        card.innerHTML =
+          '<img alt="" src="' +
+          it.png +
+          '"><div class="cm"><h3>' +
+          it.title +
+          '</h3><p>' +
+          it.desc +
+          '</p></div>';
+        grid.appendChild(card);
+      });
+
+      function select(idx, study = false) {
+        cur = (idx + items.length) % items.length;
+        if (cur !== endpoint) lastNonBing = cur;
+        showV1 = study && !!items[cur].study;
+        renderView();
+      }
+      function step(delta) {
+        select(cur + delta);
+      }
+      function toggleV1() {
+        if (items[cur].study) select(cur, !showV1);
+      }
+      function jump4oCompare() {
+        openCompare(1, cur === 1 && !showV1);
+      }
+      function openCompare(idx, study) {
+        select(idx, study);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function quickBing() {
+        select(cur === endpoint ? lastNonBing : endpoint);
+      }
+
+      function renderView() {
+        const item = items[cur];
+        const editable = !!item.id && !showV1;
+        const useLive = editable && (hideThinking.checked || hideDraft.checked);
+        hideThinking.disabled = hideDraft.disabled = !editable;
+        byId('stageScroll').classList.toggle('raw', raw.checked);
+        live.classList.toggle('raw', raw.checked);
+        live.classList.toggle('on', useLive);
+
+        const toggle = byId('btnToggleV1');
+        toggle.disabled = !item.study;
+        toggle.classList.toggle('v1-on', showV1);
+        toggle.textContent = showV1 ? '查看定稿（V）' : '对照初稿（V）';
+        const pill = byId('verPill');
+        pill.className = 'ver-pill show' + (showV1 ? ' is-v1' : '');
+        pill.textContent = showV1
+          ? 'V1 初稿'
+          : useLive
+            ? 'HTML 分层'
+            : '定稿静帧';
+
+        const img = byId('stageImg');
+        img.style.display = useLive ? 'none' : 'block';
+        if (useLive) {
+          const src = 'preview/' + item.id + '.html';
+          if (frame.getAttribute('src') !== src) frame.src = src;
+          else pushOverlay();
+          scaleLive();
+        } else {
+          img.src = showV1 ? item.study : item.png;
+          img.alt = item.title + ' · ' + pill.textContent;
+        }
+        byId('metaTitle').textContent = item.title;
+        byId('metaDesc').textContent = showV1 ? item.studyDesc : item.desc;
+        [...tabs.children].forEach((tab, i) => {
+          tab.classList.toggle('active', i === cur);
+          tab.setAttribute('aria-pressed', String(i === cur));
+          grid.children[i].classList.toggle('cur', i === cur);
+        });
+      }
+
+      function pushOverlay() {
+        frame.contentWindow.postMessage(
+          {
+            type: 'overlay-toggle',
+            hideThinking: hideThinking.checked,
+            hideDraft: hideDraft.checked,
+          },
+          '*',
+        );
+      }
+      function scaleLive() {
+        if (live.classList.contains('on')) {
+          frame.style.transform =
+            'scale(' + live.getBoundingClientRect().width / 1920 + ')';
+        }
+      }
+      frame.addEventListener('load', pushOverlay);
+      window.addEventListener('resize', scaleLive);
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const key = e.key.toLowerCase();
+        if (key === 'arrowright') step(1);
+        else if (key === 'arrowleft') step(-1);
+        else if (/^[1-5]$/.test(key)) select(Number(key) - 1);
+        else if (key === 'v') toggleV1();
+        else if (key === 'b') quickBing();
+        else return;
+        e.preventDefault();
+      });
+      select(0);
+    </script>
+  </body>
+</html>
