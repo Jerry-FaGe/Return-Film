@@ -1,0 +1,317 @@
+/* Act 3 · Shot 17 Fictional Future Plates V2 (2037 -> 2033 -> 2028) — 1920x1080
+ * Layered film overlays (.film-overlay-thinking & .film-overlay-draft) stay separable
+ * from each generation's native UI for offline inspection and Remotion handoff.
+ */
+
+:root {
+  --font-ui:
+    'Segoe UI Variable', 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Segoe UI Emoji', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  background: #0e1014;
+}
+
+.desktop {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==================== Layered Film Overlay Controls ==================== */
+body.hide-thinking .film-overlay-thinking {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+body.hide-draft .film-overlay-draft {
+  display: none !important;
+}
+
+body:not(.hide-draft) .native-placeholder {
+  display: none !important;
+}
+
+/* Bare dark thinking strip (all three future plates are dark-surfaced;
+ * the independent dark relic capsule only emerges in 2024 on white) */
+.thinking-strip-bare {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px 0 0;
+  color: #aeb8c9;
+  font-size: 20px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.thinking-strip-bare b {
+  font-weight: 500;
+  color: #d8e1f2;
+}
+
+.thinking-strip-bare .chev {
+  color: #7c8799;
+  transform: rotate(-90deg);
+}
+
+.draft-inline {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.draft-caret {
+  display: inline-block;
+  width: 2px;
+  margin-left: 1.5px;
+  border-radius: 1px;
+}
+
+/* ==================== Taskbar Evolution: 2037 (60px) -> 2033 (58px) -> 2028 (56px) ==================== */
+
+/* 2037 Taskbar: close sibling to 2038 (60px, soft cool-slate gradient, slightly more grounded icons) */
+.tb-2037 {
+  position: relative;
+  height: 60px;
+  flex-shrink: 0;
+  background: linear-gradient(to right, #111319, #171b23 48%, #12151b);
+  border-top: 1px solid rgba(220, 234, 255, 0.065);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dbe1ec;
+}
+.tb-2037 .dock {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.tb-2037 .dock-app {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.tb-2037 .dock-app.active {
+  background: rgba(220, 232, 255, 0.085);
+}
+.tb-2037 .dock-app.active::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #9ec4ea;
+}
+.tb-2037 .tray {
+  position: absolute;
+  right: 26px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #cfd6e2;
+}
+.tb-2037 .ime {
+  font-size: 16px;
+  font-weight: 500;
+}
+.tb-2037 .clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+}
+.tb-2037 .clock strong {
+  font-size: 17.5px;
+  font-weight: 500;
+  color: #e2e7f0;
+}
+.tb-2037 .clock span {
+  font-size: 14px;
+  color: #c7d0df;
+}
+
+/* 2033 Taskbar: 58px cool matte charcoal, crisper Win-style geometry */
+.tb-2033 {
+  position: relative;
+  height: 58px;
+  flex-shrink: 0;
+  background: #14161a;
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d9dfe9;
+}
+.tb-2033 .dock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tb-2033 .dock-app {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.tb-2033 .dock-app.active {
+  background: rgba(255, 255, 255, 0.085);
+}
+.tb-2033 .dock-app.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #7ab8f5;
+}
+.tb-2033 .tray {
+  position: absolute;
+  right: 18px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cfd5e0;
+}
+.tb-2033 .ime {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 0 4px;
+}
+.tb-2033 .clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+}
+.tb-2033 .clock strong {
+  font-size: 15.5px;
+  font-weight: 450;
+  color: #e6ebf5;
+}
+.tb-2033 .clock span {
+  font-size: 13.5px;
+  color: #cbd2df;
+}
+
+/* 2028 Taskbar: 56px Win11 sibling approaching 2026.12 Astra */
+.tb-2028 {
+  position: relative;
+  height: 56px;
+  flex-shrink: 0;
+  background: #17191f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6ebf5;
+}
+.tb-2028 .dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tb-2028 .dock-app {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #d6dce8;
+}
+.tb-2028 .dock-app.active {
+  background: rgba(255, 255, 255, 0.09);
+}
+.tb-2028 .dock-app.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #60b8ff;
+}
+.w11-start-grid {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.w11-start-grid i {
+  border-radius: 1.5px;
+  background: linear-gradient(135deg, #54c6ff, #1d86e8);
+}
+.tb-2028 .tray {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #dde3ee;
+}
+.tb-2028 .tray-item {
+  height: 40px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+}
+.tb-2028 .ime {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 0 9px;
+}
+.tb-2028 .clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 10px 0 8px;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+}
+.tb-2028 .clock strong {
+  font-size: 14.5px;
+  font-weight: 400;
+}
+.tb-2028 .clock span {
+  font-size: 13.5px;
+  color: #d5dceb;
+}
