@@ -224,7 +224,7 @@ export const Emblem = ({ size }: { size: number }) => (
     height={size}
   />
 );
-export const Taskbar = () => (
+export const Taskbar = ({ date = '2038.02.14' }: { date?: string }) => (
   <footer>
     <div className="dock">
       <svg width={0} height={0} style={{ position: 'absolute' }}>
@@ -332,7 +332,7 @@ export const Taskbar = () => (
       {icon('battery', 23, 1.4)}
       <div className="time">
         <strong>21:47</strong>
-        <span>2038.02.14</span>
+        <span>{date}</span>
       </div>
     </div>
   </footer>

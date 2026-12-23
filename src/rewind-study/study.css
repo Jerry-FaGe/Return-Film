@@ -1,0 +1,216 @@
+.study {
+  white-space: nowrap;
+}
+.study .row {
+  display: flex;
+  align-items: center;
+}
+.study .blue-field {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 980px 520px at 78% 12%, #5880c624, transparent 68%),
+    radial-gradient(ellipse 760px 420px at 56% 78%, #6987b813, transparent 72%),
+    linear-gradient(155deg, #181d28, #131720 55%, #101218);
+}
+.study .prose {
+  white-space: normal;
+}
+.study .strip-top {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 44px;
+  border-bottom: 1px solid #ffffff10;
+}
+.study .history {
+  position: absolute;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    transparent,
+    #000 10px,
+    #000 calc(100% - 50px),
+    transparent
+  );
+}
+.study .rail-selection {
+  position: absolute;
+  transform: translateY(-50%);
+  background: #b1c5ec16;
+}
+.study .history-window {
+  position: absolute;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    transparent,
+    #000 30px,
+    #000 calc(100% - 13px),
+    transparent
+  );
+}
+.study .question {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-weight: 430;
+  letter-spacing: 0;
+  border: 1px solid #dae8ff1b;
+}
+.study .reply {
+  position: absolute;
+  font-weight: 425;
+}
+.study .week {
+  overflow: hidden;
+  border-radius: 14px;
+  letter-spacing: 0;
+}
+.study .cell {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border-top: 1px solid #ffffff0c;
+  justify-content: center;
+}
+.study .event {
+  height: 24px;
+  background: #a4b0c422;
+  border-radius: 5px;
+  border: 1px solid #b6c2d61c;
+  border-left: 2.5px solid #a6b4ca70;
+  margin-right: auto;
+}
+.study .focus {
+  height: 25px;
+  background: #80b2f836;
+  border-color: #9ac6ff56;
+  border-left-color: #96c4ff;
+  color: #e2efff;
+  font-size: 11.5px;
+  line-height: 23px;
+  padding-left: 7px;
+  font-weight: 500;
+}
+.study .receipt {
+  font-size: 14.5px;
+  border: 1px solid #ffffff15;
+  color: #bbc8d9;
+  background: #909fb510;
+  padding: 2px 13px 10px;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.study .directories {
+  width: 548px;
+  height: 130px;
+  background: #212126;
+  border: 1px solid #ffffff16;
+  border-radius: 13px;
+  padding: 13px 16px 15px;
+  color: #ececf2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.study .directory {
+  width: 165px;
+  height: 57px;
+  padding: 11px 12px;
+  gap: 10px;
+  background: #19191d;
+  border: 1px solid #ffffff11;
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.study footer {
+  height: var(--bar);
+  background: var(--bar-fill);
+  border-top: 1px solid #ffffff12;
+}
+.study .dock {
+  gap: var(--dock-gap);
+}
+.study .dock > svg:not(:first-child) {
+  width: calc(32px - 6px * var(--os));
+}
+.study .dock > svg:nth-child(2) rect {
+  rx: calc(4px - var(--win) * 2.8px);
+}
+.study .dock > svg:nth-child(2) {
+  filter: saturate(calc(1 + 6 * var(--win)))
+    brightness(calc(1 - 0.18 * var(--win)));
+}
+/* The local 2037 plate's browser glyph replaces the compass in its own slot. */
+.study .dock > svg:nth-child(5) > * {
+  opacity: calc(1 - var(--os));
+}
+.study .dock > svg:nth-child(5) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.4' fill='%2319afd9'/%3E%3Cpath d='M26.5 18.5c-2.6 2-7.3 2.5-10.3.3-2.6-1.9-2.8-5.3-.7-7.1 2-1.7 5.5-1.1 7.6.9 2.3 2.1 4.4 2.8 6.4 1.2A13.5 13.5 0 0 0 6.5 6.8c4.5-2.5 11.2-2.2 15.2 1.2 4 3.4 6.5 7.7 4.8 10.5z' fill='%2335d5aa'/%3E%3Cpath d='M4.2 21.8A13.5 13.5 0 0 0 26.8 24c-4.5 2.4-11.2 2.2-14.6-1.6-2.2-2.4-2.1-6.5.8-8.2-3.5.7-6.7 3.7-8.8 7.6z' fill='%231274ca'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+.study .dock > svg:nth-child(6) {
+  width: calc(32px * (1 - var(--os)));
+  margin-right: calc(-1 * var(--os) * var(--dock-gap));
+  opacity: calc(1 - var(--os));
+  transform: translateY(calc(var(--os) * 14px));
+}
+.study .dock .active {
+  border-radius: calc(13px - 3px * var(--os) - 4px * var(--old));
+  width: calc(47px - 3px * var(--os));
+  height: calc(47px - 3px * var(--os));
+}
+.study .dock img {
+  width: calc(29px - 3px * var(--os));
+  height: auto;
+}
+.study .tray {
+  gap: var(--tray-gap);
+  right: calc(30px - 6px * var(--os) + 24px * var(--win));
+}
+.study .tray svg:nth-last-of-type(1) {
+  width: calc(23px * (1 - var(--win)));
+  opacity: calc(1 - var(--win));
+}
+.study .time {
+  width: 78px;
+}
+.study .time strong {
+  font-size: 0;
+  line-height: 1;
+}
+.study .time strong:before {
+  content: var(--clock);
+  font-size: var(--clock-size);
+  font-weight: 500;
+}
+.study .time span {
+  font-size: calc(15px - 1.5px * var(--os));
+}
+
+.study .snippet {
+  width: 788px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0c0f14;
+  border: 1px solid #c4d1e626;
+  color: #dbe4ee;
+}
+.study .snippet .kw {
+  color: #c89ee9;
+}
+.study .snippet .fn {
+  color: #8ec6fc;
+}
+.study .snippet .str {
+  color: #e1b58e;
+}
+
+.study .session .snippet {
+  width: calc(100% - 167px);
+}

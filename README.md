@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。第一、二幕和第三幕前四镜已有带声样片。完整短片尚未完成。
+> 项目正在制作中，正式片名未定。第 01–16 镜已有带声样片，第 17 镜的无声实验已拍到第二阶段。完整短片尚未完成。
 
 ## 本地预览
 
@@ -28,6 +28,19 @@ npm run still -- --frame=1560
 - 单帧图片输出到 `out/act-01.png`；示例导出第 1560 帧。
 
 首次导出可能需要联网下载渲染浏览器。导出文件不纳入 Git 版本管理。
+
+### 第 17 镜无声实验
+
+[V9 独立入口](src/rewind-study/index.tsx)可以直接预览或重渲前两个阶段。画面共 555 帧，长 9.25 秒。使用仓库中的源码和界面素材即可，无需下载旧样片。
+
+```powershell
+npx remotion studio src/rewind-study/index.tsx
+npx remotion render src/rewind-study/index.tsx RewindStudyV9 out/rewind-v9.mp4 --muted --crf=14
+```
+
+只导出第二阶段时，在渲染命令末尾加 `--frames=309-554`，另取文件名。分段画面从第 309 帧起算，共 246 帧，长 4.10 秒。
+
+### 素材与混音
 
 工程已附三段试听混音、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
 
