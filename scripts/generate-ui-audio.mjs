@@ -29,7 +29,8 @@ const tau = 2 * Math.PI;
 const sin = (hz, t) => Math.sin(tau * hz * t);
 const envelope = (t, d, inTime, outTime) =>
   Math.max(0, Math.min(1, t / inTime, (d - t) / outTime));
-let seed = 2147;
+// Start at the original refusal noise, independently of the three detents.
+let seed = 3499531763;
 const noise = () =>
   (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2147483648 - 1;
 function decode(name) {
@@ -131,20 +132,6 @@ a.typing.forEach((frame, i) => {
   );
 });
 
-// Three tiny, hard contacts. No sustained dragging loop.
-a.detents.forEach((frame, i) => {
-  const r = 1 + i * 0.055;
-  lay(
-    frame,
-    0.065,
-    (t) =>
-      envelope(t, 0.065, 0.00045, 0.009) *
-      (0.18 * noise() * Math.exp(-450 * t) +
-        0.185 * sin(1510 * r, t) * Math.exp(-186 * t) +
-        0.11 * sin(530 * r, t) * Math.exp(-115 * t)),
-    0.1,
-  );
-});
 a.refusals.forEach((frame, i) => {
   clip(
     frame,
@@ -289,8 +276,32 @@ lay(
     (0.21 * sin(197, t) + 0.066 * sin(510, t) + 0.045 * noise()),
 );
 
-// Only the standalone V30 master has a closing ramp at the first cut.
-// The preview with a lead-in reads straight across it, with no fade or phase reset.
+// Apply the approved B pass once, before cutting the continuous master into acts.
+// Send planar floats and sample offsets; receive interleaved stereo PCM.
+const python =
+  process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const master = execFileSync(
+  python,
+  [
+    fileURLToPath(new URL('./mix-pressure.py', import.meta.url)),
+    JSON.stringify({
+      rate: sr,
+      detents: a.detents.map(sampleAt),
+      start: sampleAt(hit),
+      second: cut,
+      third: thirdCut,
+      stop: thirdCut + sampleAt(c.foldStart),
+    }),
+  ],
+  {
+    input: Buffer.concat([Buffer.from(left.buffer), Buffer.from(right.buffer)]),
+    maxBuffer: samples * 4 + 65536,
+    windowsHide: true,
+  },
+);
+if (master.length !== samples * 4) throw new Error('Incomplete stereo master');
+
+// Only the standalone first act has an 8 ms de-click at the first cut.
 function save(path, from, to, standalone = false) {
   const count = to - from;
   const pcm = Buffer.alloc(count * 4 + 44);
@@ -306,21 +317,19 @@ function save(path, from, to, standalone = false) {
   pcm.writeUInt16LE(16, 34);
   pcm.write('data', 36);
   pcm.writeUInt32LE(count * 4, 40);
-  let peak = 0;
-  for (let i = from; i < to; i++) {
-    peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
-    if (!Number.isFinite(peak) || peak >= 1)
-      throw new Error('Invalid mix at sample ' + i);
-    const gain = standalone ? Math.min(1, (to - i) / (sr * 0.008)) : 1;
-    pcm.writeInt16LE(
-      Math.round(Math.fround(left[i] * gain) * 32767),
-      44 + (i - from) * 4,
-    );
-    pcm.writeInt16LE(
-      Math.round(Math.fround(right[i] * gain) * 32767),
-      46 + (i - from) * 4,
-    );
+  master.copy(pcm, 44, from * 4, to * 4);
+  if (standalone) {
+    const fade = Math.round(sr * 0.008);
+    for (let i = 1; i < fade; i++) {
+      for (const ch of [0, 2]) {
+        const at = pcm.length - i * 4 + ch;
+        pcm.writeInt16LE(Math.round((pcm.readInt16LE(at) * i) / fade), at);
+      }
+    }
   }
+  let peak = 0;
+  for (let i = 44; i < pcm.length; i += 2)
+    peak = Math.max(peak, Math.abs(pcm.readInt16LE(i)) / 32768);
   writeFileSync(path, pcm);
   console.log(
     `${path} · ${count / sr}s · 48 kHz stereo · peak ${(20 * Math.log10(peak)).toFixed(2)} dBFS`,
@@ -336,6 +345,6 @@ save(join(third, 'mix.wav'), thirdCut, samples);
 if (process.argv.includes('--join')) {
   const output = fileURLToPath(new URL('../out/', import.meta.url));
   mkdirSync(output, { recursive: true });
-  save(join(output, 'act-02-v5-join.wav'), cut - 4 * sr, thirdCut);
-  save(join(output, 'act-03-v3-join.wav'), thirdCut - 4 * sr, samples);
+  save(join(output, 'act-02-v5-mix-b-join.wav'), cut - 4 * sr, thirdCut);
+  save(join(output, 'act-03-v3-mix-b-join.wav'), thirdCut - 4 * sr, samples);
 }

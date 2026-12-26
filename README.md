@@ -43,7 +43,9 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 
 ### 素材与混音
 
-工程已附三段试听混音、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
+工程已附第 01–16 镜的 B 版混音、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。预览与导出可直接使用这些文件。
+
+调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
 
 ## 源码导览
 

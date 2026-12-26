@@ -15,6 +15,12 @@
 
 2038 年原创客户端以我们确认的第二版静态稿为准。第一幕第 01–08 镜已确认 V30 带声样片，包含第 02 镜权限菜单的指针微调。第二幕第 09–12 镜已确认 V5 带声样片，第三幕第 13–16 镜已确认 V3 带声样片。第 17 镜的无声动效已全段定稿，基线为 V14。整镜声音与正式合成待做。第 18 镜及以后尚未实现。
 
+### 第 01–16 镜 · B 版混音
+
+V30、V5、V3 的画面与动作时间不变。三段 `mix.wav` 已更新到我们听过的 B 版。第 03 镜过档用三次短促的接触和回弹。第 05 镜破限后，在原有低鸣上叠加极轻的气流。第 15 镜复读加快时这层声音稍强，第 16 镜从第 1730 帧起抽空，第 1737 帧才听到原有扣合声。倒带试音从这版片尾接起。手机外放等四幕合片后实听，再调总混音。
+
+本地连看用 `out/sound-review-01-16/B-audition.mp4`（5631 帧，93.85 秒）。[重建说明](public/audio/act-one/SOURCES.md)列出 Python、NumPy 与衔接版文件名。已有混音随仓库保存，重建无需任何试混或审阅文件。
+
 ### 第 17 镜 · V14 无声定稿
 
 以[分镜脚本](docs/storyboard.md)第 17 镜和[独立合成](src/rewind-study/index.tsx)中的 `RewindStudyV14` 为准。运行方式见 [README](README.md)。本地 `out/shot-17-motion-study-v14.mp4` 共 908 帧，约 15.13 秒，1920×1080、60 fps。局部版 `out/shot-17-motion-study-v14-tail.mp4` 从两句晚安开始，含第 447–907 帧，约 7.68 秒。下文用完整版帧号，从 0 起算。重渲只需仓库中的源码与素材。
@@ -249,6 +255,7 @@ Gemini 的[界面考据与静态稿](docs/new-bing/README.md)是第 17–24 镜�
 | `public/`                           | 随工程使用的本地音效、图片、字体     |
 | `public/audio/act-one/SOURCES.md`   | 第 01–16 镜声音来源与试听版说明      |
 | `scripts/generate-ui-audio.mjs`     | 按同一采样时钟生成三段混音           |
+| `scripts/mix-pressure.py`           | 合成滑块卡点与跨幕气流               |
 | `scripts/generate-welcome-loop.mjs` | 按欢迎页显示时长渲染银色线环素材     |
 | `tests/act-one.test.mjs`            | 关键时序、随机跳帧与混音同步验证     |
 | `tests/act-two.test.mjs`            | 第二幕节拍、取景、跳帧与音画同步验证 |

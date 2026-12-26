@@ -319,6 +319,19 @@ test('the stereo mix keeps each click and key on its frame, with a softer final 
   for (const f of a.typing.slice(0, -1)) assert.ok(peak(f) > 3 * soft);
   assert.ok(peak(a.answer, 29) < soft * 0.2);
 });
+test('the three 65 ms slider contacts grow slightly in force and stay below the old pips', () => {
+  let previous = 0;
+  const count = Math.round(48000 * 0.065);
+  for (const f of a.detents) {
+    const start = 44 + 4 * f * samplesPerFrame;
+    let energy = 0;
+    for (let i = 0; i < 2 * count; i++)
+      energy += (wav.readInt16LE(start + i * 2) / 32768) ** 2;
+    const rms = Math.sqrt(energy / (2 * count));
+    assert.ok(rms > 0.015 && rms < 0.025 && rms > previous);
+    previous = rms;
+  }
+});
 test('room tone and the pressure bed continue through the quiet reading and final selection', () => {
   for (let f = 0; f <= last; f += fps / 4)
     assert.ok(peak(f, fps / 4) > 0.001, 'room or pressure at frame ' + f);

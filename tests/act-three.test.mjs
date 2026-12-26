@@ -149,6 +149,32 @@ test('random seeks reproduce the scroll, text, icon, snap and negative hold', ()
     assert.deepEqual(at(f), frames[f]);
   }
 });
+test('the quiet air survives mono bass roll-off and builds under the repetitions', () => {
+  // Two high-pass stages attenuate the 33.8 Hz sub and its overtones.
+  function air(act, second) {
+    const pcm = readFileSync(
+      new URL(`../public/audio/act-${act}/mix.wav`, import.meta.url),
+    );
+    const rate = pcm.readUInt32LE(24);
+    const alpha = 1 - Math.exp((-2 * Math.PI * 185) / rate);
+    let low = 0,
+      lower = 0,
+      energy = 0;
+    for (let i = second * rate; i < (second + 5) * rate; i++) {
+      const at = 44 + i * 4;
+      const x = (pcm.readInt16LE(at) + pcm.readInt16LE(at + 2)) / 65536;
+      low += (x - low) * alpha;
+      lower += (x - low - lower) * alpha;
+      energy += (x - low - lower) ** 2;
+    }
+    return Math.sqrt(energy / (5 * rate));
+  }
+  const quiet = [air('one', 19), air('two', 20), air('three', 1)];
+  for (const level of quiet) assert.ok(level > 0.0007 && level < 0.0012);
+  const lift = air('three', 23) / quiet[2];
+  assert.ok(lift > 1.25 && lift < 1.65);
+});
+
 test('pressure cuts at the first movement, silence until latch, then a silent counter', () => {
   const wav = readFileSync(
     new URL('../public/audio/act-three/mix.wav', import.meta.url),
