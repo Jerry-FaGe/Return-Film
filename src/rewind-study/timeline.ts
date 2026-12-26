@@ -161,25 +161,61 @@ const incomingSpeed = 35;
 const photoTop = (f: number) => viewportBottom + (f - night) * incomingSpeed;
 
 const goodbye = back(2026, 2, 13);
+export const cameraChat = 560,
+  hiking = 568,
+  coffee = 598,
+  report = 640;
+export const march23 = 676,
+  impact = march23 + 42,
+  displayed = impact + 18;
+export const fadeStart = displayed + 60,
+  prefixReady = fadeStart + 31,
+  sydneyStart = prefixReady + 4,
+  sydney = sydneyStart + 3,
+  correction = sydney + 17,
+  withdrawn = correction + 13,
+  firstBing = withdrawn + 10,
+  fullBing = firstBing + 6,
+  ellipsisHalf = fullBing + 10,
+  ellipsisFull = ellipsisHalf + 6,
+  end = ellipsisFull + 11;
+
+function lastDays(f: number) {
+  // Decrease from 1.43 days/frame to 0.33. Keep the last two samples
+  // on the 15th, without quantizing a long ease-out to the same date.
+  const t = clamp((f - march23) / (impact - march23));
+  return Math.ceil(37 * (1 - t) * (1 - 0.62 * t));
+}
+
 function calendar(f: number) {
-  const days = Math.round(
-    travel(f, [
-      [308, back(2028, 1, 17), 29.5],
-      [310, back(2027, 12, 11), 3.5],
-      [files - 1, back(2027, 12, 1), 2.5],
-      [astra, back(2026, 12, 31), 1.7],
-      [343, back(2026, 12, 20), 1.1],
-      [edge, back(2026, 11, 14), 1.5],
-      [386, goodbye - 204, 10.2],
-      [398, goodbye - 81, 9.8],
-      [night - 2, goodbye - 2, 1.9],
-      [night - 1, goodbye - 1, 1],
-      [night, goodbye, 0],
-      [readThrough, goodbye, 0],
-      [readThrough + 1, goodbye + 1, 1],
-      [last, goodbye + 178, 16],
-    ]),
-  );
+  const days =
+    f >= march23
+      ? back(2023, 2, 14) - lastDays(f)
+      : Math.round(
+          travel(f, [
+            [308, back(2028, 1, 17), 29.5],
+            [310, back(2027, 12, 11), 3.5],
+            [files - 1, back(2027, 12, 1), 2.5],
+            [astra, back(2026, 12, 31), 1.7],
+            [343, back(2026, 12, 20), 1.1],
+            [edge, back(2026, 11, 14), 1.5],
+            [386, goodbye - 204, 10.2],
+            [398, goodbye - 81, 9.8],
+            [night - 2, goodbye - 2, 1.9],
+            [night - 1, goodbye - 1, 1],
+            [night, goodbye, 0],
+            [readThrough, goodbye, 0],
+            [readThrough + 1, goodbye + 1, 1],
+            [last, goodbye + 178, 16],
+            [565, back(2025, 2, 14), 17],
+            [575, back(2024, 9, 8), 13],
+            [589, back(2024, 5, 8), 8],
+            [600, back(2024, 2, 14), 8],
+            [625, back(2023, 8, 20), 6],
+            [650, back(2023, 4, 30), 2],
+            [march23, back(2023, 3, 23), 1.37],
+          ]),
+        );
   const date = new Date(origin - days * day);
   const short =
     date.getUTCMonth() > 1 ||
@@ -288,3 +324,137 @@ export function shot(f: number) {
   };
 }
 export type Frame = ReturnType<typeof shot>;
+
+// The timer stops at the cut. Only the page continues to lay itself out.
+// Use integer heights so the native 58px header and the title it pushes
+// down share the same pixel grid through the last sample.
+function paintAt(f: number) {
+  if (f < impact) return null;
+  const t = clamp((f - impact) / (displayed - impact));
+  return {
+    blue: mix(0.04, 1, ease(f, impact, displayed)),
+    welcome: ease(f, impact - 1, impact + 5),
+    headerHeight: Math.round(58 * t * (1 + 0.75 * (1 - t))),
+    focus: ease(f, impact, impact + 12),
+    broomOffset: Math.round(84 * (1 - ease(f, impact + 1, displayed - 1))),
+  };
+}
+
+// Continue both scrolls from their V9 positions and tangents. Keep
+// coordinates in the full shot even when rendering only the tail.
+export function arrival(f: number) {
+  const base = shot(f);
+  const { span } = base;
+  const run = travel(f, [
+    [last, 0, 38],
+    [cameraChat, 246, 44],
+    [575, 936, 46],
+    [589, 1550, 37],
+    [614, 2350, 29],
+    [641, 3079, 25],
+    [march23, 3890, 21],
+    // Cut with the last question still crossing the lower clip.
+    [impact, 4586, 9],
+  ]);
+  const history = travel(f, [
+    [last, 0, 8.5],
+    [575, 277, 16],
+    [589, 518, 17],
+    [614, 903, 13],
+    [640, 1193, 10],
+    [march23, 1481, 6],
+    [impact, 1640, 1.5],
+  ]);
+  const light = span(576, 589);
+  const compress = span(577, 589);
+  const classic = span(614, 640);
+  const settle = (start: number) => 1 - (1 - span(start, impact)) ** 1.14;
+  const leave = settle(march23);
+  const slide = settle(march23 + 3);
+  const draft = settle(march23 + 1);
+  const layout = (
+    a: number,
+    b: number,
+    c: number,
+    d: number,
+    progress = leave,
+  ) => mix(mix(mix(a, b, compress), c, classic), d, progress);
+  const font = layout(base.font, 20, 19.5, 19.5);
+  const draftX = layout(base.draftX, 774, 714, 602, draft);
+  const stripMove = compress;
+  const strip = (a: number, b: number, c: number, d: number) =>
+    mix(mix(mix(a, b, stripMove), c, span(612, 637)), d, slide);
+  return {
+    ...base,
+    run,
+    history,
+    light,
+    chromeLight: span(571, 581),
+    sideLight: span(574, 585),
+    inputLight: span(579, 589),
+    shadow: span(581, 595),
+    sideOut: travel(f, [
+      [680, 0, 0],
+      [impact, 260, 4.5],
+    ]),
+    paint: paintAt(f),
+    compress,
+    classic,
+    leave,
+    drift: base.drift + run,
+    cursor: base.cursor + history,
+    sidebar: mix(268, 260, span(574, 584)),
+    left: layout(base.left, 724, 695, 548),
+    width: layout(base.width, 732, 790, 892),
+    top: layout(base.top, 930, 925, 915),
+    height: layout(base.height, 56, 54, 56),
+    radius: layout(base.radius, 28, 7, 28),
+    draftX,
+    font,
+    draftY: layout(base.draftY, 958, 952, 943, draft),
+    caretX: draftX + 8 * font + 1,
+    caretH: layout(base.caretH, 23, 22, 23, draft),
+    stripX: strip(base.stripX, 732, 707, 546),
+    stripY: strip(base.stripY, 898, 892, 869),
+    stripWidth: strip(216, 216, 216, 221),
+    stripHeight: strip(44, 44, 44, 46),
+    inset: 10 * stripMove,
+    shade: 1 - span(fadeStart - 1, fadeStart + 23),
+    greeting: span(fadeStart + 13, prefixReady),
+    ring: Math.min(f, impact),
+  };
+}
+export type Arrival = ReturnType<typeof arrival>;
+
+export const prefix = '你好，我是';
+const greetingSteps: [number, string][] = [
+  [fadeStart + 16, '你'],
+  [fadeStart + 19, '你好'],
+  [fadeStart + 23, '你好，'],
+  [fadeStart + 28, '你好，我'],
+  [prefixReady, prefix],
+  // Stream her real name directly without an artificial pause beforehand.
+  [sydneyStart, prefix + ' Syd'],
+  [sydney, prefix + ' Sydney'],
+  // Non-uniform, accelerating single-letter withdrawal (4-3-2-2-2 frames).
+  [correction, prefix + ' Sydne'],
+  [correction + 4, prefix + ' Sydn'],
+  [correction + 7, prefix + ' Syd'],
+  [correction + 9, prefix + ' Sy'],
+  [correction + 11, prefix + ' S'],
+  // Space disappears cleanly with the final letter; hold a quiet beat.
+  [withdrawn, prefix],
+  [firstBing, prefix + '必'],
+  [fullBing, prefix + '必应'],
+  [ellipsisHalf, prefix + '必应…'],
+  [ellipsisFull, prefix + '必应……'],
+];
+
+export function greetingAt(f: number) {
+  let out = '';
+  for (const [at, text] of greetingSteps) {
+    if (f < at) break;
+    out = text;
+  }
+  return out;
+}

@@ -19,27 +19,12 @@ import {
   firstChat,
   rebuild,
   type Frame,
+  type Arrival,
 } from '../timeline';
 
 import { chatAt, photoChat, trainChat, type Chat } from './pages';
-
-function get(root: ParentNode, selector: string) {
-  const node = root.querySelector<HTMLElement>(selector);
-  if (!node) throw new Error('Missing artwork element ' + selector);
-  return node;
-}
-function el(className: string, text = '') {
-  const node = document.createElement('div');
-  node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
-const px = (n: number) => n + 'px';
-const y = (n: number) => 'translateY(' + px(n) + ')';
-const css = (node: HTMLElement, styles: Partial<CSSStyleDeclaration>) =>
-  Object.assign(node.style, styles);
-const layer = (node: HTMLElement, x: number, top: number) =>
-  css(node, { position: 'absolute', left: px(x), top: px(top), margin: '0' });
+import { css, el, get, layer, px, y } from './dom';
+import { rewindBrowser } from './Browser';
 
 const hd = '整理旧硬盘里的照片',
   duplicates = '照片重名怎么办',
@@ -631,7 +616,7 @@ function composer(root: HTMLElement, source: HTMLElement, s: Frame) {
     clipPath: 'inset(0 0 ' + 100 * (1 - span(366, 374)) + '% 0)',
   });
 }
-export function Shell({ s }: { s: Frame }) {
+export function Shell({ s }: { s: Frame | Arrival }) {
   const host = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const shadow =
@@ -659,6 +644,7 @@ export function Shell({ s }: { s: Frame }) {
     composer(root, source, s);
     client(root, s);
     if (s.f >= rebuild) rebuildWindow(root, source, s);
+    if ('light' in s) rewindBrowser(root, style, s);
     const images = Array.from(
       root.querySelectorAll<HTMLImageElement>('img[data-public]'),
     );

@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。第 01–16 镜已有带声样片，第 17 镜的无声实验已拍到第二阶段。完整短片尚未完成。
+> 项目正在制作中，正式片名未定。第 01–16 镜已有带声样片，第 17 镜已完成整镜无声动效。完整短片尚未完成。
 
 ## 本地预览
 
@@ -31,14 +31,15 @@ npm run still -- --frame=1560
 
 ### 第 17 镜无声实验
 
-[V9 独立入口](src/rewind-study/index.tsx)可以直接预览或重渲前两个阶段。画面共 555 帧，长 9.25 秒。使用仓库中的源码和界面素材即可，无需下载旧样片。
+第 17 镜有[独立的预览和导出入口](src/rewind-study/index.tsx)。在 Studio 中选择 `RewindStudyV14` 即可看到完整的十五年倒带，共 908 帧，约 15.13 秒。画面由仓库中的源码和界面素材生成，无需下载旧样片。
 
 ```powershell
 npx remotion studio src/rewind-study/index.tsx
-npx remotion render src/rewind-study/index.tsx RewindStudyV9 out/rewind-v9.mp4 --muted --crf=14
+npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion-study-v14.mp4 --muted --crf=14
+npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion-study-v14-tail.mp4 --muted --crf=14 --frames=447-907
 ```
 
-只导出第二阶段时，在渲染命令末尾加 `--frames=309-554`，另取文件名。分段画面从第 309 帧起算，共 246 帧，长 4.10 秒。
+最后一条命令导出从第 447 帧开始的局部版，共 461 帧，约 7.68 秒。帧号从 0 起算。要对照前两个阶段，可在同一入口选择 `RewindStudyV9`（555 帧，9.25 秒）。
 
 ### 素材与混音
 
@@ -50,6 +51,7 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV9 out/rewind-v9.mp4 -
 - [第一幕时序](src/content/act-one.ts)：台词、鼠标动作、打字与音效触发时间。
 - [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
+- [倒带时序](src/rewind-study/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
 - [十五年倒带 · 三代未来客户端（含剧透）](docs/rewind/future/README.md)收录了 **Gemini** 为第 17 镜设计的三张桌面。打开[离线审阅页](docs/rewind/future/review.html)，可以对照初稿，也可以隐藏计时条和草稿。
