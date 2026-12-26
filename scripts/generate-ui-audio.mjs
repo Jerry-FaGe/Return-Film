@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { ffmpeg } from './ffmpeg-path.mjs';
+import { filmAudio } from './film-audio.mjs';
 import {
   actOne as a,
   performanceFps as fps,
@@ -13,6 +14,15 @@ import {
 } from '../src/content/act-one.ts';
 import { actTwo as b } from '../src/content/act-two.ts';
 import { actThree as c } from '../src/content/act-three.ts';
+import {
+  end,
+  hiking,
+  impact,
+  march23,
+  night,
+  readFrom,
+  readThrough,
+} from '../src/rewind/timeline.ts';
 
 const directory = fileURLToPath(
   new URL('../public/audio/act-one/', import.meta.url),
@@ -302,7 +312,7 @@ const master = execFileSync(
 if (master.length !== samples * 4) throw new Error('Incomplete stereo master');
 
 // Only the standalone first act has an 8 ms de-click at the first cut.
-function save(path, from, to, standalone = false) {
+function save(path, from, to, standalone = false, data = master) {
   const count = to - from;
   const pcm = Buffer.alloc(count * 4 + 44);
   pcm.write('RIFF');
@@ -317,7 +327,7 @@ function save(path, from, to, standalone = false) {
   pcm.writeUInt16LE(16, 34);
   pcm.write('data', 36);
   pcm.writeUInt32LE(count * 4, 40);
-  master.copy(pcm, 44, from * 4, to * 4);
+  data.copy(pcm, 44, from * 4, to * 4);
   if (standalone) {
     const fade = Math.round(sr * 0.008);
     for (let i = 1; i < fade; i++) {
@@ -338,13 +348,39 @@ function save(path, from, to, standalone = false) {
 const second = join(directory, '../act-two');
 mkdirSync(second, { recursive: true });
 save(join(directory, 'mix.wav'), 0, cut, true);
+save(join(directory, 'cut.wav'), cut - sampleAt(1), cut);
 save(join(second, 'mix.wav'), cut, thirdCut);
 const third = join(directory, '../act-three');
 mkdirSync(third, { recursive: true });
 save(join(third, 'mix.wav'), thirdCut, samples);
+
+// The rewind samples the newly written keyboard, mouse and slider gestures.
+const rewindLength = sampleAt(end + 1);
+const rewind = execFileSync(
+  python,
+  [
+    fileURLToPath(new URL('./mix-rewind.py', import.meta.url)),
+    JSON.stringify({
+      rate: sr,
+      fps,
+      keys: [a.typing, b.typing],
+      presses,
+      resistance,
+      rewind: { night, readFrom, readThrough, hiking, march23, impact, end },
+    }),
+  ],
+  { maxBuffer: rewindLength * 4 + 65536, windowsHide: true },
+);
+if (rewind.length !== rewindLength * 4) throw new Error('Incomplete rewind');
+const shot = join(directory, '../shot-17');
+mkdirSync(shot, { recursive: true });
+save(join(shot, 'mix.wav'), 0, rewindLength, false, rewind);
 if (process.argv.includes('--join')) {
   const output = fileURLToPath(new URL('../out/', import.meta.url));
   mkdirSync(output, { recursive: true });
   save(join(output, 'act-02-v5-mix-b-join.wav'), cut - 4 * sr, thirdCut);
   save(join(output, 'act-03-v3-mix-b-join.wav'), thirdCut - 4 * sr, samples);
+  for (const cut of ['shot-17-join', 'film-01-17']) {
+    writeFileSync(join(output, cut + '.wav'), filmAudio(cut));
+  }
 }

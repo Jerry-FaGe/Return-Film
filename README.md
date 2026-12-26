@@ -2,36 +2,36 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。第 01–16 镜已有带声样片，第 17 镜已完成整镜无声动效。完整短片尚未完成。
+> 项目正在制作中，正式片名未定。第 01–17 镜已完成带声版本，可以连续观看约 1 分 49 秒。完整短片尚未完成。
 
 ## 本地预览
 
-需要 Node.js 24 或更高版本与 npm；当前工程已在 Windows / Node.js 24 环境验证。
+需要 Node.js 24 或更高版本与 npm。当前工程在 Windows 上制作，使用 Segoe UI、Noto Sans SC 和系统表情字体。其他字体可能影响聊天内容的换行。
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 `Act01`（第一幕，30 秒）、`Act02`（第二幕，31.15 秒）或 `Act03`（第三幕第 13–16 镜，32.7 秒），即可播放、暂停或逐帧查看。三段都是 **1920×1080、60 fps**。工程占位片段 `Scaffold` 仍保留供调试。
+打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To17`** 连看第 01–17 镜。也可选择 `Act01`、`Act02`、`Act03`（第 13–16 镜）或 `Shot17` 单独查看。画面均为 **1920×1080、60 fps**。
 
 ## 导出
 
-```powershell
-npm run render
-npm run render:act-two
-npm run render:act-three
-npm run still -- --frame=1560
-```
+| 命令                            | 内容                                 | 文件                   |
+| ------------------------------- | ------------------------------------ | ---------------------- |
+| `npm run render:01-17`          | 第 01–17 镜，6539 帧                 | `out/film-01-17.mp4`   |
+| `npm run render:shot-17`        | 第 17 镜，908 帧                     | `out/shot-17.mp4`      |
+| `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧 | `out/shot-17-join.mp4` |
+| `npm run render`                | 第一幕，30 秒                        | `out/act-01.mp4`       |
+| `npm run render:act-two`        | 第二幕，31.15 秒                     | `out/act-02.mp4`       |
+| `npm run render:act-three`      | 第 13–16 镜，32.7 秒                 | `out/act-03.mp4`       |
+| `npm run still -- --frame=1560` | 第一幕第 1560 帧                     | `out/act-01.png`       |
 
-- 前三条命令分别导出 `out/act-01.mp4`、`out/act-02.mp4` 和 `out/act-03.mp4`，使用 H.264 / yuv420p 编码，包含音效。
-- 单帧图片输出到 `out/act-01.png`；示例导出第 1560 帧。
+首次导出可能需要联网下载渲染浏览器。前三条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
 
-首次导出可能需要联网下载渲染浏览器。导出文件不纳入 Git 版本管理。
+### 第 17 镜无声对照
 
-### 第 17 镜无声实验
-
-第 17 镜有[独立的预览和导出入口](src/rewind-study/index.tsx)。在 Studio 中选择 `RewindStudyV14` 即可看到完整的十五年倒带，共 908 帧，约 15.13 秒。画面由仓库中的源码和界面素材生成，无需下载旧样片。
+第 17 镜的[无声对照入口](src/rewind-study/index.tsx)与[带声版](src/compositions/Shot17.tsx)共用同一套[倒带画面](src/rewind/Rewind.tsx)。需要单独检查动作时可运行以下命令。
 
 ```powershell
 npx remotion studio src/rewind-study/index.tsx
@@ -43,9 +43,9 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 
 ### 素材与混音
 
-工程已附第 01–16 镜的 B 版混音、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。预览与导出可直接使用这些文件。
+仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。预览与导出可直接使用这些文件。
 
-调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。两条命令优先使用 Windows x64 版 Remotion 附带的 FFmpeg，也可通过 `FFMPEG_PATH` 指定本机 FFmpeg 可执行文件。
+调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。
 
 ## 源码导览
 
@@ -53,7 +53,7 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 - [第一幕时序](src/content/act-one.ts)：台词、鼠标动作、打字与音效触发时间。
 - [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
-- [倒带时序](src/rewind-study/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。
+- [倒带时序](src/rewind/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。[倒带声](scripts/mix-rewind.py)从前两幕取出键鼠和滑块声，随画面倒放。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
 - [十五年倒带 · 三代未来客户端（含剧透）](docs/rewind/future/README.md)收录了 **Gemini** 为第 17 镜设计的三张桌面。打开[离线审阅页](docs/rewind/future/review.html)，可以对照初稿，也可以隐藏计时条和草稿。

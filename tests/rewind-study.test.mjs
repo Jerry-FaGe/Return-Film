@@ -15,7 +15,7 @@ import {
   timeAt,
   trainCut,
   viewportBottom,
-} from '../src/rewind-study/timeline.ts';
+} from '../src/rewind/timeline.ts';
 
 const caret = (f) =>
   getActTwoState(actTwo.durationInFrames + actThree.durationInFrames + f).caret;

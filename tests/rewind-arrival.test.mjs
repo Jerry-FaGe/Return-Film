@@ -23,7 +23,7 @@ import {
   ellipsisHalf,
   ellipsisFull,
   fadeStart,
-} from '../src/rewind-study/timeline.ts';
+} from '../src/rewind/timeline.ts';
 
 test('the third phase continues both V9 scrolls without rewinding the caret', () => {
   const a = shot(last);

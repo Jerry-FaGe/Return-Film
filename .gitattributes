@@ -1,0 +1,2 @@
+# Match Prettier's LF output on fresh Windows checkouts.
+* text=auto eol=lf

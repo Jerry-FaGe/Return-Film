@@ -1,6 +1,7 @@
 import { actOne, performanceFps } from './content/act-one';
 import { actTwo } from './content/act-two';
 import { actThree } from './content/act-three';
+import { end } from './rewind/timeline';
 
 // Shared canvas specification; individual compositions have their own duration.
 export const videoConfig = {
@@ -27,4 +28,20 @@ export const actThreeConfig = {
   ...videoConfig,
   id: 'Act03',
   durationInFrames: actThree.durationInFrames,
+} as const;
+
+export const shot17Config = {
+  ...videoConfig,
+  id: 'Shot17',
+  durationInFrames: end + 1,
+} as const;
+
+export const filmConfig = {
+  ...videoConfig,
+  id: 'Film01To17',
+  durationInFrames:
+    actOneConfig.durationInFrames +
+    actTwoConfig.durationInFrames +
+    actThreeConfig.durationInFrames +
+    shot17Config.durationInFrames,
 } as const;
