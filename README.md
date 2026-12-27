@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。第 01–17 镜已完成带声版本，可以连续观看约 1 分 49 秒。完整短片尚未完成。
+> 项目正在制作中，正式片名未定。第 01–21 镜已定稿，结尾三镜待拍。
 
 ## 本地预览
 
@@ -15,19 +15,23 @@ npm run dev
 
 打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To17`** 连看第 01–17 镜。也可选择 `Act01`、`Act02`、`Act03`（第 13–16 镜）或 `Shot17` 单独查看。画面均为 **1920×1080、60 fps**。
 
+第四幕第一轮定稿选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从倒带最后四秒看起，一直看到第一轮回复落稳。
+
 ## 导出
 
-| 命令                            | 内容                                 | 文件                   |
-| ------------------------------- | ------------------------------------ | ---------------------- |
-| `npm run render:01-17`          | 第 01–17 镜，6539 帧                 | `out/film-01-17.mp4`   |
-| `npm run render:shot-17`        | 第 17 镜，908 帧                     | `out/shot-17.mp4`      |
-| `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧 | `out/shot-17-join.mp4` |
-| `npm run render`                | 第一幕，30 秒                        | `out/act-01.mp4`       |
-| `npm run render:act-two`        | 第二幕，31.15 秒                     | `out/act-02.mp4`       |
-| `npm run render:act-three`      | 第 13–16 镜，32.7 秒                 | `out/act-03.mp4`       |
-| `npm run still -- --frame=1560` | 第一幕第 1560 帧                     | `out/act-01.png`       |
+| 命令                            | 内容                                    | 文件                       |
+| ------------------------------- | --------------------------------------- | -------------------------- |
+| `npm run render:01-17`          | 第 01–17 镜，6539 帧                    | `out/film-01-17.mp4`       |
+| `npm run render:shot-17`        | 第 17 镜，908 帧                        | `out/shot-17.mp4`          |
+| `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧    | `out/shot-17-join.mp4`     |
+| `npm run render:act-four`       | 第 18–21 镜，997 帧                     | `out/act-04-v2-review.mp4` |
+| `npm run render:act-four-join`  | 第 17 镜最后 4 秒接第 18–21 镜，1237 帧 | `out/act-04-v2-join.mp4`   |
+| `npm run render`                | 第一幕，30 秒                           | `out/act-01.mp4`           |
+| `npm run render:act-two`        | 第二幕，31.15 秒                        | `out/act-02.mp4`           |
+| `npm run render:act-three`      | 第 13–16 镜，32.7 秒                    | `out/act-03.mp4`           |
+| `npm run still -- --frame=1560` | 第一幕第 1560 帧                        | `out/act-01.png`           |
 
-首次导出可能需要联网下载渲染浏览器。前三条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
+首次导出可能需要联网下载渲染浏览器。前五条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
 
 ### 第 17 镜无声对照
 
@@ -43,7 +47,7 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 
 ### 素材与混音
 
-仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、欢迎页线环和第二幕的[旧图占位素材](public/images/SOURCES.md)。预览与导出可直接使用这些文件。
+仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、[第四幕试音](public/audio/act-four/SOURCES.md)和欢迎页线环。第二幕 V6 和第三幕开头共用 Gemini 的[旧截图融合稿](docs/new-bing/plates/06-act2-screenshot-fused.png)。预览与导出均直接使用这些文件。
 
 调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。
 

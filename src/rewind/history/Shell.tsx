@@ -616,7 +616,13 @@ function composer(root: HTMLElement, source: HTMLElement, s: Frame) {
     clipPath: 'inset(0 0 ' + 100 * (1 - span(366, 374)) + '% 0)',
   });
 }
-export function Shell({ s }: { s: Frame | Arrival }) {
+export function Shell({
+  s,
+  compose,
+}: {
+  s: Frame | Arrival;
+  compose?: (root: HTMLElement) => void;
+}) {
   const host = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const shadow =
@@ -645,6 +651,7 @@ export function Shell({ s }: { s: Frame | Arrival }) {
     client(root, s);
     if (s.f >= rebuild) rebuildWindow(root, source, s);
     if ('light' in s) rewindBrowser(root, style, s);
+    compose?.(root);
     const images = Array.from(
       root.querySelectorAll<HTMLImageElement>('img[data-public]'),
     );
@@ -664,6 +671,6 @@ export function Shell({ s }: { s: Frame | Arrival }) {
         if (pending) cancelRender(err);
       });
     return release;
-  }, [s]);
+  }, [s, compose]);
   return <div ref={host} style={{ position: 'absolute', inset: 0 }} />;
 }

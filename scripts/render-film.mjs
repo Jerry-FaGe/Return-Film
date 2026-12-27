@@ -9,6 +9,13 @@ import { end } from '../src/rewind/timeline.ts';
 
 const cut = process.argv[2];
 const audio = filmAudio(cut);
+const compositions = {
+  'shot-17': 'Shot17',
+  'shot-17-join': 'Film01To17',
+  'film-01-17': 'Film01To17',
+  'act-04-v2-review': 'Act04',
+  'act-04-v2-join': 'Act04Join',
+};
 const cli = fileURLToPath(import.meta.resolve('@remotion/cli/package.json'));
 const bin = JSON.parse(readFileSync(cli, 'utf8')).bin.remotion;
 const picture = `out/.${cut}-${process.pid}-picture.mp4`;
@@ -20,7 +27,7 @@ execFileSync(
     join(dirname(cli), bin),
     'render',
     'src/index.ts',
-    cut === 'shot-17' ? 'Shot17' : 'Film01To17',
+    compositions[cut],
     picture,
     '--muted',
     '--crf=14',

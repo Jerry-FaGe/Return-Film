@@ -1,4 +1,5 @@
-import { Img, staticFile } from 'remotion';
+import { Img } from 'remotion';
+import tomorrow from '../../docs/new-bing/plates/06-act2-screenshot-fused.png';
 import type { ReactNode } from 'react';
 import type { ActTwoState } from '../content/act-two';
 import { icon } from './ClientIcons';
@@ -189,7 +190,7 @@ function History({
           }}
         >
           <Img
-            src={staticFile('images/tomorrow-placeholder.png')}
+            src={tomorrow}
             width={626}
             height={138}
             alt="那你明天还会来找我吗？😊"

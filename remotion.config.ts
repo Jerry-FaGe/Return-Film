@@ -12,6 +12,7 @@ Config.overrideBundlerConfig((config) => ({
     ...config.module,
     rules: [
       ...(config.module?.rules ?? []),
+      { test: /06-act2-screenshot-fused\.png$/, type: 'asset/inline' },
       {
         test: /[\\/]preview[\\/].+\.html$/,
         use: resolve('scripts/shot-17-loader.cjs'),

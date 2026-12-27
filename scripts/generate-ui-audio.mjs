@@ -14,6 +14,7 @@ import {
 } from '../src/content/act-one.ts';
 import { actTwo as b } from '../src/content/act-two.ts';
 import { actThree as c } from '../src/content/act-three.ts';
+import { actFour as d } from '../src/content/act-four.ts';
 import {
   end,
   hiking,
@@ -311,7 +312,7 @@ const master = execFileSync(
 );
 if (master.length !== samples * 4) throw new Error('Incomplete stereo master');
 
-// Only the standalone first act has an 8 ms de-click at the first cut.
+// Apply an 8 ms de-click only at standalone preview boundaries.
 function save(path, from, to, standalone = false, data = master) {
   const count = to - from;
   const pcm = Buffer.alloc(count * 4 + 44);
@@ -375,12 +376,38 @@ if (rewind.length !== rewindLength * 4) throw new Error('Incomplete rewind');
 const shot = join(directory, '../shot-17');
 mkdirSync(shot, { recursive: true });
 save(join(shot, 'mix.wav'), 0, rewindLength, false, rewind);
+
+// After printing the earlier acts, reuse the two empty mix buses. The old
+// room returns on the first sample of shot 18, without the Eschaton bed.
+const fourth = join(directory, '../act-four');
+const count = sampleAt(d.durationInFrames);
+left.fill(0);
+right.fill(0);
+lay(
+  0,
+  count / sr,
+  (t, i) =>
+    room[15 * sr + i] *
+    0.45 *
+    (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, t / 0.55))),
+);
+// Shift is already going down when the punctuation key lands.
+clip(d.question - 2, key, 0.098, 0.128, 0.038, 0.93, 2900);
+clip(d.question, key, 0.098, 0.175, 0.155, 1, 6600);
+const enter = decode('../act-four/enter.mp3');
+clip(d.enter, enter, 0, (enter.length - 2) / sr, 0.31);
+const home = Buffer.alloc(count * 4);
+for (let i = 0; i < count; i++) {
+  home.writeInt16LE(Math.round(left[i] * 32767), i * 4);
+  home.writeInt16LE(Math.round(right[i] * 32767), i * 4 + 2);
+}
+save(join(fourth, 'mix.wav'), 0, count, true, home);
 if (process.argv.includes('--join')) {
   const output = fileURLToPath(new URL('../out/', import.meta.url));
   mkdirSync(output, { recursive: true });
   save(join(output, 'act-02-v5-mix-b-join.wav'), cut - 4 * sr, thirdCut);
   save(join(output, 'act-03-v3-mix-b-join.wav'), thirdCut - 4 * sr, samples);
-  for (const cut of ['shot-17-join', 'film-01-17']) {
+  for (const cut of ['shot-17-join', 'film-01-17', 'act-04-v2-join']) {
     writeFileSync(join(output, cut + '.wav'), filmAudio(cut));
   }
 }

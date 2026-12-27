@@ -22,15 +22,57 @@ import { Shell } from './history/Shell';
 import { FutureDesktop } from './future/FutureDesktop';
 import { Photos } from './history/Photos';
 
+export function Draft({
+  s,
+  question,
+  caret,
+}: {
+  s: Frame | Arrival;
+  question?: boolean;
+  caret?: boolean;
+}) {
+  const ink = 'inputLight' in s && s.inputLight >= 0.4 ? '#111' : undefined;
+  const at = actTwo.durationInFrames + actThree.durationInFrames + s.f;
+  const visible = caret ?? getActTwoState(at).caret;
+  return (
+    <div
+      className="draft"
+      style={{
+        top: s.draftY - 22.5,
+        left: s.draftX,
+        fontSize: s.font,
+        letterSpacing: 0,
+        color: ink,
+      }}
+    >
+      <span
+        style={{
+          width: s.caretX - s.draftX + (question ? s.font : 0),
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {actTwo.draft}
+        {question && '？'}
+      </span>
+      {visible && (
+        <i
+          style={{
+            height: s.caretH,
+            margin: 0,
+            background: s.f >= impact ? '#174ae4' : ink,
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 function Overlays({ s }: { s: Frame | Arrival }) {
   const { f, stripX, stripY, years } = s;
   const tail = 'light' in s ? s : null;
   const light = tail?.light ?? 0;
   const darkText = (tail?.inputLight ?? 0) >= 0.4;
-  const draftInk = darkText ? '#111' : undefined;
   const edge = (tail?.shadow ?? 0) * (0.18 + 0.06 * (tail?.classic ?? 0));
-  const carried = actTwo.durationInFrames + actThree.durationInFrames;
-  const caret = getActTwoState(carried + f).caret;
   const ringFrame =
     Math.min(f, readFrom) + Math.max(0, (tail?.ring ?? f) - readThrough);
   return (
@@ -81,29 +123,7 @@ function Overlays({ s }: { s: Frame | Arrival }) {
           {icon('down', 16, 1.85)}
         </div>
       </div>
-      <div
-        className="draft"
-        style={{
-          top: s.draftY - 22.5,
-          left: s.draftX,
-          fontSize: s.font,
-          letterSpacing: 0,
-          color: draftInk,
-        }}
-      >
-        <span style={{ width: s.caretX - s.draftX, whiteSpace: 'nowrap' }}>
-          {actTwo.draft}
-        </span>
-        {caret && (
-          <i
-            style={{
-              height: s.caretH,
-              margin: 0,
-              background: f >= impact ? '#174ae4' : draftInk,
-            }}
-          />
-        )}
-      </div>
+      <Draft s={s} />
     </>
   );
 }

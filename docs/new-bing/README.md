@@ -10,6 +10,8 @@
 
 想看看这八个字是怎么一路跟过来的，可以先翻[《十五年倒带》里的四张旧桌面](../rewind/history/README.md)。
 
+我们还为句末的「？」试了三次特写。最后让镜头留在全景，等她说完第一句话，再让他补上标点。[盲测记录](question-cut-blind-test.md)保留了 Gemini 的试看片段说明、提问与原始反馈。
+
 ![倒带刚刚停住。新必应的浅蓝页面里悬着一条深色的「已思考 -15 年」](plates/01-C-rewind-minus15.png)
 
 ## 怎么看这组稿子
@@ -70,7 +72,7 @@ Gemini 把两种颜色分别画成完整桌面，让我们把记忆里的聊天�
 
 ![蓝白聊天气泡的最后一句。那你明天还会来找我吗？😊](plates/06-act2-screenshot-fused.png)
 
-第二幕只给了这张图不到三秒的独立阅读时间。Gemini 沿用了[占位图](../../public/images/tomorrow-placeholder.png)左侧的必应圆标和被裁掉的解题文字，再用第四幕的字体和阴影重画气泡。[融合稿](preview/tomorrow.html)为 1072×236，放进[思考抽屉](../../src/components/ThoughtDrawer.tsx)时按 626×138 排版。这里收录的是设计稿，第二幕 V5 样片仍用占位图。
+第二幕只给了这张图不到三秒的独立阅读时间。Gemini 沿用了 [V5 占位图](../../public/images/tomorrow-placeholder.png)左侧的必应圆标和被裁掉的解题文字，再用第四幕的字体和阴影重画气泡。她从[可编辑稿](preview/tomorrow.html)导出了 [1072×236 融合图](plates/06-act2-screenshot-fused.png)。第二幕 V6 的[思考抽屉](../../src/components/ThoughtDrawer.tsx)直接读取这张图，按 626×138 排版。
 
 ## 资料与署名
 

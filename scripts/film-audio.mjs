@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { actOne, performanceFps } from '../src/content/act-one.ts';
 import { actTwo } from '../src/content/act-two.ts';
 import { actThree } from '../src/content/act-three.ts';
+import { actFour } from '../src/content/act-four.ts';
 import { end } from '../src/rewind/timeline.ts';
 
 // All masters are generated here as stereo 16-bit PCM with a 44-byte RIFF header.
@@ -33,11 +34,19 @@ function readMix(name, frames) {
 
 // Join before AAC encoding. No padding between acts, and no AAC-to-AAC edits.
 export function filmAudio(cut) {
+  if (cut === 'act-04-v2-review')
+    return readMix('act-four/mix', actFour.durationInFrames);
   const shot = readMix('shot-17/mix', end + 1);
   if (cut === 'shot-17') return shot;
+  if (cut === 'act-04-v2-join') {
+    return assemble(
+      shot.subarray(-leadFrames * bytesPerFrame),
+      readMix('act-four/mix', actFour.durationInFrames),
+    );
+  }
 
   const third = readMix('act-three/mix', actThree.durationInFrames);
-  const parts = [shot.subarray(0, 44)];
+  const parts = [];
   if (cut === 'shot-17-join') {
     parts.push(third.subarray(-leadFrames * bytesPerFrame));
   } else if (cut === 'film-01-17') {
@@ -51,7 +60,11 @@ export function filmAudio(cut) {
   } else {
     throw new Error('Unknown cut: ' + cut);
   }
-  const wav = Buffer.concat([...parts, shot.subarray(44)]);
+  return assemble(Buffer.concat(parts), shot);
+}
+
+function assemble(lead, mix) {
+  const wav = Buffer.concat([mix.subarray(0, 44), lead, mix.subarray(44)]);
   wav.writeUInt32LE(wav.length - 8, 4);
   wav.writeUInt32LE(wav.length - 44, 40);
   return wav;
