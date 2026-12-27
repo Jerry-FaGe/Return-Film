@@ -58,3 +58,10 @@ export const filmConfig = {
     actThreeConfig.durationInFrames +
     shot17Config.durationInFrames,
 } as const;
+
+export const fullFilmConfig = {
+  ...videoConfig,
+  id: 'Film01To24',
+  durationInFrames:
+    filmConfig.durationInFrames + actFourConfig.durationInFrames,
+} as const;

@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 项目正在制作中，正式片名未定。第 01–21 镜已定稿，结尾三镜待拍。
+> 四幕 24 镜已完成，正式片名未定。
 
 ## 本地预览
 
@@ -13,25 +13,26 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To17`** 连看第 01–17 镜。也可选择 `Act01`、`Act02`、`Act03`（第 13–16 镜）或 `Shot17` 单独查看。画面均为 **1920×1080、60 fps**。
+打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片 2 分 24.78 秒，画面为 **1920×1080、60 fps**。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
 
-第四幕第一轮定稿选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从倒带最后四秒看起，一直看到第一轮回复落稳。
+第四幕 V4 选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从倒带最后四秒看起，连看 Sydney 改口、回车、回复与片尾。第 22 镜的第一次运镜从第四幕独立版第 997 帧开始。
 
 ## 导出
 
 | 命令                            | 内容                                    | 文件                       |
 | ------------------------------- | --------------------------------------- | -------------------------- |
+| `npm run render:01-24`          | 四幕带声正片，8687 帧                   | `out/film-01-24.mp4`       |
 | `npm run render:01-17`          | 第 01–17 镜，6539 帧                    | `out/film-01-17.mp4`       |
 | `npm run render:shot-17`        | 第 17 镜，908 帧                        | `out/shot-17.mp4`          |
 | `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧    | `out/shot-17-join.mp4`     |
-| `npm run render:act-four`       | 第 18–21 镜，997 帧                     | `out/act-04-v2-review.mp4` |
-| `npm run render:act-four-join`  | 第 17 镜最后 4 秒接第 18–21 镜，1237 帧 | `out/act-04-v2-join.mp4`   |
+| `npm run render:act-four`       | 第 18–24 镜，2148 帧                    | `out/act-04-v4-review.mp4` |
+| `npm run render:act-four-join`  | 第 17 镜最后 4 秒接第 18–24 镜，2388 帧 | `out/act-04-v4-join.mp4`   |
 | `npm run render`                | 第一幕，30 秒                           | `out/act-01.mp4`           |
 | `npm run render:act-two`        | 第二幕，31.15 秒                        | `out/act-02.mp4`           |
 | `npm run render:act-three`      | 第 13–16 镜，32.7 秒                    | `out/act-03.mp4`           |
 | `npm run still -- --frame=1560` | 第一幕第 1560 帧                        | `out/act-01.png`           |
 
-首次导出可能需要联网下载渲染浏览器。前五条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
+首次导出可能需要联网下载渲染浏览器。前六条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
 
 ### 第 17 镜无声对照
 
@@ -47,7 +48,7 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 
 ### 素材与混音
 
-仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、[第四幕试音](public/audio/act-four/SOURCES.md)和欢迎页线环。第二幕 V6 和第三幕开头共用 Gemini 的[旧截图融合稿](docs/new-bing/plates/06-act2-screenshot-fused.png)。预览与导出均直接使用这些文件。
+仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、[第四幕混音](public/audio/act-four/SOURCES.md)和欢迎页线环。第二幕 V6 和第三幕开头共用 Gemini 的[旧截图融合稿](docs/new-bing/plates/06-act2-screenshot-fused.png)。预览与导出均直接使用这些文件。
 
 调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。
 
@@ -58,12 +59,13 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 - [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
 - [倒带时序](src/rewind/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。[倒带声](scripts/mix-rewind.py)从前两幕取出键鼠和滑块声，随画面倒放。
+- [第四幕时序](src/content/act-four.ts)记录两次按键、Sydney 的回复和[片尾](src/compositions/Ending.ts)的两次运镜。画面和房间声共用渐隐曲线。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
 - [十五年倒带 · 三代未来客户端（含剧透）](docs/rewind/future/README.md)收录了 **Gemini** 为第 17 镜设计的三张桌面。打开[离线审阅页](docs/rewind/future/review.html)，可以对照初稿，也可以隐藏计时条和草稿。
 - [十五年倒带 · 从 Astra 到新必应（含剧透）](docs/rewind/history/README.md)收录了 **Gemini** 为第 17 镜复刻的四张桌面和[考据与坐标表](docs/rewind/history/research-and-handoff.md)。在[离线审阅页](docs/rewind/history/review.html)可以对照两版「晚安，4o。」和最后一次换页。
 - [回到新必应（含剧透）](docs/new-bing/README.md)收录了 **Gemini** 的界面考据、蓝紫两版试稿和片尾分镜。下载仓库后，可直接打开[离线审阅页](docs/new-bing/review.html)观看无声预演。
-- [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事和计划中的画面、台词与声音。
+- [总大纲 / 故事圣经（含剧透）](god-gpt.md) 与[分镜脚本（含剧透）](docs/storyboard.md)记录了四幕故事、画面、台词与声音。
 
 修改源码后可运行 `npm run check` 进行类型与格式检查，运行 `npm test` 验证关键时序。协作方式见 [AGENTS.md](AGENTS.md)。
 

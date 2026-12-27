@@ -5,7 +5,7 @@ import { ActTwo } from './compositions/ActTwo';
 import { ActThree } from './compositions/ActThree';
 import { Shot17 } from './compositions/Shot17';
 import { ActFour, ActFourJoin } from './compositions/ActFour';
-import { Film } from './compositions/Film';
+import { Film, FullFilm } from './compositions/Film';
 import {
   actOneConfig,
   actTwoConfig,
@@ -14,11 +14,13 @@ import {
   actFourConfig,
   actFourJoinConfig,
   filmConfig,
+  fullFilmConfig,
   videoConfig,
 } from './video-config';
 
 export const RemotionRoot = () => (
   <>
+    <Composition {...fullFilmConfig} component={FullFilm} />
     <Composition {...filmConfig} component={Film} />
     <Composition {...actOneConfig} component={ActOne} />
     <Composition {...actTwoConfig} component={ActTwo} />

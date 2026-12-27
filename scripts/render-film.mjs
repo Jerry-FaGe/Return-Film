@@ -13,8 +13,9 @@ const compositions = {
   'shot-17': 'Shot17',
   'shot-17-join': 'Film01To17',
   'film-01-17': 'Film01To17',
-  'act-04-v2-review': 'Act04',
-  'act-04-v2-join': 'Act04Join',
+  'act-04-v4-review': 'Act04',
+  'act-04-v4-join': 'Act04Join',
+  'film-01-24': 'Film01To24',
 };
 const cli = fileURLToPath(import.meta.resolve('@remotion/cli/package.json'));
 const bin = JSON.parse(readFileSync(cli, 'utf8')).bin.remotion;

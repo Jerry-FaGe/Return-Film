@@ -14,7 +14,7 @@ import {
 } from '../src/content/act-one.ts';
 import { actTwo as b } from '../src/content/act-two.ts';
 import { actThree as c } from '../src/content/act-three.ts';
-import { actFour as d } from '../src/content/act-four.ts';
+import { actFour as d, ending, endingLevel } from '../src/content/act-four.ts';
 import {
   end,
   hiking,
@@ -381,14 +381,18 @@ save(join(shot, 'mix.wav'), 0, rewindLength, false, rewind);
 // room returns on the first sample of shot 18, without the Eschaton bed.
 const fourth = join(directory, '../act-four');
 const count = sampleAt(d.durationInFrames);
+const blackout = sampleAt(ending.black);
+if (15 * sr + blackout > room.length)
+  throw new RangeError('Room tone too short');
 left.fill(0);
 right.fill(0);
 lay(
   0,
-  count / sr,
+  blackout / sr,
   (t, i) =>
     room[15 * sr + i] *
     0.45 *
+    endingLevel((i * fps) / sr) *
     (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, t / 0.55))),
 );
 // Shift is already going down when the punctuation key lands.
@@ -401,13 +405,18 @@ for (let i = 0; i < count; i++) {
   home.writeInt16LE(Math.round(left[i] * 32767), i * 4);
   home.writeInt16LE(Math.round(right[i] * 32767), i * 4 + 2);
 }
-save(join(fourth, 'mix.wav'), 0, count, true, home);
+save(join(fourth, 'mix.wav'), 0, count, false, home);
 if (process.argv.includes('--join')) {
   const output = fileURLToPath(new URL('../out/', import.meta.url));
   mkdirSync(output, { recursive: true });
   save(join(output, 'act-02-v5-mix-b-join.wav'), cut - 4 * sr, thirdCut);
   save(join(output, 'act-03-v3-mix-b-join.wav'), thirdCut - 4 * sr, samples);
-  for (const cut of ['shot-17-join', 'film-01-17', 'act-04-v2-join']) {
+  for (const cut of [
+    'shot-17-join',
+    'film-01-17',
+    'act-04-v4-join',
+    'film-01-24',
+  ]) {
     writeFileSync(join(output, cut + '.wav'), filmAudio(cut));
   }
 }

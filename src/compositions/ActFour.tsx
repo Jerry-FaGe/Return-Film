@@ -1,8 +1,16 @@
-import { Html5Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import {
+  AbsoluteFill,
+  Html5Audio,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from 'remotion';
 import welcome from '../../docs/new-bing/preview/ending.html';
 import {
   actFour,
   ease,
+  ending,
+  endingLevel,
   getActFourState,
   paragraphs,
 } from '../content/act-four';
@@ -11,6 +19,7 @@ import { Shell } from '../rewind/history/Shell';
 import { artwork, css, el, get, px, y } from '../rewind/history/dom';
 import { arrival, end } from '../rewind/timeline';
 import { Shot17 } from './Shot17';
+import { playEnding } from './Ending';
 import { actFourLead } from '../video-config';
 
 const landing = arrival(end);
@@ -148,13 +157,14 @@ function writeReply(bubble: HTMLElement, age: number, state: State) {
   body.style.height = px(height);
   const footer = get(bubble, '.msg-footer');
   if (!state.footer) footer.remove();
-  else {
+  else if (state.footer < 1) {
     const since = age + actFour.reply - actFour.counter;
     css(footer, {
       height: px(39 * ease(since + 1, 8)),
       opacity: String(state.footer),
     });
-    // The hairline can appear first. Wait for the full counter line box.
+    // Only override opacity during the entrance. The plate's clean state
+    // must own the footer once the last glow has passed.
     get(footer, '.turn-counter').style.opacity = String(ease(since - 3, 8));
   }
 }
@@ -176,6 +186,7 @@ function conversation(root: HTMLElement, frame: number, state: State) {
   const response = get(plate, '.msg.bot:not(.greeting)');
   writeReply(response, frame - actFour.reply, state);
   thread.append(response);
+  if (frame >= ending.push) playEnding(root, frame);
 }
 
 export function ActFour() {
@@ -183,7 +194,12 @@ export function ActFour() {
   const state = getActFourState(frame);
   return (
     <>
-      <Shell s={landing} compose={(root) => conversation(root, frame, state)} />
+      {frame < ending.black && (
+        <Shell
+          s={landing}
+          compose={(root) => conversation(root, frame, state)}
+        />
+      )}
       {!state.sent && (
         <div
           className="act1-desktop writing study"
@@ -195,6 +211,11 @@ export function ActFour() {
             caret={state.asked ? state.caret : undefined}
           />
         </div>
+      )}
+      {frame >= ending.fade && (
+        <AbsoluteFill
+          style={{ backgroundColor: 'black', opacity: 1 - endingLevel(frame) }}
+        />
       )}
       <Html5Audio src={staticFile('audio/act-four/mix.wav')} />
     </>

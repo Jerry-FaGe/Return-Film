@@ -34,11 +34,16 @@ function readMix(name, frames) {
 
 // Join before AAC encoding. No padding between acts, and no AAC-to-AAC edits.
 export function filmAudio(cut) {
-  if (cut === 'act-04-v2-review')
+  if (cut === 'act-04-v4-review')
     return readMix('act-four/mix', actFour.durationInFrames);
+  if (cut === 'film-01-24')
+    return assemble(
+      filmAudio('film-01-17').subarray(44),
+      filmAudio('act-04-v4-review'),
+    );
   const shot = readMix('shot-17/mix', end + 1);
   if (cut === 'shot-17') return shot;
-  if (cut === 'act-04-v2-join') {
+  if (cut === 'act-04-v4-join') {
     return assemble(
       shot.subarray(-leadFrames * bytesPerFrame),
       readMix('act-four/mix', actFour.durationInFrames),
