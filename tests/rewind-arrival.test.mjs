@@ -13,6 +13,7 @@ import {
   coffee,
   end,
   greetingAt,
+  greetingTailAt,
   prefixReady,
   sydneyStart,
   sydney,
@@ -23,6 +24,9 @@ import {
   ellipsisHalf,
   ellipsisFull,
   fadeStart,
+  stripGone,
+  bubbleStart,
+  firstLetter,
 } from '../src/rewind/timeline.ts';
 
 test('the third phase continues both V9 scrolls without rewinding the caret', () => {
@@ -211,6 +215,63 @@ test('the fully open page holds for one silent second before the strip fades', (
   assert.equal(arrival(fadeStart + 23).shade, 0);
 });
 
+test('a bare blue page separates the departing strip and the first greeting', () => {
+  assert.equal(stripGone, 819);
+  assert.ok(arrival(stripGone - 1).shade > 0);
+  assert.equal(bubbleStart - stripGone, 30);
+  for (let f = fadeStart; f < bubbleStart; f++) {
+    const page = arrival(f);
+    assert.equal(page.greeting, 0);
+    if (f >= stripGone) assert.equal(page.shade, 0);
+  }
+  assert.ok(arrival(bubbleStart).greeting > 0);
+  for (let f = bubbleStart; f <= end; f++) assert.equal(arrival(f).shade, 0);
+  assert.ok(arrival(firstLetter).greeting > 0);
+  assert.equal(firstLetter, 854);
+  assert.equal(arrival(firstLetter + 12).greeting, 1);
+});
+
+test('你好，rests for three quarters of a second before the self-introduction', () => {
+  const opening = Array.from({ length: sydneyStart - firstLetter }, (_, i) =>
+    greetingAt(firstLetter + i),
+  );
+  assert.deepEqual(opening, [
+    ...Array(14).fill('你'),
+    ...Array(10).fill('你好'),
+    ...Array(45).fill('你好，'),
+    ...Array(13).fill('你好，我'),
+    ...Array(11).fill('你好，我是'),
+  ]);
+});
+
+test('the greeting edge follows each burst and closes back to the prefix on deletion', () => {
+  // Count character advances here. The browser measures the actual glyphs.
+  const length = (frame) =>
+    greetingAt(frame).length +
+    greetingTailAt(frame).reduce(
+      (sum, { text, fraction }) => sum + text.length * fraction,
+      0,
+    );
+  assert.deepEqual(greetingTailAt(firstLetter + 40), []);
+  assert.equal(length(firstLetter + 40), '你好，'.length);
+  assert.equal(length(prefixReady), '你好，我是'.length);
+  for (let f = sydneyStart - 4; f <= sydney; f++) {
+    assert.ok(length(f) > length(f - 1));
+  }
+  for (let f = sydney; f < correction; f++) {
+    assert.deepEqual(greetingTailAt(f), []);
+  }
+  for (let f = correction; f <= withdrawn + 4; f++) {
+    assert.ok(length(f) <= length(f - 1));
+    assert.ok(length(f) >= greetingAt(f).length);
+  }
+  assert.equal(length(withdrawn + 4), length(prefixReady));
+  for (let f = firstBing - 5; f <= ellipsisFull; f++) {
+    assert.ok(length(f) >= length(f - 1));
+  }
+  assert.deepEqual(greetingTailAt(end), []);
+});
+
 test('Sydney streams naturally, withdraws letter-by-letter with acceleration, then types 必应……', () => {
   assert.deepEqual(
     [
@@ -225,28 +286,23 @@ test('Sydney streams naturally, withdraws letter-by-letter with acceleration, th
       ellipsisFull,
       end,
     ],
-    [827, 831, 834, 851, 864, 874, 880, 890, 896, 907],
+    [936, 947, 952, 994, 1010, 1024, 1032, 1044, 1052, 1063],
   );
-  assert.deepEqual([end + 1, end - 447 + 1], [908, 461]);
+  assert.deepEqual([end + 1, end - 447 + 1], [1064, 617]);
   const lines = Array.from({ length: end + 1 }, (_, f) => greetingAt(f));
-  assert.equal(lines[811], '');
-  assert.deepEqual(lines.slice(812), [
-    ...Array(3).fill('你'),
-    ...Array(4).fill('你好'),
-    ...Array(5).fill('你好，'),
-    ...Array(3).fill('你好，我'),
-    ...Array(4).fill('你好，我是'),
+  assert.ok(lines.slice(0, firstLetter).every((line) => line === ''));
+  assert.deepEqual(lines.slice(sydneyStart), [
+    ...Array(5).fill('你好，我是 Syd'),
+    ...Array(42).fill('你好，我是 Sydney'),
+    ...Array(5).fill('你好，我是 Sydne'),
+    ...Array(4).fill('你好，我是 Sydn'),
     ...Array(3).fill('你好，我是 Syd'),
-    ...Array(17).fill('你好，我是 Sydney'),
-    ...Array(4).fill('你好，我是 Sydne'),
-    ...Array(3).fill('你好，我是 Sydn'),
-    ...Array(2).fill('你好，我是 Syd'),
     ...Array(2).fill('你好，我是 Sy'),
     ...Array(2).fill('你好，我是 S'),
-    ...Array(10).fill('你好，我是'),
-    ...Array(6).fill('你好，我是必'),
-    ...Array(10).fill('你好，我是必应'),
-    ...Array(6).fill('你好，我是必应…'),
+    ...Array(14).fill('你好，我是'),
+    ...Array(8).fill('你好，我是必'),
+    ...Array(12).fill('你好，我是必应'),
+    ...Array(8).fill('你好，我是必应…'),
     ...Array(12).fill('你好，我是必应……'),
   ]);
   for (let f = prefixReady; f <= end; f++) {

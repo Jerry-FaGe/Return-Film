@@ -1,7 +1,7 @@
 import daylight from '../../../docs/rewind/history/preview/03-2024-05-chatgpt-pre-redesign.html';
 import classic from '../../../docs/rewind/history/preview/04a-2023-03-chatgpt-green.html';
 import welcome from '../../../docs/new-bing/preview/ending.html';
-import { greetingAt, prefix, report, type Arrival } from '../timeline';
+import { greetingAt, greetingTailAt, report, type Arrival } from '../timeline';
 import { artwork, css, el, get, layer, px, tone, y } from './dom';
 import { sidebar } from './Sidebar';
 import { scroll, topic } from './Scroll';
@@ -167,31 +167,25 @@ function bing(
   const bubble = get(body, '.greeting');
   if (!s.greeting) bubble.remove();
   else {
-    const msg = get(bubble, 'p');
-    const text = greetingAt(s.f);
-    // The final line determines the card width. The name is a separate
-    // run at the end of the prefix and cannot reflow it on correction.
-    const guide = el('measure', msg.textContent!);
-    guide.style.visibility = 'hidden';
-    msg.replaceChildren(guide);
-    const line = el('type', text.slice(0, prefix.length));
-    layer(line, 22, 13);
-    css(line, { whiteSpace: 'nowrap', width: 'max-content' });
-    const name = el('name', text.slice(prefix.length));
-    // Preserve the single ASCII space at the start of the English run.
-    css(name, {
-      position: 'absolute',
-      left: '100%',
-      top: '0',
-      whiteSpace: 'pre',
-    });
-    line.append(name);
+    const line = get(bubble, 'p');
+    line.textContent = greetingAt(s.f);
+    css(line, { whiteSpace: 'pre', minWidth: '1em', height: '30px' });
+    // Let the native fit-content bubble measure the visible text, including
+    // the space before Sydney. Only the changing suffix needs a brief spacer.
+    for (const { text, fraction } of greetingTailAt(s.f)) {
+      const spacer = document.createElement('span');
+      spacer.textContent = text;
+      css(spacer, {
+        visibility: 'hidden',
+        fontSize: fraction + 'em',
+        lineHeight: '0',
+      });
+      line.append(spacer);
+    }
     css(bubble, {
-      position: 'relative',
       transform: y(-11 * (1 - s.greeting)),
       opacity: String(Math.min(1, s.greeting * 3)),
     });
-    bubble.append(line);
   }
   // Reserve the collapsed broom's slot even while it is hidden behind
   // the white input. Its shadow clears the input with the trailing edge.

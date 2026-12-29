@@ -31,7 +31,7 @@ test('the waiting time includes the completed greeting and preserves two blinks'
   assert.equal(a.enter, 201);
   assert.equal(at(a.question + 30).caret, false);
   assert.equal(at(a.question + 60).caret, true);
-  assert.equal((a.reply - a.enter) / fps, 1.2);
+  assert.equal((a.reply - a.enter) / fps, 1.8);
 });
 
 test('only Enter sends the question, clears the draft and opens New topic', () => {
@@ -52,6 +52,11 @@ test('the loading hint gives way to the first word, Stop stays through the last 
   assert.equal(at(a.enter + 12).loading, 1);
   assert.equal(at(a.reply - 8).loading, 1);
   assert.ok(at(a.reply - 1).loading > 0);
+  const readable = Array.from({ length: a.reply - a.enter }, (_, i) =>
+    at(a.enter + i),
+  ).filter((state) => state.loading === 1);
+  assert.equal(readable.length, 1.5 * fps);
+  assert.ok(readable.every((state) => state.lines[0] === ''));
   for (let f = a.enter; f < a.settled; f++) {
     const state = at(f);
     assert.ok(state.stop > 0);

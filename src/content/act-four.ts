@@ -1,6 +1,7 @@
 // Frame zero follows Shot17. Its last 12 frames already show the full greeting.
 const enter = 201;
-const reply = enter + 72;
+// Two full pulses. The loading hint is at full opacity for 90 frames.
+const reply = enter + 108;
 const counter = reply + 593;
 const settled = counter + 11;
 

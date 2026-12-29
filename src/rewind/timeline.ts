@@ -169,15 +169,23 @@ export const march23 = 676,
   impact = march23 + 42,
   displayed = impact + 18;
 export const fadeStart = displayed + 60,
-  prefixReady = fadeStart + 31,
-  sydneyStart = prefixReady + 4,
-  sydney = sydneyStart + 3,
-  correction = sydney + 17,
-  withdrawn = correction + 13,
-  firstBing = withdrawn + 10,
-  fullBing = firstBing + 6,
-  ellipsisHalf = fullBing + 10,
-  ellipsisFull = ellipsisHalf + 6,
+  stripGone = fadeStart + 23,
+  // Give the page half a second to itself. The caret never stops blinking.
+  bubbleStart = stripGone + 30,
+  firstLetter = bubbleStart + 5,
+  hello = firstLetter + 14,
+  comma = hello + 10,
+  // Let 你好，stand on its own before she starts to introduce herself.
+  introduce = comma + 45,
+  prefixReady = introduce + 13,
+  sydneyStart = prefixReady + 11,
+  sydney = sydneyStart + 5,
+  correction = sydney + 42,
+  withdrawn = correction + 16,
+  firstBing = withdrawn + 14,
+  fullBing = firstBing + 8,
+  ellipsisHalf = fullBing + 12,
+  ellipsisFull = ellipsisHalf + 8,
   end = ellipsisFull + 11;
 
 function lastDays(f: number) {
@@ -419,8 +427,8 @@ export function arrival(f: number) {
     stripWidth: strip(216, 216, 216, 221),
     stripHeight: strip(44, 44, 44, 46),
     inset: 10 * stripMove,
-    shade: 1 - span(fadeStart - 1, fadeStart + 23),
-    greeting: span(fadeStart + 13, prefixReady),
+    shade: 1 - span(fadeStart - 1, stripGone),
+    greeting: span(bubbleStart - 1, bubbleStart + 17),
     ring: Math.min(f, impact),
   };
 }
@@ -428,20 +436,20 @@ export type Arrival = ReturnType<typeof arrival>;
 
 export const prefix = '你好，我是';
 const greetingSteps: [number, string][] = [
-  [fadeStart + 16, '你'],
-  [fadeStart + 19, '你好'],
-  [fadeStart + 23, '你好，'],
-  [fadeStart + 28, '你好，我'],
+  [firstLetter, '你'],
+  [hello, '你好'],
+  [comma, '你好，'],
+  [introduce, '你好，我'],
   [prefixReady, prefix],
   // Stream her real name directly without an artificial pause beforehand.
   [sydneyStart, prefix + ' Syd'],
   [sydney, prefix + ' Sydney'],
-  // Non-uniform, accelerating single-letter withdrawal (4-3-2-2-2 frames).
+  // The first backspace hesitates, then she rushes through the rest.
   [correction, prefix + ' Sydne'],
-  [correction + 4, prefix + ' Sydn'],
-  [correction + 7, prefix + ' Syd'],
-  [correction + 9, prefix + ' Sy'],
-  [correction + 11, prefix + ' S'],
+  [correction + 5, prefix + ' Sydn'],
+  [correction + 9, prefix + ' Syd'],
+  [correction + 12, prefix + ' Sy'],
+  [correction + 14, prefix + ' S'],
   // Space disappears cleanly with the final letter; hold a quiet beat.
   [withdrawn, prefix],
   [firstBing, prefix + '必'],
@@ -457,4 +465,27 @@ export function greetingAt(f: number) {
     out = text;
   }
   return out;
+}
+
+// Only the right edge moves. Make room just before a burst, then let the
+// edge follow each backspace. Fast deletions can overlap by a few frames.
+export function greetingTailAt(f: number) {
+  const tail: { text: string; fraction: number }[] = [];
+  let previous = '';
+  for (const [at, text] of greetingSteps) {
+    if (at >= f + 5) break;
+    if (text.length > previous.length && f < at) {
+      tail.push({
+        text: text.slice(previous.length),
+        fraction: ease(f, at - 5, at),
+      });
+    } else if (text.length < previous.length && f >= at && f < at + 4) {
+      tail.unshift({
+        text: previous.slice(text.length),
+        fraction: 1 - ease(f, at - 1, at + 4),
+      });
+    }
+    previous = text;
+  }
+  return tail;
 }

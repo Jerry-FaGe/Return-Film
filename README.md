@@ -13,21 +13,21 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片 2 分 24.78 秒，画面为 **1920×1080、60 fps**。在 `Film01To24Dry` 中可以对照同一画面的无配乐版。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
+打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片约 2 分 27.98 秒，画面为 **1920×1080、60 fps**。在 `Film01To24Dry` 中可以对照同一画面的无配乐版。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
 
-第四幕 V4 选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从倒带最后四秒看起，连看 Sydney 改口、回车、回复与片尾。第 22 镜的第一次运镜从第四幕独立版第 997 帧开始。
+第四幕选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从第 17 镜最后四秒看起，连看问候气泡随文字伸缩、回车后的等待、回复与片尾。第 22 镜的第一次运镜从第四幕独立版第 1033 帧开始。
 
 ## 导出
 
 | 命令                            | 内容                                    | 文件                       |
 | ------------------------------- | --------------------------------------- | -------------------------- |
-| `npm run render:01-24`          | 四幕配乐正片，8687 帧                   | `out/film-01-24-score.mp4` |
+| `npm run render:01-24`          | 四幕配乐正片，8879 帧                   | `out/film-01-24-score.mp4` |
 | `npm run render:01-24:dry`      | 四幕无配乐对照版                        | `out/film-01-24.mp4`       |
-| `npm run render:01-17`          | 第 01–17 镜，6539 帧                    | `out/film-01-17.mp4`       |
-| `npm run render:shot-17`        | 第 17 镜，908 帧                        | `out/shot-17.mp4`          |
-| `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧    | `out/shot-17-join.mp4`     |
-| `npm run render:act-four`       | 第 18–24 镜，2148 帧                    | `out/act-04-v4-review.mp4` |
-| `npm run render:act-four-join`  | 第 17 镜最后 4 秒接第 18–24 镜，2388 帧 | `out/act-04-v4-join.mp4`   |
+| `npm run render:01-17`          | 第 01–17 镜，6695 帧                    | `out/film-01-17.mp4`       |
+| `npm run render:shot-17`        | 第 17 镜，1064 帧                       | `out/shot-17.mp4`          |
+| `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1304 帧    | `out/shot-17-join.mp4`     |
+| `npm run render:act-four`       | 第 18–24 镜，2184 帧                    | `out/act-04-v4-review.mp4` |
+| `npm run render:act-four-join`  | 第 17 镜最后 4 秒接第 18–24 镜，2424 帧 | `out/act-04-v4-join.mp4`   |
 | `npm run render`                | 第一幕，30 秒                           | `out/act-01.mp4`           |
 | `npm run render:act-two`        | 第二幕，31.15 秒                        | `out/act-02.mp4`           |
 | `npm run render:act-three`      | 第 13–16 镜，32.7 秒                    | `out/act-03.mp4`           |
@@ -37,15 +37,15 @@ npm run dev
 
 ### 第 17 镜无声对照
 
-第 17 镜的[无声对照入口](src/rewind-study/index.tsx)与[带声版](src/compositions/Shot17.tsx)共用同一套[倒带画面](src/rewind/Rewind.tsx)。需要单独检查动作时可运行以下命令。
+第 17 镜的[无声对照入口](src/rewind-study/index.tsx)沿用名称 `RewindStudyV14`，与[带声版](src/compositions/Shot17.tsx)共用同一套[倒带画面](src/rewind/Rewind.tsx)，包括更新后的问候。需要单独检查动作时可运行以下命令。
 
 ```powershell
 npx remotion studio src/rewind-study/index.tsx
-npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion-study-v14.mp4 --muted --crf=14
-npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion-study-v14-tail.mp4 --muted --crf=14 --frames=447-907
+npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-silent.mp4 --muted --crf=14
+npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-silent-tail.mp4 --muted --crf=14 --frames=447-1063
 ```
 
-最后一条命令导出从第 447 帧开始的局部版，共 461 帧，约 7.68 秒。帧号从 0 起算。要对照前两个阶段，可在同一入口选择 `RewindStudyV9`（555 帧，9.25 秒）。
+最后一条命令导出第 447–1063 帧，共 617 帧，约 10.28 秒。帧号从 0 起算。要对照前两个阶段，可在同一入口选择 `RewindStudyV9`（555 帧，9.25 秒）。
 
 ### 素材与混音
 
@@ -63,7 +63,7 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 - [第一幕时序](src/content/act-one.ts)：台词、鼠标动作、打字与音效触发时间。
 - [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
-- [倒带时序](src/rewind/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。[倒带声](scripts/mix-rewind.py)从前两幕取出键鼠和滑块声，随画面倒放。
+- [倒带时序](src/rewind/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。[新必应页面](src/rewind/history/Browser.ts)随出字和退格调整气泡宽度。[倒带声](scripts/mix-rewind.py)从前两幕取出键鼠和滑块声，随画面倒放。
 - [第四幕时序](src/content/act-four.ts)记录两次按键、Sydney 的回复和[片尾](src/compositions/Ending.ts)的两次运镜。画面和房间声共用渐隐曲线。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。

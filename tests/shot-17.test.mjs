@@ -51,7 +51,7 @@ test('the continuous export uses the unfaded first cut and no duplicated footage
   const film = filmAudio('film-01-17');
   const data = film.subarray(44);
   assert.equal(shotStart, 5631);
-  assert.equal(data.length, 6539 * bytes);
+  assert.equal(data.length, (shotStart + end + 1) * bytes);
   assert.equal(film.readUInt32LE(4), film.length - 8);
   assert.equal(film.readUInt32LE(40), data.length);
   const cut = actOne.duration * performanceFps * bytes;
