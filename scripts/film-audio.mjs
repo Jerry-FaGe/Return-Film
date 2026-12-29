@@ -4,16 +4,18 @@ import { actTwo } from '../src/content/act-two.ts';
 import { actThree } from '../src/content/act-three.ts';
 import { actFour } from '../src/content/act-four.ts';
 import { end } from '../src/rewind/timeline.ts';
+import { cues, scoreParts } from '../src/content/score.ts';
 
-// All masters are generated here as stereo 16-bit PCM with a 44-byte RIFF header.
+// Stereo PCM with a 44-byte RIFF header. Effects are 16-bit, piano is 24-bit.
 const bytesPerFrame = (48000 / performanceFps) * 4;
+const scoreBytesPerFrame = (48000 / performanceFps) * 6;
 export const leadFrames = 4 * performanceFps;
 export const shotStart =
   actOne.duration * performanceFps +
   actTwo.durationInFrames +
   actThree.durationInFrames;
 
-function readMix(name, frames) {
+function readMix(name, frames, bits = 16) {
   const file = new URL(`../public/audio/${name}.wav`, import.meta.url);
   const wav = readFileSync(file);
   if (
@@ -24,8 +26,8 @@ function readMix(name, frames) {
     wav.readUInt16LE(20) !== 1 ||
     wav.readUInt16LE(22) !== 2 ||
     wav.readUInt32LE(24) !== 48000 ||
-    wav.readUInt16LE(34) !== 16 ||
-    wav.length !== 44 + frames * bytesPerFrame
+    wav.readUInt16LE(34) !== bits ||
+    wav.length !== 44 + frames * (48000 / performanceFps) * 2 * (bits / 8)
   ) {
     throw new Error(`Unexpected format or length in ${name}.wav`);
   }
@@ -34,6 +36,8 @@ function readMix(name, frames) {
 
 // Join before AAC encoding. No padding between acts, and no AAC-to-AAC edits.
 export function filmAudio(cut) {
+  if (cut === 'film-01-24-score' || cut === 'piano')
+    return scoreMix(cut === 'piano' ? null : filmAudio('film-01-24'));
   if (cut === 'act-04-v4-review')
     return readMix('act-four/mix', actFour.durationInFrames);
   if (cut === 'film-01-24')
@@ -66,6 +70,29 @@ export function filmAudio(cut) {
     throw new Error('Unknown cut: ' + cut);
   }
   return assemble(Buffer.concat(parts), shot);
+}
+
+function scoreMix(dry) {
+  const mix = Buffer.alloc(44 + cues.end * scoreBytesPerFrame);
+  if (dry) {
+    if (dry.length !== 44 + cues.end * bytesPerFrame)
+      throw new Error('Film and piano timelines disagree');
+    // Promote without gain, dither or a second pass through a lossy codec.
+    for (let i = 44, j = 44; i < dry.length; i += 2, j += 3)
+      mix.writeIntLE(dry.readInt16LE(i) * 256, j, 3);
+  }
+  for (const { file, from, until } of scoreParts) {
+    const piano = readMix(file, until - from, 24);
+    piano.copy(mix, 0, 0, 44);
+    const start = 44 + from * scoreBytesPerFrame;
+    for (let i = 44, j = start; i < piano.length; i += 3, j += 3) {
+      // writeIntLE rejects any overflow instead of silently clipping it.
+      mix.writeIntLE(mix.readIntLE(j, 3) + piano.readIntLE(i, 3), j, 3);
+    }
+  }
+  mix.writeUInt32LE(mix.length - 8, 4);
+  mix.writeUInt32LE(mix.length - 44, 40);
+  return mix;
 }
 
 function assemble(lead, mix) {

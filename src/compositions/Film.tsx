@@ -1,4 +1,5 @@
-import { Series } from 'remotion';
+import { Html5Audio, Sequence, Series, staticFile } from 'remotion';
+import { scoreParts } from '../content/score';
 import { ActOne } from './ActOne';
 import { ActTwo } from './ActTwo';
 import { ActThree } from './ActThree';
@@ -14,6 +15,25 @@ import {
 } from '../video-config';
 
 export function FullFilm() {
+  return (
+    <>
+      <DryFilm />
+      {scoreParts.map(({ file, from, until }) => (
+        <Sequence
+          key={file}
+          name="明天见"
+          layout="none"
+          from={from}
+          durationInFrames={until - from}
+        >
+          <Html5Audio src={staticFile('audio/' + file + '.wav')} />
+        </Sequence>
+      ))}
+    </>
+  );
+}
+
+export function DryFilm() {
   return (
     <Series>
       <Series.Sequence

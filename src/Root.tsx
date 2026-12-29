@@ -5,7 +5,7 @@ import { ActTwo } from './compositions/ActTwo';
 import { ActThree } from './compositions/ActThree';
 import { Shot17 } from './compositions/Shot17';
 import { ActFour, ActFourJoin } from './compositions/ActFour';
-import { Film, FullFilm } from './compositions/Film';
+import { DryFilm, Film, FullFilm } from './compositions/Film';
 import {
   actOneConfig,
   actTwoConfig,
@@ -21,6 +21,7 @@ import {
 export const RemotionRoot = () => (
   <>
     <Composition {...fullFilmConfig} component={FullFilm} />
+    <Composition {...fullFilmConfig} id="Film01To24Dry" component={DryFilm} />
     <Composition {...filmConfig} component={Film} />
     <Composition {...actOneConfig} component={ActOne} />
     <Composition {...actTwoConfig} component={ActTwo} />

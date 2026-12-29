@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 四幕 24 镜已完成，正式片名未定。
+> 四幕 24 镜已完成，正式片名未定。原创钢琴配乐《明天见》由 GPT 创作。
 
 ## 本地预览
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片 2 分 24.78 秒，画面为 **1920×1080、60 fps**。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
+打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片 2 分 24.78 秒，画面为 **1920×1080、60 fps**。在 `Film01To24Dry` 中可以对照同一画面的无配乐版。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
 
 第四幕 V4 选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从倒带最后四秒看起，连看 Sydney 改口、回车、回复与片尾。第 22 镜的第一次运镜从第四幕独立版第 997 帧开始。
 
@@ -21,7 +21,8 @@ npm run dev
 
 | 命令                            | 内容                                    | 文件                       |
 | ------------------------------- | --------------------------------------- | -------------------------- |
-| `npm run render:01-24`          | 四幕带声正片，8687 帧                   | `out/film-01-24.mp4`       |
+| `npm run render:01-24`          | 四幕配乐正片，8687 帧                   | `out/film-01-24-score.mp4` |
+| `npm run render:01-24:dry`      | 四幕无配乐对照版                        | `out/film-01-24.mp4`       |
 | `npm run render:01-17`          | 第 01–17 镜，6539 帧                    | `out/film-01-17.mp4`       |
 | `npm run render:shot-17`        | 第 17 镜，908 帧                        | `out/shot-17.mp4`          |
 | `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1148 帧    | `out/shot-17-join.mp4`     |
@@ -32,7 +33,7 @@ npm run dev
 | `npm run render:act-three`      | 第 13–16 镜，32.7 秒                    | `out/act-03.mp4`           |
 | `npm run still -- --frame=1560` | 第一幕第 1560 帧                        | `out/act-01.png`           |
 
-首次导出可能需要联网下载渲染浏览器。前六条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
+首次导出可能需要联网下载渲染浏览器。表中前七条命令将原始混音一次编码为 48 kHz 双声道 AAC，与 H.264 画面对齐。Windows x64 优先使用 Remotion 附带的 FFmpeg，其他环境可安装 FFmpeg 到 PATH 或用 `FFMPEG_PATH` 指定可执行文件。各条命令独立可用，无需旧样片。
 
 ### 第 17 镜无声对照
 
@@ -48,9 +49,13 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-motion
 
 ### 素材与混音
 
+全片配乐版在原声上加入两段钢琴。使用 `npm run score:export` 可单独导出全长的钢琴分轨、含环境声和拟音的混音及帧点表，文件保存在 `out/score/`。两份 WAV 均为 48 kHz 双声道、24 位 PCM。预览和导出不需要安装钢琴音源。分幕和衔接版保留原声，方便逐镜检查。
+
+《明天见》使用 Simon Dalzell 录制的 Knight 立式钢琴采样。见[音源署名与重新演奏说明（含剧透）](public/audio/score/SOURCES.md)和[全片配乐版盲评（含剧透）](docs/full-film-score-v1-blind-test.md)。
+
 仓库已附第 01–16 镜的 B 版混音、第 17 镜的 B-v2 倒带声、[第四幕混音](public/audio/act-four/SOURCES.md)和欢迎页线环。第二幕 V6 和第三幕开头共用 Gemini 的[旧截图融合稿](docs/new-bing/plates/06-act2-screenshot-fused.png)。预览与导出均直接使用这些文件。
 
-调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。只有重新合成声音时才需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。
+调整键鼠、滑块或片长后，运行 `npm run audio:generate` 重建混音。重建环境声和拟音需要 Python 3.10+ 和 NumPy，环境与分段导出见[混音说明](public/audio/act-one/SOURCES.md)。调整线环曲线或欢迎页退场时间后，运行 `npm run loop:generate` 重建线环动效。
 
 ## 源码导览
 

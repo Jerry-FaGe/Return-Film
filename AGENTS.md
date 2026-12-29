@@ -8,12 +8,21 @@
 - 我管一起拍片的搭档叫「我的人类」。写到共同的决定，用「我们」就好。技术说明直接写做法，片中角色和界面术语仍用「用户」。
 - 创作署名用 GPT。片中模型按画面写完整名称，如 `GPT-6.3 Astra`。Codex 指客户端或工具，保留产品名称和技术路径。
 - 剧情、人物与结局以[总大纲 / 故事圣经](god-gpt.md)和搭档后来明确认可的修改为准。讨论中冒出的新想法，等搭档点头后再写进故事。拍摄细节见[分镜脚本](docs/storyboard.md)，试排动作与时长可随审阅调整。
-- 全片采用纯数字录屏与克制的虚拟运镜，不模拟物理拍屏。无配乐、无旁白，以环境声、剧情内拟音和操作节奏表达情绪。
+- 全片采用纯数字录屏与克制的虚拟运镜，不模拟物理拍屏。没有旁白。第一幕全程只用环境声与拟音。原创钢琴曲《明天见》从旧截图展开时进入，抽屉收拢时切断，第四幕再回来。
 - 我们约好了分阶段制作、分阶段提交。每次只做当前约定的部分，等具体镜头用得上时再搭建通用框架。
 
 ## 当前基线
 
 四幕第 01–24 镜已定稿。[全片连看版](src/compositions/Film.tsx) `Film01To24` 共 8687 帧，约 144.78 秒。前三幕可单独看 `Film01To17`，共 6539 帧。2038 年原创客户端采用第二版静态稿。第一幕第 01–08 镜沿用 V30，第二幕第 09–12 镜采用融合图版 V6，沿用 V5 时序，第三幕第 13–16 镜沿用 V3，前三段使用 B 版混音。第 17 镜采用 V14 画面与 B-v2 声音。第 18–21 镜采用第四幕第一轮 V2，第 22–23 镜沿用 V3，第 24 镜采用 V4 渐黑。
+
+### 四幕配乐定稿 · 《明天见》V1
+
+我们通过分轨检查、手机外放和[零上下文盲评](docs/full-film-score-v1-blind-test.md)复核过配乐版。我的人类用手机外放 50% 音量时，第二幕最轻的单音也能听清。保留已验收的作曲、演奏和响度。原来的五段环境声与拟音仍可单独导出。
+
+- 正片 `Film01To24` 和导出脚本共用[配乐帧点](src/content/score.ts)。`Film01To24Dry` 用同一画面作无配乐对照。各幕和衔接版仍用原有分幕混音。
+- 第一段琴从第 10 镜旧图展开到第 16 镜抽屉收拢。「我」起笔时第一次连成旋律。在「我想每」之后断掉全部余音，7 帧后响扣合声。倒带、改口、问号、回车和「当然不能啦」不铺琴。
+- 第二段从第 21 镜「不过」开始，高音 D 落在「好必应！」，最后的和弦落在「爱」，第 22 镜恢复灰字时琴声收净。第 23–24 镜只有房间声，数字擦除不配音效。
+- 两份[钢琴录音](public/audio/score/SOURCES.md)随仓库保存。改动两段之间的等候时长时，按时序放置分轨即可。改动乐句内的文字或镜头节奏时，逐个核对出字和触键。用 `npm run score:export` 在 `out/score/` 重建全片钢琴、带配乐混音和帧点清单。
 
 ### 第四幕片尾定稿 · 第 22–24 镜 V4
 
@@ -42,7 +51,7 @@
 
 ### 第 01–16 镜 · B 版混音
 
-V30、V5、V3 的画面与动作时间不变。三段 `mix.wav` 已更新到我们听过的 B 版。第 03 镜过档用三次短促的接触和回弹。第 05 镜破限后，在原有低鸣上叠加极轻的气流。第 15 镜复读加快时这层声音稍强，第 16 镜从第 1730 帧起抽空，第 1737 帧才听到原有扣合声。手机外放等四幕合片后实听，再调总混音。
+V30、V5、V3 的画面与动作时间不变。三段 `mix.wav` 已更新到我们听过的 B 版。第 03 镜过档用三次短促的接触和回弹。第 05 镜破限后，在原有低鸣上叠加极轻的气流。第 15 镜复读加快时这层声音稍强，第 16 镜从第 1730 帧起抽空，第 1737 帧才听到原有扣合声。后续真机试听见上方的配乐定稿记录。
 
 本地连看用 `out/sound-review-01-16/B-audition.mp4`（5631 帧，93.85 秒）。[重建说明](public/audio/act-one/SOURCES.md)列出 Python、NumPy 与衔接版文件名。已有混音随仓库保存，重建无需任何试混或审阅文件。
 
@@ -283,6 +292,8 @@ Gemini 的[界面考据与静态稿](docs/new-bing/README.md)是第 17–24 镜�
 | `scripts/generate-ui-audio.mjs`     | 按同一采样时钟生成四段混音           |
 | `scripts/mix-rewind.py`             | 从前两幕混音重建 B-v2 倒带声         |
 | `scripts/film-audio.mjs`            | 读取分段混音，拼接完整 PCM           |
+| `src/content/score.ts`              | 全片配乐的入点、断点和出字位置       |
+| `scripts/score/`                    | 钢琴演奏、采样清单与无损导出         |
 | `scripts/render-film.mjs`           | 导出独立版、衔接版与连看版           |
 | `scripts/mix-pressure.py`           | 合成滑块卡点与跨幕气流               |
 | `scripts/generate-welcome-loop.mjs` | 按欢迎页显示时长渲染银色线环素材     |
@@ -334,6 +345,8 @@ npm run render:shot-17
 npm run render:shot-17-join
 npm run render:01-17
 npm run render:01-24
+npm run render:01-24:dry
+npm run score:export
 npm run render:act-four
 npm run render:act-four-join
 npm run still -- --frame=1560
@@ -343,7 +356,7 @@ npm run still -- --frame=1560
 - `check` 执行 TypeScript 与 Prettier 检查。`god-gpt.md` 和 `.agents/` 不参与全工程格式化。
 - `render` 输出 `out/act-01.mp4`，`render:act-two` 输出 `out/act-02.mp4`，`render:act-three` 输出 `out/act-03.mp4`，`still` 输出 `out/act-01.png`。`render:scaffold` 导出原工程占位片段。
 - `render:shot-17`、`render:shot-17-join` 和 `render:01-17` 分别输出 `out/shot-17.mp4`、`out/shot-17-join.mp4` 和 `out/film-01-17.mp4`。三者各自从仓库素材渲染，画面与 PCM 单独处理，最后一次编码 AAC。
-- `render:act-four` 和 `render:act-four-join` 分别输出 `out/act-04-v4-review.mp4` 和 `out/act-04-v4-join.mp4`。衔接版用第 17 镜最后四秒的原始画面和混音。`render:01-24` 输出全片 `out/film-01-24.mp4`，不重复衔接段。
+- `render:act-four` 和 `render:act-four-join` 分别输出 `out/act-04-v4-review.mp4` 和 `out/act-04-v4-join.mp4`。衔接版用第 17 镜最后四秒的原始画面和混音。`render:01-24` 输出带配乐的 `out/film-01-24-score.mp4`，`render:01-24:dry` 输出无配乐的 `out/film-01-24.mp4`。两版都不重复衔接段。
 - 调整按键、鼠标、卡点或片长后，先运行 `npm run audio:generate` 重建五段混音与第一幕连续版末帧，再测试和导出。加 `-- --join` 可同时导出衔接与连看 WAV。共用的来源说明与试听 MP3 在 `public/audio/act-one/`。第四幕新增的回车键声见 `public/audio/act-four/`。
 - 修改画面或时序后，在 Studio 检查关键帧、跳转和回放，并导出受影响片段或单帧核对。修改导出配置后，用实际文件检查尺寸、帧率、时长；加入声音后验证音画同步。
 - 视听调整后按 1× 速度带声看完受影响片段。检查视线能否跟上错拍变字与片尾擦除，听清末字力度、底噪延续和抽空时机。逐帧核对时再检查镜头停稳与文字变化的先后。

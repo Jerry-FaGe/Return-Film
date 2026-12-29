@@ -1,0 +1,321 @@
+{
+  "instrument": "Versilian Community Sample Library / Upright Piano, Knight",
+  "recordist": "Simon Dalzell",
+  "source": "https://versilian-studios.com/vcsl/",
+  "license": "CC0 1.0",
+  "revision": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+  "samples": [
+    {
+      "filename": "Player_PedOff_000.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_000.wav",
+      "bytes": 854860,
+      "sha256": "b7e365c9ed532358e57e3cf6fc5991a74c947ed428174250d0113f83b0b3b611"
+    },
+    {
+      "filename": "Player_PedOff_001.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_001.wav",
+      "bytes": 900634,
+      "sha256": "4eca27f42a7a216c9d3bb6d28233c0f5c78d21c84fec98435032f26c6b3c2fb8"
+    },
+    {
+      "filename": "Player_PedOff_002.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_002.wav",
+      "bytes": 767284,
+      "sha256": "9a819f4fb91042f8a68ad076bae001fcd8395c918f7b057378049e2225174b45"
+    },
+    {
+      "filename": "Player_PedOff_003.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/Off/Player_PedOff_003.wav",
+      "bytes": 1188514,
+      "sha256": "965c5bb23806689e0c65f5cddf43e7dac8c1237f19fbf41dfe3bb36f68792e5a"
+    },
+    {
+      "filename": "Player_PedOn_000.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_000.wav",
+      "bytes": 1006486,
+      "sha256": "951504c9e91efd69208dbbed3140256efaa8feb0ae6a59d898a4b13626d7192d"
+    },
+    {
+      "filename": "Player_PedOn_001.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_001.wav",
+      "bytes": 1452796,
+      "sha256": "2a71dd6073da7bf4688bfc5cbde2185570f680082bbe5a4e40fb52f45ec31ce5"
+    },
+    {
+      "filename": "Player_PedOn_002.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_002.wav",
+      "bytes": 1140082,
+      "sha256": "749eec0202f893400e881ae9a9335dfe436bc7ea58ed6101004c0f8c7b781f33"
+    },
+    {
+      "filename": "Player_PedOn_003.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal/On/Player_PedOn_003.wav",
+      "bytes": 1185328,
+      "sha256": "dc931d0595c9fb9b43b39bb37c1199f311b49c48f562af88c6033f6cb6ad4f4d"
+    },
+    {
+      "filename": "Player_rel_rr1_A1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_A1.wav",
+      "bytes": 981250,
+      "sha256": "d5dccc85819b4b8920f0c106bf95367344df2b28107f3c3aa93f1c1ecdd17658"
+    },
+    {
+      "filename": "Player_rel_rr1_A2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_A2.wav",
+      "bytes": 1371136,
+      "sha256": "34f54900748a67dd645ab953a30784b67445a6932df4d9a798a57d23b5f012b8"
+    },
+    {
+      "filename": "Player_rel_rr1_A3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_A3.wav",
+      "bytes": 777856,
+      "sha256": "be910c14267d368c5a4b4cc91ec2f3b2d49213c6bd201d3b2e186e1f770e4ed5"
+    },
+    {
+      "filename": "Player_rel_rr1_B1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_B1.wav",
+      "bytes": 1281598,
+      "sha256": "4596692d557ab7e50b79ce38858c2a12242d84eeb063177dce00d9ca8c594248"
+    },
+    {
+      "filename": "Player_rel_rr1_B2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_B2.wav",
+      "bytes": 1581994,
+      "sha256": "331766c6dc342e922a732f174bd489b1eb8663e8703dcbd320d9febc9753f6e1"
+    },
+    {
+      "filename": "Player_rel_rr1_B3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_B3.wav",
+      "bytes": 787288,
+      "sha256": "f63c5f88ab8c8f11bbdd452f2531eaac367482adf44ef1ba8f6f2fd6ca92a596"
+    },
+    {
+      "filename": "Player_rel_rr1_C#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_C%233.wav",
+      "bytes": 1316560,
+      "sha256": "b3593462d4e54e3fcf36b795a086e7bcc27fa3110d0ed676f8c30fb1b63132fe"
+    },
+    {
+      "filename": "Player_rel_rr1_C#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_C%234.wav",
+      "bytes": 807430,
+      "sha256": "da0202de609fb89a88f0177f47ff4ee808d719dc1ca9c9d257516db3696c4d21"
+    },
+    {
+      "filename": "Player_rel_rr1_D#2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_D%232.wav",
+      "bytes": 1571662,
+      "sha256": "bdac03c755db0451de455117cfe3a9d43a9aa4351c0456b9e02ce77a3c012bd7"
+    },
+    {
+      "filename": "Player_rel_rr1_D#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_D%233.wav",
+      "bytes": 1388818,
+      "sha256": "229da641f1ab27326c7a1a073951398fc0ebdfe96378e6787674503f4c6b6e47"
+    },
+    {
+      "filename": "Player_rel_rr1_D#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_D%234.wav",
+      "bytes": 568930,
+      "sha256": "98698271c6661d0eda3114675c455a34d9933ca777efbab2cc5910fd2bac6004"
+    },
+    {
+      "filename": "Player_rel_rr1_F1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_F1.wav",
+      "bytes": 998002,
+      "sha256": "5b3d1b9dccda796b7cf2a55062fb2947fd90f9861ad88c2eea5c3f041dbfa54c"
+    },
+    {
+      "filename": "Player_rel_rr1_F2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_F2.wav",
+      "bytes": 1578988,
+      "sha256": "4e4f108793d882fa75982e37e7bb35477e5db879048cade8cd310211700c98c9"
+    },
+    {
+      "filename": "Player_rel_rr1_F3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_F3.wav",
+      "bytes": 1332580,
+      "sha256": "a14d23c75f2fbbeb5c8381f1d8ff69e2eb05c5f4eaaccca040ca474fdbdd31e8"
+    },
+    {
+      "filename": "Player_rel_rr1_G1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_G1.wav",
+      "bytes": 790312,
+      "sha256": "8e8f2ac13a34d0de055743a09ca20e1b891e38f97be03838572e1390ba71c56e"
+    },
+    {
+      "filename": "Player_rel_rr1_G2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_G2.wav",
+      "bytes": 1158160,
+      "sha256": "035c6ab2ecf6617f95b1d38d17dc8458c0aa1b1a1a20671f6267de0c45c3ea2d"
+    },
+    {
+      "filename": "Player_rel_rr1_G3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Releases/Player_rel_rr1_G3.wav",
+      "bytes": 1056796,
+      "sha256": "435c5a25a0d897f68373b945abdaa70532e0c74fcef8dba2db8e6e0931c03864"
+    },
+    {
+      "filename": "Player_vl1_rr1_A1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_A1.wav",
+      "bytes": 6306106,
+      "sha256": "9accd92b779985736589d7bf25b93f1d6d508830d2f2aad3e76a481549cc1ca2"
+    },
+    {
+      "filename": "Player_vl1_rr1_A2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_A2.wav",
+      "bytes": 5748202,
+      "sha256": "fb39ae501f7dde4aa3626d2e382b3709962cbe5d48b6c001ba7c911d1ffb6aeb"
+    },
+    {
+      "filename": "Player_vl1_rr1_A3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_A3.wav",
+      "bytes": 3204940,
+      "sha256": "a00ae1a2b2a78c154b067a9709afc1ce2d3be9f08d9f4ad3c9c869a7db80eb75"
+    },
+    {
+      "filename": "Player_vl1_rr1_B1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_B1.wav",
+      "bytes": 5554372,
+      "sha256": "fe94341bcc16c0ecc893ab9c3af8fb5a406bcb9a15d77d8c1e0ca268a53cd752"
+    },
+    {
+      "filename": "Player_vl1_rr1_B2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_B2.wav",
+      "bytes": 4470514,
+      "sha256": "bb97f6b491ff106b8dbad5e72446d046c4409bdc1d82ed3c009d3847d859c09f"
+    },
+    {
+      "filename": "Player_vl1_rr1_B3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_B3.wav",
+      "bytes": 2607616,
+      "sha256": "bec1685c18d279b6829a0acecb4ee95d4828ecb5d7ec5ea03cf6f5d7b8b13c35"
+    },
+    {
+      "filename": "Player_vl1_rr1_C#2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_C%232.wav",
+      "bytes": 6180628,
+      "sha256": "0bdf66b89c2cd8042118b2cf9898aab334820fff7538b8553655a3d11d2ba107"
+    },
+    {
+      "filename": "Player_vl1_rr1_C#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_C%233.wav",
+      "bytes": 4346848,
+      "sha256": "dc314226819e7af0768cd7fc08933f5e5b550083145e05af630fd7556f4d3913"
+    },
+    {
+      "filename": "Player_vl1_rr1_C#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_C%234.wav",
+      "bytes": 2656870,
+      "sha256": "4e668e75c3922c79ef06bd46806224dbf8dbfa0be1569847a1cd17e573a967ec"
+    },
+    {
+      "filename": "Player_vl1_rr1_D#1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_D%231.wav",
+      "bytes": 6133414,
+      "sha256": "83b6c680921d68b9ab06dfdcebe660ccb227cd52ac32e94e31a1a90ccfee795d"
+    },
+    {
+      "filename": "Player_vl1_rr1_D#2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_D%232.wav",
+      "bytes": 5285302,
+      "sha256": "ac731830a4bba3baa31f774f6bb300d9faf459e3de129f3a3c76de9078f4907c"
+    },
+    {
+      "filename": "Player_vl1_rr1_D#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_D%233.wav",
+      "bytes": 4126108,
+      "sha256": "1102aef8803aa91be0753706441666fc8e844341be70806abb1e276d4085539b"
+    },
+    {
+      "filename": "Player_vl1_rr1_D#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_D%234.wav",
+      "bytes": 3320278,
+      "sha256": "d1483294022dab8ae51c2909c6c91ea0130d8950a05ce3df6bd0ef8ddb4283c4"
+    },
+    {
+      "filename": "Player_vl1_rr1_F1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F1.wav",
+      "bytes": 7572904,
+      "sha256": "324c53abf03b2b32ff74f52886806ab5d4a7a37f6eb9c746558799037d7e12da"
+    },
+    {
+      "filename": "Player_vl1_rr1_F2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F2.wav",
+      "bytes": 4643212,
+      "sha256": "87b90b8161b5ddac5f1e81cce7895c726aff220e735586059c7ed684a5ae82dc"
+    },
+    {
+      "filename": "Player_vl1_rr1_F3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F3.wav",
+      "bytes": 4476550,
+      "sha256": "9a4e03fa389b7e59ea6b3a6719eef52be8d607844283c7163662030f57b60942"
+    },
+    {
+      "filename": "Player_vl1_rr1_F4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F4.wav",
+      "bytes": 3008866,
+      "sha256": "84fe87bd24dc93d354213f730517a29f485c40715d5959af97976b364110b70a"
+    },
+    {
+      "filename": "Player_vl1_rr1_G1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_G1.wav",
+      "bytes": 6599956,
+      "sha256": "063bb787069c29489410b5cb7b7d14740b2cf331840a5de254fe5f1b33de7cbf"
+    },
+    {
+      "filename": "Player_vl1_rr1_G2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_G2.wav",
+      "bytes": 4494526,
+      "sha256": "3f422ce7ab1bc85a238d3b19f3d07789009cc4e0080f66d97f6036ce5b4618f4"
+    },
+    {
+      "filename": "Player_vl1_rr1_G3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_G3.wav",
+      "bytes": 4545196,
+      "sha256": "ad3b8eddf0de3a09fb584915222ac8da91fa229680b0e4285e62f9974746da86"
+    },
+    {
+      "filename": "Player_vl2_rr1_C#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_C%233.wav",
+      "bytes": 5212972,
+      "sha256": "515e6d85e51050867174eb901dd2fdc8018e7be0e8f320d23cdeb854531ea4c8"
+    },
+    {
+      "filename": "Player_vl2_rr1_C#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_C%234.wav",
+      "bytes": 3849658,
+      "sha256": "d89966bb53c4bdabdfe453c15d9779cf1eebae10069aaa7f78bd8074bad98b1a"
+    },
+    {
+      "filename": "Player_vl2_rr1_D#3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_D%233.wav",
+      "bytes": 4634740,
+      "sha256": "b8077326e8bfba1b58e7c4c2bb0e82460a725e763373c0bed344accbed0f5031"
+    },
+    {
+      "filename": "Player_vl2_rr1_D#4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_D%234.wav",
+      "bytes": 4744456,
+      "sha256": "ca5d5af0846882aa7c838a167e7d20f07dc1be468f0ca27f44553a4648cccb49"
+    },
+    {
+      "filename": "Player_vl2_rr1_F3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_F3.wav",
+      "bytes": 4898926,
+      "sha256": "c2c1f3d7f6ffa05d2a840094a3191537445436bc1ef6efe01af7f0876a39d06e"
+    },
+    {
+      "filename": "Player_vl2_rr1_G2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_G2.wav",
+      "bytes": 4994812,
+      "sha256": "078fe4f27f986b50e6bf39e8f637ff0efb9f4d2fb808e4b4fce54e6275d43fff"
+    },
+    {
+      "filename": "Player_vl2_rr1_G3.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl2_rr1_G3.wav",
+      "bytes": 5290522,
+      "sha256": "8d1345c342f27dba3c8083fbd7f918ab3e9de4b2de6a7b2ca97aaa69ba7f53c0"
+    }
+  ]
+}
