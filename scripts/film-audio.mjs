@@ -44,6 +44,8 @@ export function filmAudio(cut) {
     return assemble(
       filmAudio('film-01-17').subarray(44),
       filmAudio('act-04-v4-review'),
+      // The fourth mix already contains the start of the silent credits.
+      cues.end - cues.fourth - actFour.durationInFrames,
     );
   const shot = readMix('shot-17/mix', end + 1);
   if (cut === 'shot-17') return shot;
@@ -95,8 +97,13 @@ function scoreMix(dry) {
   return mix;
 }
 
-function assemble(lead, mix) {
-  const wav = Buffer.concat([mix.subarray(0, 44), lead, mix.subarray(44)]);
+function assemble(lead, mix, silentFrames = 0) {
+  const wav = Buffer.concat([
+    mix.subarray(0, 44),
+    lead,
+    mix.subarray(44),
+    Buffer.alloc(silentFrames * bytesPerFrame),
+  ]);
   wav.writeUInt32LE(wav.length - 8, 4);
   wav.writeUInt32LE(wav.length - 44, 40);
   return wav;

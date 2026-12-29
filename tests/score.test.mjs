@@ -35,6 +35,7 @@ test('the theatrical mix adds the exact piano PCM once and leaves every other sa
   assert.equal(scored.readUInt16LE(34), 24);
   assert.equal(scored.readUInt32LE(40), frame * cues.end);
   assert.equal(scored.length, 44 + piano.length);
+  assert.ok(scored.subarray(44 + cues.black * frame).every((v) => v === 0));
   assert.equal(dry.length * 3, piano.length * 2);
   let last = 0;
   for (const { from, until, file } of scoreParts) {

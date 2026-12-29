@@ -2,12 +2,14 @@ import { actOne, performanceFps as fps } from './act-one.ts';
 import { actTwo } from './act-two.ts';
 import { actThree } from './act-three.ts';
 import { actFour, paragraphs, ending } from './act-four.ts';
+import { credits } from './credits.ts';
 import { end } from '../rewind/timeline.ts';
 
 const second = actOne.duration * fps;
 const third = second + actTwo.durationInFrames;
 const shot17 = third + actThree.durationInFrames;
 const fourth = shot17 + end + 1;
+const black = fourth + ending.black;
 const word = (text: string) => {
   const index = actThree.monologue.indexOf(text);
   if (index < 0) throw new Error('Missing monologue cue ' + text);
@@ -47,8 +49,8 @@ export const cues = {
   ink: fourth + ending.ink,
   love: fourth + ending.love,
   grey: fourth + ending.grey,
-  black: fourth + ending.black,
-  end: fourth + actFour.durationInFrames,
+  black,
+  end: black + credits.durationInFrames,
 };
 
 export const scoreParts = [

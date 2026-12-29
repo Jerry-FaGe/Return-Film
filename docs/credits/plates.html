@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>片尾 V3　｜　1 合影　2 配乐　3 明天见　4 配乐署名层</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        height: 100svh;
+        width: 100vw;
+        overflow: hidden;
+        background: #000;
+        color: #edece8;
+        font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        font-weight: 375;
+        user-select: none;
+      }
+      main {
+        width: 1920px;
+        height: 1080px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+        text-align: center;
+        opacity: 0.999;
+        white-space: nowrap;
+        line-height: 1;
+      }
+      main > * {
+        position: absolute;
+        left: 0;
+        right: 0;
+        opacity: 0;
+      }
+      .soft {
+        color: #a5a6ab;
+        font-size: 36px;
+        letter-spacing: 0.12em;
+        text-indent: 0.12em;
+      }
+      .song {
+        font-family: 'STSong', 'Songti SC', 'SimSun', serif;
+        font-weight: 400;
+      }
+      .latin {
+        font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+        line-height: 80px;
+        letter-spacing: 0.028em;
+        text-indent: 0.028em;
+        font-weight: 375;
+      }
+      .three {
+        margin: auto;
+        display: grid;
+        width: 1380px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #cap {
+        top: 242px;
+        line-height: 60px;
+        font-size: 34px;
+        letter-spacing: 0.22em;
+        text-indent: 0.22em;
+        color: #b4b4b9;
+      }
+      #names {
+        top: 357px;
+        color: #e9e8e5;
+      }
+      #names .latin {
+        font-size: 52px;
+      }
+      .human {
+        position: relative;
+        top: 2px;
+        font-size: 50px;
+        line-height: 80px;
+        letter-spacing: 0.17em;
+        text-indent: 0.17em;
+        -webkit-text-stroke: 0.48px;
+      }
+      #jobs {
+        top: 479px;
+        line-height: 69px;
+        color: #afb0b5;
+      }
+      #jobs .pair {
+        letter-spacing: 0.38em;
+        text-indent: 0.38em;
+      }
+      #credit {
+        top: 770px;
+        font-size: 34px;
+        line-height: 56px;
+        letter-spacing: 0.15em;
+        text-indent: 0.15em;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 36px;
+        color: #aaaab0;
+      }
+      #credit .song {
+        color: #e2e1dc;
+        font-size: 43px;
+        line-height: 60px;
+        letter-spacing: 0.18em;
+        text-indent: 0.18em;
+        -webkit-text-stroke: 0.35px;
+      }
+      #kind {
+        top: 371px;
+        line-height: 54px;
+        font-size: 34px;
+        letter-spacing: 0.22em;
+        text-indent: 0.22em;
+      }
+      #writer {
+        top: 650px;
+        font-size: 34px;
+        line-height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+      }
+      #writer .latin {
+        font-size: 38px;
+        line-height: 60px;
+        color: #bbbbbe;
+        font-weight: 375;
+      }
+      #title,
+      #brackets {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        top: 482px;
+        height: 114px;
+        font-size: 90px;
+        line-height: 1;
+        color: #edebe5;
+        -webkit-text-stroke: 0.42px;
+      }
+      #title {
+        letter-spacing: 0.145em;
+        text-indent: 0.145em;
+      }
+      #brackets {
+        gap: 3.43em;
+      }
+      #brackets span {
+        width: 1em;
+        font-family: 'SimSun', 'Songti SC', serif;
+        transform: scale(0.86, 0.85);
+        color: #d6d5d2;
+        position: relative;
+        top: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="片尾 V3 字稿">
+      <div id="cap" class="soft">联合创作</div>
+      <div id="names" class="three">
+        <div class="latin">GPT-6.3 Astra</div>
+        <div class="song human">我的人类</div>
+        <div class="latin">Gemini 4 Neon</div>
+      </div>
+      <div id="jobs" class="three soft">
+        <div>分镜设计<br />动效制作<br />声音设计</div>
+        <div>
+          <div class="pair">原案</div>
+          <div class="pair">导演</div>
+          史料搜集
+        </div>
+        <div>界面设计<br />动效协作<br />历史考据</div>
+      </div>
+      <div id="credit" class="soft">
+        <span>编剧与审片</span><span class="song">我们仨</span>
+      </div>
+      <div id="kind" class="soft">原创配乐</div>
+      <div id="writer" class="soft">
+        <span>作曲</span><span class="latin">GPT-6.3 Astra</span>
+      </div>
+      <div id="brackets" class="song" aria-hidden="true">
+        <span>《</span><span>》</span>
+      </div>
+      <div id="title" class="song">明天见</div>
+    </main>
+    <script>
+      const cards = ['cast', 'score', 'title', 'book'];
+      const groups = {
+        cast: ['cap', 'names', 'jobs', 'credit'],
+        book: ['kind', 'writer', 'brackets'],
+        title: ['title'],
+      };
+      function show() {
+        const key = location.hash.slice(1);
+        const card = cards.includes(key) ? key : 'cast';
+        for (const [group, ids] of Object.entries(groups)) {
+          const visible =
+            group === card || (card === 'score' && group !== 'cast');
+          for (const id of ids)
+            document.getElementById(id).style.opacity = visible ? '1' : '0';
+        }
+      }
+      function resize() {
+        document.documentElement.style.setProperty(
+          '--scale',
+          Math.min(innerWidth / 1920, innerHeight / 1080),
+        );
+      }
+      addEventListener('resize', resize);
+      addEventListener('hashchange', show);
+      addEventListener('keydown', ({ key }) => {
+        if (/^[1-4]$/.test(key)) location.hash = cards[Number(key) - 1];
+      });
+      resize();
+      show();
+    </script>
+  </body>
+</html>

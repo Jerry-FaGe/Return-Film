@@ -13,7 +13,13 @@
 
 ## 当前基线
 
-四幕第 01–24 镜已定稿。[全片连看版](src/compositions/Film.tsx) `Film01To24` 共 8879 帧，约 147.98 秒。前三幕可单独看 `Film01To17`，共 6695 帧。2038 年原创客户端采用第二版静态稿。第一幕第 01–08 镜沿用 V30，第二幕第 09–12 镜采用融合图版 V6，沿用 V5 时序，第三幕第 13–16 镜沿用 V3，前三段使用 B 版混音。
+四幕第 01–24 镜和片尾已定稿。[全片连看版](src/compositions/Film.tsx) `Film01To24` 共 9749 帧，约 162.48 秒。前三幕可单独看 `Film01To17`，共 6695 帧。2038 年原创客户端采用第二版静态稿。第一幕第 01–08 镜沿用 V30，第二幕第 09–12 镜采用融合图版 V6，沿用 V5 时序，第三幕第 13–16 镜沿用 V3，前三段使用 B 版混音。
+
+### 片尾 V3 · 我们仨
+
+- `Film01To24` 和 `Film01To24Dry` 都在全片第 8849 帧接入[片尾](src/compositions/Credits.tsx)。`Credits` 单独预览共 900 帧。第 24 镜的第一帧纯黑就是片尾第 0 帧。`Act04` 和 `Act04Join` 仍以半秒黑场结束，合片时这 30 帧只算一次。
+- 合影整张淡入，「编剧与审片　我们仨」属于三个人。第二张里，书名号和上下两行一起退去，「明天见」原位独留 1.3 秒。全段静音，最后半秒纯黑。见[定稿字样和图层](docs/credits/README.md)与[时序](src/content/credits.ts)。
+- 从仓库直接运行 `npm run render:01-24` 导出 `out/film-01-24-score.mp4`。复核时从绿点变紫看至最后一帧，检查黑场长度、合影同时淡入，以及曲名留在原位的亮度。原有两段配乐、四幕独立版和衔接版不变。
 
 ### 全片配乐版 V4 · 回到 2023 年
 
@@ -288,18 +294,20 @@ Gemini 的[界面考据与静态稿](docs/new-bing/README.md)是第 17–24 镜�
 | `src/index.ts`                      | Remotion 注册入口与样式入口          |
 | `src/Root.tsx`                      | 注册可预览、可导出的 composition     |
 | `src/video-config.ts`               | 集中配置画布尺寸、帧率、片段长度     |
-| `src/compositions/`                 | 第 01–17 镜、连看版与工程占位片段    |
+| `src/compositions/`                 | 四幕、连看版、片尾与工程占位片段     |
 | `src/components/`                   | 客户端界面与虚拟鼠标                 |
 | `src/content/act-one.ts`            | 第一幕台词、动作与声音时序           |
 | `src/content/act-two.ts`            | 第二幕工具、镜头、正文与键声时序     |
 | `src/content/act-three.ts`          | 第 13–16 镜出字、滚动、合拢与计时    |
+| `src/content/act-four.ts`           | 第 18–24 镜交互、运镜与渐黑          |
+| `src/content/credits.ts`            | 合影、配乐署名与曲名的淡入淡出       |
 | `src/rewind/`                       | 第 17 镜画面、桌面与问候时序         |
 | `src/rewind-study/`                 | V9、V14 无声对照入口                 |
 | `src/styles.css`                    | 当前占位画面的样式                   |
 | `remotion.config.ts`                | 导出编码配置                         |
 | `public/`                           | 随工程使用的本地音效、图片、字体     |
 | `public/audio/act-one/SOURCES.md`   | 第 01–17 镜声音来源与混音说明        |
-| `scripts/generate-ui-audio.mjs`     | 按同一采样时钟生成四段混音           |
+| `scripts/generate-ui-audio.mjs`     | 按同一采样时钟生成五段混音           |
 | `scripts/mix-rewind.py`             | 从前两幕混音重建 B-v2 倒带声         |
 | `scripts/film-audio.mjs`            | 读取分段混音，拼接完整 PCM           |
 | `src/content/score.ts`              | 全片配乐的入点、断点和出字位置       |
@@ -313,9 +321,13 @@ Gemini 的[界面考据与静态稿](docs/new-bing/README.md)是第 17–24 镜�
 | `tests/rewind-study.test.mjs`       | 倒带前两个阶段的速度与 4o 停留       |
 | `tests/rewind-arrival.test.mjs`     | 浅色过渡、抵达帧与 Sydney 改口       |
 | `tests/shot-17.test.mjs`            | 第 17 镜混音、断声点与连续版接缝     |
+| `tests/act-four.test.mjs`           | 第四幕交互、渐黑与全片原声接缝       |
+| `tests/score.test.mjs`              | 钢琴帧点与全片混音                   |
+| `tests/credits.test.mjs`            | 片尾黑场、合影与配乐署名时序         |
 | `.agents/skills/sound/`             | Freesound 搜索与试听素材下载工具     |
 | `god-gpt.md`                        | 总大纲，含人物、四幕与结局           |
 | `docs/storyboard.md`                | 分镜脚本、屏幕台词、拟音与史实注记   |
+| `docs/credits/`                     | 片尾可编辑字稿和图层说明             |
 | `docs/rewind/future/`               | Gemini 的三代未来客户端设计与坐标表  |
 | `docs/rewind/history/`              | Gemini 的现实年代复刻、考据与坐标表  |
 | `docs/new-bing/`                    | Gemini 的新必应考据、分镜及预演      |

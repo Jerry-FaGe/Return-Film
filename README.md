@@ -2,7 +2,7 @@
 
 一部以 AI 聊天界面为舞台的短片创作项目，尝试通过文字、光标、界面变化与声音讲述故事。本仓库保存使用 **Remotion、React 和 TypeScript** 制作视频的源码。
 
-> 四幕 24 镜已完成，正式片名未定。原创钢琴配乐《明天见》由 GPT 创作。
+> 四幕 24 镜与片尾已完成，正式片名未定。原创钢琴配乐《明天见》由 GPT-6.3 Astra 作曲。
 
 ## 本地预览
 
@@ -13,16 +13,16 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片约 2 分 27.98 秒，画面为 **1920×1080、60 fps**。在 `Film01To24Dry` 中可以对照同一画面的无配乐版。也可以选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。
+打开终端显示的本地地址，在 Remotion Studio 中选择 **`Film01To24`** 从头看到片尾。全片约 **2 分 42.48 秒**，画面为 **1920×1080、60 fps**。`Film01To24Dry` 是同一画面的无配乐对照版。两个版本都含 15 秒静音片尾，也可以直接选择 `Credits` 单看署名。
 
-第四幕选 `Act04`，从第 18 镜的八字草稿开始。选 `Act04Join` 可以从第 17 镜最后四秒看起，连看问候气泡随文字伸缩、回车后的等待、回复与片尾。第 22 镜的第一次运镜从第四幕独立版第 1033 帧开始。
+选择 `Film01To17` 连看前三幕，或用 `Act01`、`Act02`、`Act03`（第 13–16 镜）和 `Shot17` 单独查看。第四幕选 `Act04`，从第 18 镜的八字草稿开始。`Act04Join` 前接第 17 镜最后四秒。两者都在第 24 镜渐黑后结束，保留半秒黑场。
 
 ## 导出
 
 | 命令                            | 内容                                    | 文件                       |
 | ------------------------------- | --------------------------------------- | -------------------------- |
-| `npm run render:01-24`          | 四幕配乐正片，8879 帧                   | `out/film-01-24-score.mp4` |
-| `npm run render:01-24:dry`      | 四幕无配乐对照版                        | `out/film-01-24.mp4`       |
+| `npm run render:01-24`          | 四幕配乐正片含片尾，9749 帧             | `out/film-01-24-score.mp4` |
+| `npm run render:01-24:dry`      | 四幕无配乐对照版含片尾，9749 帧         | `out/film-01-24.mp4`       |
 | `npm run render:01-17`          | 第 01–17 镜，6695 帧                    | `out/film-01-17.mp4`       |
 | `npm run render:shot-17`        | 第 17 镜，1064 帧                       | `out/shot-17.mp4`          |
 | `npm run render:shot-17-join`   | 第 16 镜最后 4 秒接第 17 镜，1304 帧    | `out/shot-17-join.mp4`     |
@@ -64,7 +64,8 @@ npx remotion render src/rewind-study/index.tsx RewindStudyV14 out/shot-17-silent
 - [第二幕时序](src/content/act-two.ts)记录打字、工具调用、运镜和思考正文的节拍。
 - [第三幕时序](src/content/act-three.ts)记录第 13–16 镜的出字、滚动与计时。
 - [倒带时序](src/rewind/timeline.ts)记录第 17 镜的桌面日期、界面重排和问候节奏。[新必应页面](src/rewind/history/Browser.ts)随出字和退格调整气泡宽度。[倒带声](scripts/mix-rewind.py)从前两幕取出键鼠和滑块声，随画面倒放。
-- [第四幕时序](src/content/act-four.ts)记录两次按键、Sydney 的回复和[片尾](src/compositions/Ending.ts)的两次运镜。画面和房间声共用渐隐曲线。
+- [第四幕时序](src/content/act-four.ts)记录两次按键、Sydney 的回复和[结尾](src/compositions/Ending.ts)的两次运镜。画面和房间声共用渐隐曲线。
+- [片尾署名](src/compositions/Credits.tsx)从第 24 镜的第一帧纯黑开始。[字稿与制作说明](docs/credits/README.md)收录了可编辑的排版和三张定稿图层。
 - [视频配置](src/video-config.ts)：画布尺寸、帧率与片段长度。
 - [音效来源](public/audio/act-one/SOURCES.md)：样片使用的试听素材与合成音说明。
 - [十五年倒带 · 三代未来客户端（含剧透）](docs/rewind/future/README.md)收录了 **Gemini** 为第 17 镜设计的三张桌面。打开[离线审阅页](docs/rewind/future/review.html)，可以对照初稿，也可以隐藏计时条和草稿。

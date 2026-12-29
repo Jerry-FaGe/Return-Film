@@ -5,6 +5,7 @@ import { filmAudio, leadFrames } from '../scripts/film-audio.mjs';
 import { performanceFps as fps } from '../src/content/act-one.ts';
 import { actTwo, getActTwoState } from '../src/content/act-two.ts';
 import { actThree } from '../src/content/act-three.ts';
+import { credits } from '../src/content/credits.ts';
 import {
   actFour as a,
   ending as e,
@@ -228,7 +229,14 @@ test('the full film uses each original mix once, including the handoff to 2023',
   const first = filmAudio('film-01-17').subarray(44);
   const last = filmAudio('act-04-v4-review').subarray(44);
   const full = filmAudio('film-01-24');
-  assert.equal(full.readUInt32LE(40), first.length + last.length);
-  assert.ok(full.subarray(44, 44 + first.length).equals(first));
-  assert.ok(full.subarray(44 + first.length).equals(last));
+  const bytes = (48000 / fps) * 4;
+  const black = first.length + e.black * bytes;
+  const pcm = full.subarray(44);
+  assert.equal(full.readUInt32LE(40), pcm.length);
+  assert.equal(pcm.length, black + credits.durationInFrames * bytes);
+  assert.ok(pcm.subarray(0, first.length).equals(first));
+  assert.ok(
+    pcm.subarray(first.length, first.length + last.length).equals(last),
+  );
+  assert.ok(pcm.subarray(black).every((v) => v === 0));
 });

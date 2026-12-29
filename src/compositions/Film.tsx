@@ -1,15 +1,17 @@
 import { Html5Audio, Sequence, Series, staticFile } from 'remotion';
+import { ending } from '../content/act-four';
 import { scoreParts } from '../content/score';
 import { ActOne } from './ActOne';
 import { ActTwo } from './ActTwo';
 import { ActThree } from './ActThree';
 import { ActFour } from './ActFour';
+import { Credits } from './Credits';
 import { Shot17 } from './Shot17';
 import {
   actOneConfig,
   actTwoConfig,
   actThreeConfig,
-  actFourConfig,
+  creditsConfig,
   filmConfig,
   shot17Config,
 } from '../video-config';
@@ -42,11 +44,15 @@ export function DryFilm() {
       >
         <Film />
       </Series.Sequence>
+      {/* The standalone Act04's final half-second is already in Credits. */}
+      <Series.Sequence layout="none" durationInFrames={ending.black}>
+        <ActFour />
+      </Series.Sequence>
       <Series.Sequence
         layout="none"
-        durationInFrames={actFourConfig.durationInFrames}
+        durationInFrames={creditsConfig.durationInFrames}
       >
-        <ActFour />
+        <Credits />
       </Series.Sequence>
     </Series>
   );
