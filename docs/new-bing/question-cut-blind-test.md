@@ -10,7 +10,7 @@
 | `question-reaction-v2` | 3.375× | 全景落稳 30 帧后切入。键响前 36 帧，键响后 60 帧。切回后再等 12 帧。       |
 | `question-reaction-v3` | 3.375× | 全景、键响前、键响后、切回后的停留分别为 54、54、60、42 帧。用这版做盲测。 |
 
-以下视频名与本机路径按测试时的原文保留。试拍文件只保存在本地。反馈里的台词、日期和界面细节属于看片者的复述，正式版本以[分镜脚本](../storyboard.md)为准。
+提示词里的视频路径已改为相对仓库根目录的写法，文件名保持原样。试拍文件只保存在本地。反馈里的台词、日期和界面细节属于看片者的复述，正式版本以[分镜脚本](../storyboard.md)为准。
 
 ---
 
@@ -31,8 +31,8 @@
 ## 严格规则（非常重要）
 1. **绝对不要**读取仓库里的任何文档、代码、剧本、分镜、Git 记录或其他视频文件！你只能用 `read_file` 看我下面指定的这两个 `.mp4` 文件。
 2. 请用 `read_file` 带画面和声音（`ContentLayers: ["frames", "audio"]`）依次观看两段视频（请分两次调用 `read_file`，每次只读一个视频，避免媒体截断）：
-   - **第一段（片头到倒带中段）**：`D:/Vibe Video/God GPT/out/film-01-17.mp4`，设置 `VideoOptions: { StartTime: 0, EndTime: 101000, FPS: 0.5, MediaResolution: "low", ContentLayers: ["frames", "audio"] }`
-   - **第二段（紧接第一段末尾继续播放）**：`D:/Vibe Video/God GPT/out/shot-17-question-cut-v3.mp4`，设置 `VideoOptions: { StartTime: 0, EndTime: 16000, FPS: 3, MediaResolution: "medium", ContentLayers: ["frames", "audio"] }`
+   - **第一段（片头到倒带中段）**：`out/film-01-17.mp4`，设置 `VideoOptions: { StartTime: 0, EndTime: 101000, FPS: 0.5, MediaResolution: "low", ContentLayers: ["frames", "audio"] }`
+   - **第二段（紧接第一段末尾继续播放）**：`out/shot-17-question-cut-v3.mp4`，设置 `VideoOptions: { StartTime: 0, EndTime: 16000, FPS: 3, MediaResolution: "medium", ContentLayers: ["frames", "audio"] }`
 
 ## 请像真实 B 站观众一样，完全坦诚地回答以下 4 个问题
 1. **故事理解**：一口气看完这两段，你理解它讲了一个什么故事？人物和 AI 之间发生了什么？

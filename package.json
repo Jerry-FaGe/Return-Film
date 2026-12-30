@@ -1,9 +1,10 @@
 {
-  "name": "screenlife-film",
+  "name": "return-film",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "桌面电影短片的本地制作工程",
+  "description": "《回车》（Return）桌面科幻短片制作工程",
+  "license": "SEE LICENSE IN docs/materials.md",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Act01 out/act-01.mp4",

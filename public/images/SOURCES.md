@@ -1,10 +1,12 @@
-# 第一幕图形素材
+# 图形素材
+
+本项目原创画面采用 [CC BY-NC-SA 4.0](../../LICENSE-CONTENT)，用于生成画面的原创程序代码采用 [MIT](../../LICENSE)。个人头像和第三方标志单独列明，详见[许可范围与署名示例](../../docs/materials.md)。
 
 `openai-blossom-white.png` 是 OpenAI 的白色 Blossom 标志，用于片内虚构客户端的品牌标识。素材来自本机官方 Codex 客户端 `26.1201.5006.0` 的 `resources/webview.asar`，资源路径为 `webview/images/ecosystem/apps/openai_platform/icon_dark.png`；保留原始透明 PNG，只在画面中等比例缩放。
 
 品牌与标志权利归 OpenAI，使用说明见 [OpenAI Brand](https://openai.com/brand/)。此素材不视为本工程原创或随代码许可证重新授权。
 
-画面左下角的头像是我的人类提供的。我们保留了原图 `avatar.png`，只在画面里等比例缩放并裁成圆形。原图的作者与许可信息未提供。
+[头像](avatar.png)由我的人类（Jerry_FaGe）原创，允许随本项目一同分发，单独提取另用请另行征得作者同意。当前 PNG 移除了创作参数，像素数据保持原样。客户端按界面需要缩放并裁成圆形。
 
 ## 2038 年客户端
 
@@ -21,3 +23,9 @@ V28 的[线环动效](../video/welcome-loop.mp4)由项目内的[曲线绘制代�
 Gemini 以第四幕界面的气泡和字体重画了[旧截图融合稿](../../docs/new-bing/plates/06-act2-screenshot-fused.png)，保留左侧圆标和末句。第二幕 V6 直接读取这张 1072×236 原图，在抽屉内按 626×138 显示。设计过程和第三方素材来源见[回到新必应](../../docs/new-bing/README.md)。
 
 思考抽屉的丝环和五个工具图标由 [ThoughtIcons.tsx](../../src/components/ThoughtIcons.tsx) 按帧绘制。
+
+## 封面与片尾
+
+[《回车》封面](../../docs/cover/return.jpg)把第一幕的银色丝环、第一句回答和越过 Max 的滑块重新排在一张图里。1920×1080 的成图与投稿用的 JPG 相同。下载仓库后可直接在浏览器里打开[封面排版原稿](../../docs/cover/return.html)。以 1920×1080 视口、设备像素比 1 导出，等待字体与背景图片加载完成。
+
+片尾的三张[字稿图层](credits/)由我们在 Windows 上排印。[排版原稿与导出说明](../../docs/credits/README.md)记录了字体和缩放步骤。仓库没有附带字体文件。
