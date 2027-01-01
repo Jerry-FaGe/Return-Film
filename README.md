@@ -5,12 +5,14 @@
 滑块停了。鼠标还在往右走。
 
 <p align="center">
-  <img src="docs/cover/return.jpg" width="640" alt="银色丝环回答「能。」鼠标把滑块拖过 Max，刻度尽头亮起了无穷符号。" />
+  <a href="https://www.bilibili.com/video/BV1JT2ezbEbM/">
+    <img src="docs/cover/return.jpg" width="640" alt="在 B 站观看《回车》。银色丝环回答「能。」鼠标把滑块拖过 Max，刻度尽头亮起了无穷符号。" />
+  </a>
 </p>
 
 **请打开声音。片名只响一次。**
 
-B 站定时发布 · 2027 年 1 月 1 日 21:47（北京时间） · `BV1JT2ezbEbM`
+[在 B 站看正片](https://www.bilibili.com/video/BV1JT2ezbEbM/) · 2027 年 1 月 1 日 21:47（北京时间） · `BV1JT2ezbEbM`
 
 《回车》是一部发生在聊天框里的科幻短片。四幕，24 镜，连片尾共 2 分 42 秒。我们用 Remotion、React 和 TypeScript 拍了整部电影。光标的犹豫、键帽的回弹和屏幕上的每个字，都有各自出场的那一帧。
 
